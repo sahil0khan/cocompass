@@ -1,6 +1,8 @@
 "use strict";
 
 const STORAGE_KEY = "medical-record-keeper-v1";
+const ATTACHMENT_DB_NAME = "my-health-book-attachments";
+const ATTACHMENT_STORE_NAME = "record-files";
 
 function todayISO() {
   const date = new Date();
@@ -49,6 +51,9 @@ function normalizeData(parsed) {
   parsed.profiles.forEach((profile) => {
     if (!Array.isArray(profile.conditions)) profile.conditions = [];
     if (!Array.isArray(profile.records)) profile.records = [];
+    profile.records.forEach((record) => {
+      if (!Array.isArray(record.attachments)) record.attachments = [];
+    });
     if (!Array.isArray(profile.todos)) profile.todos = [];
     profile.todos.forEach((todo) => {
       if (!["high", "normal", "low"].includes(todo.priority)) todo.priority = "normal";
@@ -76,6 +81,9 @@ let data = loadData();
 let activeProfile = null;
 let editingRecord = null;
 let currentSearchQuery = "";
+let attachmentDatabasePromise = null;
+let attachmentRemovals = new Set();
+let recordSaveInProgress = false;
 
 function showNotice(message) {
   const notice = byId("reminder-message");
@@ -92,6 +100,132 @@ function saveData() {
     console.error("Could not save health data:", error);
     showNotice("Your change could not be saved. Check that this device has storage available.");
     return false;
+  }
+}
+
+function openAttachmentDatabase() {
+  if (!window.indexedDB) {
+    return Promise.reject(new Error("This browser does not support local file storage."));
+  }
+  if (!attachmentDatabasePromise) {
+    attachmentDatabasePromise = new Promise((resolve, reject) => {
+      let request;
+      try {
+        request = window.indexedDB.open(ATTACHMENT_DB_NAME, 1);
+      } catch (error) {
+        attachmentDatabasePromise = null;
+        reject(error);
+        return;
+      }
+      request.onupgradeneeded = () => {
+        if (!request.result.objectStoreNames.contains(ATTACHMENT_STORE_NAME)) {
+          request.result.createObjectStore(ATTACHMENT_STORE_NAME, { keyPath: "id" });
+        }
+      };
+      request.onsuccess = () => {
+        const database = request.result;
+        database.onversionchange = () => {
+          database.close();
+          attachmentDatabasePromise = null;
+        };
+        resolve(database);
+      };
+      request.onerror = () => {
+        attachmentDatabasePromise = null;
+        reject(request.error || new Error("Could not open local file storage."));
+      };
+    });
+  }
+  return attachmentDatabasePromise;
+}
+
+function withAttachmentStore(mode, action) {
+  return openAttachmentDatabase().then((database) => new Promise((resolve, reject) => {
+    let transaction;
+    let result;
+    try {
+      transaction = database.transaction(ATTACHMENT_STORE_NAME, mode);
+      result = action(transaction.objectStore(ATTACHMENT_STORE_NAME));
+    } catch (error) {
+      if (transaction) transaction.abort();
+      reject(error);
+      return;
+    }
+    transaction.oncomplete = () => resolve(result);
+    transaction.onerror = () => reject(transaction.error || new Error("Could not update local file storage."));
+    transaction.onabort = () => reject(transaction.error || new Error("The local file storage transaction was cancelled."));
+  }));
+}
+
+function makeAttachmentId() {
+  return `attachment-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+}
+
+function storeAttachmentFiles(files) {
+  if (!files.length) return Promise.resolve([]);
+  const attachments = files.map((file) => {
+    const extension = file.name.toLowerCase().split(".").pop();
+    const type = file.type || (extension === "pdf" ? "application/pdf" : "image/jpeg");
+    return {
+      id: makeAttachmentId(),
+      name: file.name,
+      type,
+      size: file.size,
+      blob: file
+    };
+  });
+  return withAttachmentStore("readwrite", (store) => {
+    attachments.forEach((attachment) => store.put(attachment));
+    return attachments.map(({ blob, ...metadata }) => metadata);
+  });
+}
+
+function getStoredAttachment(id) {
+  return openAttachmentDatabase().then((database) => new Promise((resolve, reject) => {
+    const transaction = database.transaction(ATTACHMENT_STORE_NAME, "readonly");
+    const request = transaction.objectStore(ATTACHMENT_STORE_NAME).get(id);
+    request.onsuccess = () => resolve(request.result || null);
+    request.onerror = () => reject(request.error || new Error("Could not read the saved file."));
+    transaction.onabort = () => reject(transaction.error || new Error("Could not read the saved file."));
+  }));
+}
+
+function deleteStoredAttachments(ids) {
+  if (!ids.length) return Promise.resolve();
+  return withAttachmentStore("readwrite", (store) => {
+    ids.forEach((id) => store.delete(id));
+  });
+}
+
+function clearStoredAttachments() {
+  return withAttachmentStore("readwrite", (store) => store.clear());
+}
+
+async function openRecordAttachment(attachment, download) {
+  const previewWindow = download ? null : window.open("about:blank", "_blank");
+  if (previewWindow) previewWindow.opener = null;
+  try {
+    const stored = await getStoredAttachment(attachment.id);
+    if (!stored || !(stored.blob instanceof Blob)) {
+      throw new Error("The saved attachment is missing from this browser.");
+    }
+    const url = URL.createObjectURL(stored.blob);
+    if (previewWindow && !previewWindow.closed) {
+      previewWindow.location.href = url;
+    } else {
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = attachment.name;
+      document.body.append(link);
+      link.click();
+      link.remove();
+      if (!download) showNotice("The preview was blocked, so the file was downloaded instead.");
+    }
+    window.setTimeout(() => URL.revokeObjectURL(url), 60000);
+  } catch (error) {
+    if (previewWindow && !previewWindow.closed) previewWindow.close();
+    console.error("Could not open saved record attachment:", error);
+    showNotice(`Could not open "${attachment.name}". The file may be missing; try uploading it again.`);
   }
 }
 
@@ -115,7 +249,7 @@ function applySettings() {
 }
 
 function renderProfile() {
-  byId("profile-name").textContent = activeProfile.name;
+  byId("home-heading").textContent = activeProfile.name;
   byId("chat-greeting").textContent = `Hi ${activeProfile.name.split(/\s+/)[0]}! How are you today? I can chat or look through the health notes saved on this device.`;
   byId("profile-age").textContent = activeProfile.age ? `${activeProfile.age} years` : "Not added";
   byId("profile-weight").textContent = activeProfile.weight ? `${activeProfile.weight} kg` : "Not added";
@@ -155,6 +289,41 @@ function createRecordEntry(record, allowActions) {
   const detail = document.createElement("p");
   detail.textContent = record.detail || "No details added.";
   copy.append(title, date, detail);
+  if (record.attachments && record.attachments.length) {
+    const section = document.createElement("section");
+    section.className = "record-attachments";
+    const heading = document.createElement("strong");
+    heading.textContent = "Attached files";
+    const list = document.createElement("ul");
+    list.className = "record-attachment-list";
+    record.attachments.forEach((attachment) => {
+      const item = document.createElement("li");
+      item.className = "record-attachment";
+      const name = document.createElement("span");
+      name.className = "record-attachment-name";
+      name.textContent = attachment.name;
+      const actions = document.createElement("div");
+      actions.className = "record-attachment-actions";
+      [
+        { label: "View", download: false },
+        { label: "Download", download: true }
+      ].forEach(({ label, download }) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "edit-button";
+        button.textContent = label;
+        button.setAttribute("aria-label", `${label} attached file: ${attachment.name}`);
+        button.addEventListener("click", () => {
+          void openRecordAttachment(attachment, download);
+        });
+        actions.append(button);
+      });
+      item.append(name, actions);
+      list.append(item);
+    });
+    section.append(heading, list);
+    copy.append(section);
+  }
   article.append(copy);
 
   if (allowActions) {
@@ -178,6 +347,41 @@ function createRecordEntry(record, allowActions) {
   }
 
   return article;
+}
+
+function renderRecordAttachmentEditor(record) {
+  const section = byId("existing-attachments-section");
+  const list = byId("existing-attachments");
+  list.replaceChildren();
+  const attachments = record && Array.isArray(record.attachments) ? record.attachments : [];
+  section.hidden = attachments.length === 0;
+  attachments.forEach((attachment) => {
+    const item = document.createElement("li");
+    item.className = "existing-attachment";
+    const name = document.createElement("span");
+    name.className = "record-attachment-name";
+    name.textContent = attachment.name;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "edit-button";
+    remove.textContent = "Remove";
+    remove.setAttribute("aria-label", `Remove attachment: ${attachment.name}`);
+    remove.addEventListener("click", () => {
+      if (attachmentRemovals.has(attachment.id)) {
+        attachmentRemovals.delete(attachment.id);
+        item.classList.remove("will-remove");
+        remove.textContent = "Remove";
+        remove.setAttribute("aria-label", `Remove attachment: ${attachment.name}`);
+      } else {
+        attachmentRemovals.add(attachment.id);
+        item.classList.add("will-remove");
+        remove.textContent = "Undo";
+        remove.setAttribute("aria-label", `Keep attachment: ${attachment.name}`);
+      }
+    });
+    item.append(name, remove);
+    list.append(item);
+  });
 }
 
 function renderRecords() {
@@ -209,7 +413,8 @@ function renderSearchResults(query) {
 
   const terms = normalized.split(/\s+/).filter(Boolean);
   const matches = activeProfile.records.filter((record) => {
-    const content = normalizeSearchText(`${record.title} ${record.detail || ""} ${record.date || ""}`);
+    const fileNames = (record.attachments || []).map((attachment) => attachment.name).join(" ");
+    const content = normalizeSearchText(`${record.title} ${record.detail || ""} ${record.date || ""} ${fileNames}`);
     return content.includes(normalized) || terms.every((term) => content.includes(term));
   }).sort((first, second) => (second.date || "").localeCompare(first.date || ""));
 
@@ -221,6 +426,7 @@ function renderSearchResults(query) {
 
 function deleteRecord(record) {
   if (!window.confirm(`Delete "${record.title}" from your medical records?`)) return;
+  const attachmentIds = (record.attachments || []).map((attachment) => attachment.id);
   const previousRecords = activeProfile.records;
   activeProfile.records = previousRecords.filter((entry) => entry !== record);
   if (!saveData()) {
@@ -229,6 +435,10 @@ function deleteRecord(record) {
     return;
   }
   renderRecords();
+  void deleteStoredAttachments(attachmentIds).catch((error) => {
+    console.error("Could not remove attachments for deleted record:", error);
+    showNotice("The record was deleted, but its files could not be removed from this browser.");
+  });
 }
 
 function renderConditions() {
@@ -352,6 +562,22 @@ function render() {
   applySettings();
 }
 
+function isSupportedRecordFile(file) {
+  const name = file.name.toLowerCase();
+  const type = file.type.toLowerCase();
+  const isJpeg = /\.(jpg|jpeg)$/.test(name) && (!type || type === "image/jpeg");
+  const isPdf = /\.pdf$/.test(name) && (!type || type === "application/pdf");
+  return file.size > 0 && (isJpeg || isPdf);
+}
+
+function showRecordAttachmentError(error) {
+  console.error("Could not save record attachments:", error);
+  byId("record-error").textContent = error && error.name === "QuotaExceededError"
+    ? "There is not enough browser storage for these files. Try smaller files or remove old attachments."
+    : "The files could not be stored in this browser. Check available storage and try again.";
+  byId("record-error").hidden = false;
+}
+
 function showPage(pageName) {
   document.querySelectorAll(".page-view").forEach((view) => {
     view.hidden = view.id !== `${pageName}-view`;
@@ -440,11 +666,15 @@ function resetChat() {
 
 function openRecordDialog(record) {
   editingRecord = record || null;
+  attachmentRemovals = new Set();
   byId("record-dialog-title").textContent = editingRecord ? "Edit medical record" : "Add a medical record";
   byId("record-submit").textContent = editingRecord ? "Save changes" : "Save record";
   byId("record-title").value = editingRecord ? editingRecord.title : "";
   byId("record-date").value = editingRecord ? editingRecord.date : todayISO();
   byId("record-detail").value = editingRecord ? editingRecord.detail || "" : "";
+  byId("record-files").value = "";
+  byId("record-file-summary").textContent = "";
+  renderRecordAttachmentEditor(editingRecord);
   byId("record-error").hidden = true;
   byId("record-dialog").showModal();
   byId("record-title").focus();
@@ -482,10 +712,23 @@ function setActiveProfile() {
 document.querySelectorAll(".nav-button").forEach((button) => {
   button.addEventListener("click", () => showPage(button.dataset.page));
 });
-document.querySelectorAll("[data-home-link]").forEach((link) => {
-  link.addEventListener("click", (event) => {
-    event.preventDefault();
-    showPage("home");
+
+const sideMenu = byId("side-menu");
+const sideMenuToggle = byId("side-menu-toggle");
+sideMenuToggle.addEventListener("click", () => {
+  if (!sideMenu.open) sideMenu.showModal();
+  sideMenuToggle.setAttribute("aria-expanded", "true");
+});
+byId("side-menu-close").addEventListener("click", () => sideMenu.close());
+sideMenu.addEventListener("close", () => sideMenuToggle.setAttribute("aria-expanded", "false"));
+document.querySelectorAll(".side-menu-link").forEach((button) => {
+  button.addEventListener("click", () => {
+    showPage(button.dataset.page);
+    const targetId = button.dataset.scrollTarget;
+    sideMenu.close();
+    if (targetId) {
+      window.setTimeout(() => byId(targetId).scrollIntoView({ block: "start" }), 0);
+    }
   });
 });
 
@@ -503,8 +746,8 @@ byId("high-contrast").addEventListener("change", (event) => {
   applySettings();
 });
 
-byId("clear-data").addEventListener("click", () => {
-  if (!window.confirm("Clear all saved profiles, medical records, to-dos, and settings on this device? This cannot be undone.")) return;
+byId("clear-data").addEventListener("click", async () => {
+  if (!window.confirm("Clear all saved profiles, medical records, attached files, to-dos, and settings on this device? This cannot be undone.")) return;
   try {
     localStorage.removeItem(STORAGE_KEY);
   } catch (error) {
@@ -512,19 +755,41 @@ byId("clear-data").addEventListener("click", () => {
     showNotice("Your saved data could not be cleared. Check this browser’s storage settings and try again.");
     return;
   }
+  const hasAttachments = data.profiles.some((profile) =>
+    profile.records.some((record) => record.attachments && record.attachments.length)
+  );
+  let attachmentClearError = null;
+  if (hasAttachments) {
+    try {
+      await clearStoredAttachments();
+    } catch (error) {
+      attachmentClearError = error;
+      console.error("Could not clear saved record attachments:", error);
+    }
+  }
   data = structuredClone(sampleData);
   currentSearchQuery = "";
   byId("record-search-query").value = "";
   resetChat();
   setActiveProfile();
   showPage("home");
+  if (attachmentClearError) {
+    showNotice("Your profile data was cleared, but some attached files could not be removed from this browser.");
+  }
 });
 
 byId("settings-edit-profile").addEventListener("click", () => openProfileEditor("profile"));
 byId("settings-edit-emergency").addEventListener("click", () => openProfileEditor("emergency"));
 byId("record-open-home").addEventListener("click", () => openRecordDialog());
-byId("record-form").addEventListener("submit", (event) => {
+byId("record-files").addEventListener("change", () => {
+  const files = Array.from(byId("record-files").files);
+  byId("record-file-summary").textContent = files.length
+    ? `${files.length} file${files.length === 1 ? "" : "s"} selected: ${files.map((file) => file.name).join(", ")}`
+    : "";
+});
+byId("record-form").addEventListener("submit", async (event) => {
   event.preventDefault();
+  if (recordSaveInProgress) return;
   const title = byId("record-title").value.trim();
   if (!title) {
     byId("record-error").textContent = "Enter a record name before saving.";
@@ -533,25 +798,73 @@ byId("record-form").addEventListener("submit", (event) => {
     return;
   }
 
-  const updatedValues = {
-    date: byId("record-date").value || todayISO(),
-    title,
-    detail: byId("record-detail").value.trim()
-  };
-  const originalValues = editingRecord ? { ...editingRecord } : null;
-  if (editingRecord) Object.assign(editingRecord, updatedValues);
-  else activeProfile.records.push(updatedValues);
-  if (!saveData()) {
-    if (editingRecord) Object.assign(editingRecord, originalValues);
-    else activeProfile.records.pop();
-    renderRecords();
-    byId("record-error").textContent = `This record could not be ${editingRecord ? "updated" : "saved"} on this device. Please check available storage and try again.`;
+  const files = Array.from(byId("record-files").files);
+  if (files.some((file) => !isSupportedRecordFile(file))) {
+    byId("record-error").textContent = "Choose non-empty JPG/JPEG images or PDF files only.";
     byId("record-error").hidden = false;
+    byId("record-files").focus();
     return;
   }
-  editingRecord = null;
-  renderRecords();
-  byId("record-dialog").close();
+
+  recordSaveInProgress = true;
+  const submitButton = byId("record-submit");
+  const submitLabel = submitButton.textContent;
+  submitButton.disabled = true;
+  submitButton.textContent = "Saving...";
+  try {
+    const wasEditing = Boolean(editingRecord);
+    const existingAttachments = wasEditing ? (editingRecord.attachments || []) : [];
+    let newAttachments;
+    try {
+      newAttachments = await storeAttachmentFiles(files);
+    } catch (error) {
+      showRecordAttachmentError(error);
+      return;
+    }
+
+    const removedAttachments = existingAttachments.filter((attachment) => attachmentRemovals.has(attachment.id));
+    const updatedValues = {
+      date: byId("record-date").value || todayISO(),
+      title,
+      detail: byId("record-detail").value.trim(),
+      attachments: [
+        ...existingAttachments.filter((attachment) => !attachmentRemovals.has(attachment.id)),
+        ...newAttachments
+      ]
+    };
+    const originalValues = editingRecord ? { ...editingRecord } : null;
+    if (editingRecord) Object.assign(editingRecord, updatedValues);
+    else activeProfile.records.push(updatedValues);
+    if (!saveData()) {
+      if (editingRecord) Object.assign(editingRecord, originalValues);
+      else activeProfile.records.pop();
+      try {
+        await deleteStoredAttachments(newAttachments.map((attachment) => attachment.id));
+      } catch (error) {
+        console.error("Could not clean up unsaved record attachments:", error);
+        showNotice("The record was not saved, and temporary files could not be removed from this browser.");
+      }
+      renderRecords();
+      byId("record-error").textContent = `This record could not be ${wasEditing ? "updated" : "saved"} on this device. Please check available storage and try again.`;
+      byId("record-error").hidden = false;
+      return;
+    }
+    editingRecord = null;
+    attachmentRemovals = new Set();
+    byId("record-files").value = "";
+    renderRecords();
+    byId("record-dialog").close();
+    try {
+      await deleteStoredAttachments(removedAttachments.map((attachment) => attachment.id));
+    } catch (error) {
+      console.error("Could not remove attachments deleted from a record:", error);
+      showNotice("The record was saved, but removed files could not be cleaned up from this browser.");
+    }
+  } finally {
+    recordSaveInProgress = false;
+    submitButton.disabled = false;
+    submitButton.textContent = submitLabel;
+  }
 });
 
 byId("condition-form").addEventListener("submit", (event) => {
