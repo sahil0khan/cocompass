@@ -673,7 +673,8 @@ function addChatMessage(role, text) {
   body.textContent = text;
   message.append(label, body);
   byId("chat-log").append(message);
-  message.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  const chatLog = byId("chat-log");
+  chatLog.scrollTo({ top: chatLog.scrollHeight, behavior: "smooth" });
 }
 
 function resetChat() {

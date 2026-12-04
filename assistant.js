@@ -38,7 +38,7 @@
   }
 
   function scrollEnd() {
-    log.lastElementChild?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+    log.scrollTo({ top: log.scrollHeight, behavior: "smooth" });
   }
 
   function addUser(text) {
