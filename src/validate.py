@@ -7,8 +7,18 @@ from jsonschema import Draft202012Validator
 from .config import TALUK_CENTRES, TALUK_RADII_KM
 from .models import Facility
 from .utils import distance_km, now_iso, read_json, write_json
+from .services import SERVICES, normalize_services
 ROOT=Path(__file__).resolve().parents[1]
 PHONE=re.compile(r"(?:\+91[\s-]?)?(?:[6-9]\d{9}|0?[1-9]\d{2,4}[\s-]?\d{5,8})")
+OVERRIDE_FIELDS={"level","ownership","emergency_24x7","ambulance","specialties","schemes_accepted","consult_fee_inr","opening_hours_note","verified_by","verified_on"}
+def validate_overrides(overrides):
+    errors=[]
+    if not isinstance(overrides, dict): return ["overrides must be an object"]
+    for key, value in overrides.items():
+        if not isinstance(value, dict): errors.append(f"{key}: override must be an object"); continue
+        unknown=set(value)-OVERRIDE_FIELDS
+        if unknown: errors.append(f"{key}: unknown fields {sorted(unknown)}")
+    return errors
 def validate_records(records):
     schema=json.loads((ROOT/"schema/facility.schema.json").read_text()); validator=Draft202012Validator(schema); seen_ids=set(); seen_places=set()
     for r in records:
@@ -25,6 +35,8 @@ def validate_records(records):
         if r.get("place_id") and r["place_id"] in seen_places: flags.append("duplicate_place_id")
         seen_ids.add(r["id"]); seen_places.add(r.get("place_id"))
         enriched=["level","ownership","emergency_24x7","ambulance","specialties","schemes_accepted","opening_hours_note"]
+        _, unknown_services = normalize_services(r.get("specialties", []))
+        if unknown_services: flags.append("unknown_specialty")
         for field in enriched:
             if r.get(field) not in (None,[],{}) and not any(s.get("type")=="website" and s.get("evidence") and field in s["evidence"] for s in r["sources"]): flags.append("missing_evidence:"+field)
     return records
@@ -45,7 +57,8 @@ def apply_review(records):
         for key in ("min","max"):
             col="consult_fee_"+key
             if row.get(col,"") != "": r["consult_fee_inr"][key]=float(row[col])
-        r["data_quality"]["verified"]=str(row.get("verified","")).lower() in ("true","1","yes")
+        requested_verified=str(row.get("verified","")).lower() in ("true","1","yes")
+        r["data_quality"]["verified"]=requested_verified and bool(r["data_quality"].get("verified_by") and r["data_quality"].get("verified_on"))
         if row.get("flags",""): r["data_quality"]["flags"]= [x.strip() for x in row["flags"].split(";") if x.strip()]
     return records
 def main():

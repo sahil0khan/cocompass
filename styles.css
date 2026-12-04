@@ -223,6 +223,13 @@ p { margin-bottom: .5rem; }
 .facility-ranking summary { cursor: pointer; min-height: 44px; padding-top: .5rem; font-weight: 800; }
 .taluk-choice { width: 100%; margin: .4rem 0; }
 .facility-empty { display: grid; gap: .8rem; padding: .8rem 0; font-weight: 700; }
+.facility-badges { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .45rem; }
+.facility-badge { display: inline-flex; min-height: 32px; align-items: center; padding: .2rem .45rem; border: 1px solid var(--primary); border-radius: .45rem; color: var(--text); font-size: .76rem; font-weight: 800; }
+.facility-referral-summary, .facility-referral, .facility-cost-note { font-weight: 700; }
+.facility-cost-note { color: var(--muted); font-size: .86rem; }
+.facility-condition-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
+.condition-choice { min-height: 64px; flex-direction: column; }
+.condition-icon { font-size: 1.35rem; line-height: 1; }
 .app-footer { padding: .6rem 0 .25rem; color: var(--muted); font-size: .8rem; text-align: center; }
 
 .privacy-note { margin: .7rem 0 1rem; color: var(--muted); font-size: .84rem; }

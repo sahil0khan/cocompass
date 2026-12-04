@@ -1,0 +1,16 @@
+{
+  "example-government-hospital": {
+    "level": "district_hospital",
+    "ownership": "government",
+    "emergency_24x7": true,
+    "verified_by": "EXAMPLE ONLY",
+    "verified_on": "2099-01-01"
+  },
+  "example-private-clinic": {
+    "level": "clinic",
+    "ownership": "private",
+    "specialties": ["general_medicine"],
+    "verified_by": "EXAMPLE ONLY",
+    "verified_on": "2099-01-01"
+  }
+}

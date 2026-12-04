@@ -1,0 +1,6163 @@
+[
+  {
+    "id": "mangaluru-a-j-hospital-research-centre-c5dd21",
+    "place_id": "ChIJu7cgLWhaozsRCa46UXIgNVY",
+    "osm_id": null,
+    "name": "A.J. Hospital & Research Centre",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "NH 66, Kuntikana, Mangaluru, Karnataka 575004, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.8988778,
+      "lng": 74.8465497
+    },
+    "phone": "0824 661 3333",
+    "website": "http://www.ajhospital.in/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed",
+        "invalid_phone"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "http://www.ajhospital.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "http://www.ajhospital.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:23+00:00"
+  },
+  {
+    "id": "mangaluru-kmc-hospital-mangaluru-d98b30",
+    "place_id": "ChIJJUnsk0laozsRUgM7RvLv6Pc",
+    "osm_id": null,
+    "name": "KMC Hospital Mangaluru",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Dr.B, R.Ambedkar Circle, Hampankatta, Mangaluru, Karnataka 575001, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.871980599999999,
+      "lng": 74.84883630000002
+    },
+    "phone": "1800 102 4647",
+    "website": "https://www.manipalhospitals.com/mangalore/?utm_source=Organic&utm_medium=GMB&utm_campaign=website-click",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed",
+        "invalid_phone"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "https://www.manipalhospitals.com/mangalore/?utm_source=Organic&utm_medium=GMB&utm_campaign=website-click",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:26+00:00"
+  },
+  {
+    "id": "mangaluru-indiana-hospital-heart-institute-ihhi-mangaluru-mangalore-c56729",
+    "place_id": "ChIJeXYjwyxaozsR4aAk8aWvsvo",
+    "osm_id": null,
+    "name": "Indiana Hospital & Heart Institute (IHHI) - Mangaluru/Mangalore",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Pumpwell, Mangaluru, Karnataka 575007, Pumpwell, Mangaluru, Karnataka 575002, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.8675982,
+      "lng": 74.8663304
+    },
+    "phone": "0824 288 0880",
+    "website": "https://www.indianahospital.in/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed",
+        "invalid_phone"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "https://www.indianahospital.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "https://www.indianahospital.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:29+00:00"
+  },
+  {
+    "id": "mangaluru-father-muller-hospital-7087e9",
+    "place_id": "ChIJO-1YKjNaozsRcvhW1RnWn3g",
+    "osm_id": null,
+    "name": "Father Muller Hospital",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "VV85+VF9, Father Muller's Rd, Kankanady, Mangaluru, Karnataka 575002, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.866668400000002,
+      "lng": 74.8586997
+    },
+    "phone": "0824 223 8000",
+    "website": "https://fathermuller.edu.in/frmullerhospital/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed",
+        "invalid_phone"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "https://fathermuller.edu.in/frmullerhospital/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "https://fathermuller.edu.in/frmullerhospital/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:33+00:00"
+  },
+  {
+    "id": "mangaluru-highland-hospital-f67276",
+    "place_id": "ChIJ-QMywTRaozsRhHca88uCJ_s",
+    "osm_id": null,
+    "name": "Highland Hospital",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Highlands, 1st floor, Highland hospital, Mother Theresa Road, Mother Theresa Rd, Kankanady, Mangaluru, Karnataka 575002, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.8664995,
+      "lng": 74.8546887
+    },
+    "phone": "0824 423 5555",
+    "website": "http://www.highlandhospital.in/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed",
+        "invalid_phone"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "http://www.highlandhospital.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "http://www.highlandhospital.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:35+00:00"
+  },
+  {
+    "id": "mangaluru-unity-hospital-23948a",
+    "place_id": "ChIJxeHO5DRaozsRCsqurZqliVU",
+    "osm_id": null,
+    "name": "Unity Hospital",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "P.B No.535, Highlands, Kankanady, Mangaluru, Karnataka 575002, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.867660899999999,
+      "lng": 74.8540711
+    },
+    "phone": "0824 424 5555",
+    "website": "http://www.unityhospital.in/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed",
+        "invalid_phone"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "http://www.unityhospital.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:37+00:00"
+  },
+  {
+    "id": "mangaluru-s-c-s-hospital-708a78",
+    "place_id": "ChIJ29rgITdaozsRP_iQ5iyYVgQ",
+    "osm_id": null,
+    "name": "S.C.S.Hospital",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Bendoorwell Main Rd, Balmatta, Mangaluru, Karnataka 575002, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.874417399999999,
+      "lng": 74.8551638
+    },
+    "phone": "0824 401 1100",
+    "website": "http://www.scshospital.org/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed",
+        "invalid_phone",
+        "website_unreachable"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "http://www.scshospital.org/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "http://www.scshospital.org/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:47+00:00"
+  },
+  {
+    "id": "mangaluru-new-city-hospital-fda671",
+    "place_id": "ChIJQ8olMKFQozsRimIE2p7A1lA",
+    "osm_id": null,
+    "name": "New City Hospital",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Kudla, Vidyaranya Marg, Opposite Shanishwara Temple, Mullakad, Konchady, Udupi, Mangaluru, Karnataka 575015, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.914141700000002,
+      "lng": 74.8559568
+    },
+    "phone": "093427 49251",
+    "website": "https://newcityinstitutes.in/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed",
+        "website_unreachable"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "https://newcityinstitutes.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:49+00:00"
+  },
+  {
+    "id": "mangaluru-tejasvini-hospital-f47bf5",
+    "place_id": "ChIJwTff_ThaozsRVe0HSACRDkw",
+    "osm_id": null,
+    "name": "Tejasvini Hospital",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Ground floor, Tejasvini Hospital, 3-30-2379, Kadri Temple Rd, Mallikatte, Kadri, Mangaluru, Karnataka 575003, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.880277399999999,
+      "lng": 74.85372389999999
+    },
+    "phone": "0824 288 0100",
+    "website": "http://www.tejasvinihospital.in/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed",
+        "invalid_phone",
+        "website_unreachable"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "http://www.tejasvinihospital.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "http://www.tejasvinihospital.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:52+00:00"
+  },
+  {
+    "id": "mangaluru-yenepoya-speciality-hospital-mangalore-bb25c8",
+    "place_id": "ChIJiZrpT05aozsRIGl86IvOcu0",
+    "osm_id": null,
+    "name": "Yenepoya Speciality Hospital, Mangalore",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "KSR Road, opp. Bishop's House, Kodailbail, Mangaluru, Karnataka 575003, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.873039799999999,
+      "lng": 74.8412242
+    },
+    "phone": "0824 423 8855",
+    "website": "http://www.yenepoyahospital.com/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed",
+        "invalid_phone"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "http://www.yenepoyahospital.com/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "http://www.yenepoyahospital.com/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:56+00:00"
+  },
+  {
+    "id": "mangaluru-janapriya-multi-specialty-hospital-08be25",
+    "place_id": "ChIJvT-yeQBZozsRx6n-J6F3AyE",
+    "osm_id": null,
+    "name": "Janapriya Multi-Specialty Hospital",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Kannur, Kodakkal, Padil, Mangaluru, Karnataka 575007, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.871075399999999,
+      "lng": 74.8961354
+    },
+    "phone": "0824 350 0786",
+    "website": "http://janapriyahospitals.com/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed",
+        "invalid_phone"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "http://janapriyahospitals.com/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "http://janapriyahospitals.com/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:53:09+00:00"
+  },
+  {
+    "id": "mangaluru-kmc-hospital-attavar-1203c2",
+    "place_id": "ChIJkY9EYLZbozsRFV3-QyeDFeg",
+    "osm_id": null,
+    "name": "KMC Hospital,Attavar",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Nandigudda Rd, Attavar, Mangaluru, Karnataka 575001, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.859035599999999,
+      "lng": 74.84808819999999
+    },
+    "phone": "0824 228 5000",
+    "website": "http://kmchattavar.com/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed",
+        "invalid_phone",
+        "website_unreachable"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "http://kmchattavar.com/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "http://kmchattavar.com/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:53:22+00:00"
+  },
+  {
+    "id": "mangaluru-srinivas-hospital-d545c7",
+    "place_id": "ChIJu49UgnJSozsREB7y4JG9RoI",
+    "osm_id": null,
+    "name": "Srinivas Hospital",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Srinivas Integrated Campus, Mukka, Srinivasnagar, Surathkal, Mangaluru, Karnataka 574146, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.021561499999999,
+      "lng": 74.79189389999999
+    },
+    "phone": "0824 247 8586",
+    "website": "https://srinivashospital.org/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed",
+        "invalid_phone"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "https://srinivashospital.org/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "https://srinivashospital.org/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:53:26+00:00"
+  },
+  {
+    "id": "mangaluru-justice-k-s-hegde-charitable-hospital-6d6208",
+    "place_id": "ChIJWTzND6VeozsRwh5zgrhBdAs",
+    "osm_id": null,
+    "name": "Justice K.S Hegde Charitable hospital",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Deralakatte, Mangaluru, Kotekar, Karnataka 575018, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.8078662,
+      "lng": 74.8882412
+    },
+    "phone": "089710 10000",
+    "website": "https://kshegdehospital.in/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "https://kshegdehospital.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "https://kshegdehospital.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:53:29+00:00"
+  },
+  {
+    "id": "mangaluru-tara-hospital-a-unit-of-ramesh-bharathi-healthcare-pvt-ltd-d3b12e",
+    "place_id": "ChIJSYhYmE1aozsR6MnMsnPsr-A",
+    "osm_id": null,
+    "name": "Tara Hospital (A unit of Ramesh Bharathi Healthcare PVT LTD)",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "VR9R+P3R, GHS Rd, below Tara Clinic, Bhavathi, Hampankatta, Mangaluru, Karnataka 575001, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.8695697,
+      "lng": 74.8400702
+    },
+    "phone": "0824 242 7319",
+    "website": "http://www.tarahospital.co.in/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed",
+        "invalid_phone"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "http://www.tarahospital.co.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "http://www.tarahospital.co.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:53:41+00:00"
+  },
+  {
+    "id": "mangaluru-wenlock-district-hospital-5a6fd4",
+    "place_id": "ChIJo1y180xaozsRiKYaywXgp9E",
+    "osm_id": null,
+    "name": "Wenlock District Hospital",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Hospital, Hampankatta, Mangaluru, Karnataka 575001, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.867179,
+      "lng": 74.8425321
+    },
+    "phone": null,
+    "website": "https://wenlockdistricthospital.in/",
+    "level": "district_hospital",
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed",
+        "missing_evidence:level"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "https://wenlockdistricthospital.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "https://wenlockdistricthospital.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:53:44+00:00"
+  },
+  {
+    "id": "mangaluru-colaco-hospital-6871af",
+    "place_id": "ChIJyaUHSzFaozsRTW649UfYJR8",
+    "osm_id": null,
+    "name": "COLACO HOSPITAL",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Bendoorwell Main Rd, Bendoorwell, Bendoor, Mangaluru, Karnataka 575002, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.872805999999999,
+      "lng": 74.85665259999999
+    },
+    "phone": "063649 32400",
+    "website": "http://colacohospital.com/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed",
+        "website_unreachable"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "http://colacohospital.com/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "http://colacohospital.com/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:53:47+00:00"
+  },
+  {
+    "id": "mangaluru-jayashree-hospital-4221b9",
+    "place_id": "ChIJxTfg-r9bozsRf7kBukr6qeg",
+    "osm_id": null,
+    "name": "Jayashree Hospital",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "KSR Road, Hampankatta, Mangaluru, Karnataka 575001, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.8721154,
+      "lng": 74.84263899999999
+    },
+    "phone": "0824 244 0263",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source",
+        "invalid_phone"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-city-hospital-481df5",
+    "place_id": "ChIJ3-d5eNFbozsRkzrZMRyicSQ",
+    "osm_id": null,
+    "name": "CITY HOSPITAL",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Ground Floor, City hospital, Mallikatte Rd, Mallikatte, Kadri, Mangaluru, Karnataka 575003, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.8796415,
+      "lng": 74.8531222
+    },
+    "phone": "0824 221 7901",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source",
+        "invalid_phone"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-kmc-hospital-attavar-blossom-cb35a6",
+    "place_id": "ChIJg_GeEdFbozsRB2y9t6mQhVc",
+    "osm_id": null,
+    "name": "KMC Hospital, Attavar - BLOSSOM",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "4th Floor, KMC Hospital, Tower 2, Nandigudda Rd, Attavar, Mangaluru, Karnataka 575001, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.859346799999999,
+      "lng": 74.84816459999999
+    },
+    "phone": "0824 228 5000",
+    "website": "https://kmchattavar.com/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed",
+        "invalid_phone",
+        "website_unreachable"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "https://kmchattavar.com/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "https://kmchattavar.com/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:53:50+00:00"
+  },
+  {
+    "id": "mangaluru-urban-primary-health-centre-bejai-71c540",
+    "place_id": "ChIJkaPLtUBbozsR63H4Q_94v0c",
+    "osm_id": null,
+    "name": "Urban primary health centre bejai",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "VRQR+GMG, Bejai Kavoor Rd, Pragati Colony, Bejai, Mangaluru, Karnataka 575004, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.8888229,
+      "lng": 74.84169829999999
+    },
+    "phone": null,
+    "website": null,
+    "level": "PHC",
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source",
+        "missing_evidence:level"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-prathamika-arogya-kendra-bondel-026da0",
+    "place_id": "ChIJObO95dxRozsRvuaj_g5Z_2c",
+    "osm_id": null,
+    "name": "Prathamika Arogya Kendra Bondel",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "WVF9+PQG, Padushedde Rd, Bondel, Padushedde, Karnataka 575008, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.9243077,
+      "lng": 74.8694561
+    },
+    "phone": null,
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-urban-primary-health-center-kuloor-885f57",
+    "place_id": "ChIJdZ7WdhJRozsRW6OxqQ22jlU",
+    "osm_id": null,
+    "name": "Urban Primary Health Center Kuloor",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Rayikatte Road, near VA office, Kuloor, Kavoor, Mangaluru, Karnataka 575013, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.9265796,
+      "lng": 74.8308572
+    },
+    "phone": "0824 297 2798",
+    "website": "https://www.dkhfw.in/urban-primary-health-centers/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed",
+        "invalid_phone"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "https://www.dkhfw.in/urban-primary-health-centers/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "https://www.dkhfw.in/urban-primary-health-centers/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:53:55+00:00"
+  },
+  {
+    "id": "mangaluru-shakthinagar-urban-primary-health-center-592455",
+    "place_id": "ChIJywdjZ91bozsRtTAFqTdiVFM",
+    "osm_id": null,
+    "name": "Shakthinagar Urban Primary Health Center",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "9-22, Shakthinagar Main Rd, Bikarnakatte Kaikamba, Mangaluru, Karnataka 575016, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.9006639,
+      "lng": 74.87692539999999
+    },
+    "phone": null,
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-primary-health-centre-vamanjoor-thiruvail-7677a0",
+    "place_id": "ChIJ50cz62NXozsRZTbdRQhhiGk",
+    "osm_id": null,
+    "name": "Primary Health Centre- Vamanjoor(Thiruvail)",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "WW93+5W7, Thiruvail, Vamanjoor, Mangaluru, Karnataka 575028, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.9179246,
+      "lng": 74.9047976
+    },
+    "phone": null,
+    "website": null,
+    "level": "PHC",
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source",
+        "missing_evidence:level"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-primary-health-centre-surathkal-3a554c",
+    "place_id": "ChIJMUUDyvJRozsR8PL2uUwKHy0",
+    "osm_id": null,
+    "name": "Primary Health Centre Surathkal",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "XRP3+WJ5, Maidan Rd, Hosabettu, Surathkal, Mangaluru, Karnataka 575014, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.9872737,
+      "lng": 74.8041229
+    },
+    "phone": null,
+    "website": null,
+    "level": "PHC",
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source",
+        "missing_evidence:level"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-urban-primary-health-centre-padil-dd72e1",
+    "place_id": "ChIJJU3PwohZozsR24IfOmVzZG8",
+    "osm_id": null,
+    "name": "Urban Primary Health Centre, Padil",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "VVCP+RF4, near amrutha college, Padil, Mangaluru, Karnataka 575007, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.8720067,
+      "lng": 74.886218
+    },
+    "phone": "0824 223 1258",
+    "website": null,
+    "level": "PHC",
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source",
+        "invalid_phone",
+        "missing_evidence:level"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-urban-primary-health-centre-yekkur-4e7037",
+    "place_id": "ChIJb4pll4FZozsRIsCm96_aveQ",
+    "osm_id": null,
+    "name": "Urban Primary Health Centre, Yekkur",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "On way to Kavu Panchalingeshwara Temple, Yekkur Bridge, Ekkur, Mangaluru, Karnataka 575009, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.859691999999999,
+      "lng": 74.8717439
+    },
+    "phone": null,
+    "website": null,
+    "level": "PHC",
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source",
+        "missing_evidence:level"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-urban-primary-health-center-kulai-e062c9",
+    "place_id": "ChIJY0NdF8dRozsRdgmiF5GNAr0",
+    "osm_id": null,
+    "name": "Urban Primary Health Center, Kulai",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Corporation Building, Hosabettu Kulai Rd, opp. Venkatramana School, Honnakatte, Surathkal, Mangaluru, Karnataka 575019, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.9693125,
+      "lng": 74.8074019
+    },
+    "phone": null,
+    "website": "http://www.dkhfw.in/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "http://www.dkhfw.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "http://www.dkhfw.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:53:57+00:00"
+  },
+  {
+    "id": "mangaluru-urban-primary-health-center-0a38f7",
+    "place_id": "ChIJk5jy371bozsRkJl9_9kO10k",
+    "osm_id": null,
+    "name": "Urban primary health center",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "VR6M+P36, MPT Road, Bunder, Mangaluru, Karnataka 575001, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.8617953,
+      "lng": 74.8326301
+    },
+    "phone": null,
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-primary-health-centre-bajpe-d1dd1a",
+    "place_id": "ChIJlzI_zLhWozsRCEnYKVPcodg",
+    "osm_id": null,
+    "name": "Primary Health Centre Bajpe",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "SH 101, SH 101, Bajpe, Karnataka 574142, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.981800199999999,
+      "lng": 74.8913154
+    },
+    "phone": null,
+    "website": "http://www.karnataka.gov.in/",
+    "level": "PHC",
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed",
+        "website_unreachable",
+        "missing_evidence:level"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "http://www.karnataka.gov.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:54:17+00:00"
+  },
+  {
+    "id": "mangaluru-primary-healthcare-centre-kotekar-d90116",
+    "place_id": "ChIJr2zD-ZVeozsRjJ9LfkjN64U",
+    "osm_id": null,
+    "name": "Primary Healthcare Centre, Kotekar",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "QVP6+8W3, Ullal, Kotekar, Karnataka 575022, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.7857527,
+      "lng": 74.8623054
+    },
+    "phone": "0824 228 0426",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source",
+        "invalid_phone"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-primary-health-centre-4a4969",
+    "place_id": "ChIJ2zETRERRozsRbBJkU8nhdHc",
+    "osm_id": null,
+    "name": "Primary Health Centre",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "XRVM+J4F, Unnamed Road, Katipalla, Mangaluru, Karnataka 575030, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.9940736,
+      "lng": 74.8328003
+    },
+    "phone": null,
+    "website": null,
+    "level": "PHC",
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source",
+        "missing_evidence:level"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-urban-primary-health-center-jeppu-b11f38",
+    "place_id": "ChIJdSRI5TdbozsRyGI7U5Ff81k",
+    "osm_id": null,
+    "name": "Urban Primary Health Center, Jeppu",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "23-9-690, Mangaladevi Temple Rd, Mangala Nagar, Mangaluru, Karnataka 575001, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.8498082,
+      "lng": 74.8489003
+    },
+    "phone": null,
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-primary-health-centre-pavoor-boliyar-aa6f0f",
+    "place_id": "ChIJTdezXB9ZozsRP_aoneqMssQ",
+    "osm_id": null,
+    "name": "Primary Health Centre, Pavoor, Boliyar",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "VX22+8GC, Inoli Rd, Pavoor, Karnataka 574199, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.8508107,
+      "lng": 74.9512695
+    },
+    "phone": null,
+    "website": null,
+    "level": "PHC",
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source",
+        "missing_evidence:level"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-prathamika-arogya-kendra-phc-adyar-a4f1bc",
+    "place_id": "ChIJlW3tW1VYozsRwmtlgTHLY20",
+    "osm_id": null,
+    "name": "Prathamika Arogya Kendra - PHC Adyar",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "VWCC+3Q7, Adyar Garden Rd, Mangaluru, Adyar, Karnataka 575007, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.870156900000001,
+      "lng": 74.9219229
+    },
+    "phone": null,
+    "website": null,
+    "level": "PHC",
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source",
+        "missing_evidence:level"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "moodbidri-primary-health-centre-beluvai-16c91c",
+    "place_id": "ChIJOcxqDj5VuzsRkQaqpEwMllI",
+    "osm_id": null,
+    "name": "PRIMARY HEALTH CENTRE BELUVAI",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "4X9W+RFW, Solapur - Mangaluru Hwy, Beluvai, Karnataka 574213, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.119615399999999,
+      "lng": 74.9962163
+    },
+    "phone": null,
+    "website": null,
+    "level": "PHC",
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source",
+        "missing_evidence:level"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-primary-health-centre-3e4e5d",
+    "place_id": "ChIJz-INWq9TozsRUDJb6RnwP2Q",
+    "osm_id": null,
+    "name": "Primary Health Centre",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "2RRF+C7F, Kemral, Atthuru, Karnataka 574146, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.041062499999999,
+      "lng": 74.82317189999999
+    },
+    "phone": null,
+    "website": null,
+    "level": "PHC",
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source",
+        "missing_evidence:level"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-kiocl-health-center-b9c5ac",
+    "place_id": "ChIJHXr-6rpQozsR2hcayxO4KdU",
+    "osm_id": null,
+    "name": "KIOCL Health Center",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "WVF7+232, KIOCL Township, Kavoor, Mangaluru, Karnataka 575015, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.9225012,
+      "lng": 74.8626493
+    },
+    "phone": null,
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-community-health-center-government-of-karnataka-206608",
+    "place_id": "ChIJOYTkai9ZozsRhKj4sBFR2Y4",
+    "osm_id": null,
+    "name": "Community health center government of Karnataka",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "VXQ3+V54, Omzoor, Meremajalu, Karnataka 574143, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.889647199999999,
+      "lng": 74.9529575
+    },
+    "phone": null,
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-namma-clinic-kunjathbail-0756e0",
+    "place_id": "ChIJiUL7_UtRozsRKlKV8aI12RE",
+    "osm_id": null,
+    "name": "NAMMA CLINIC KUNJATHBAIL",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "MIG-2-9, MIG-2-9, Kunjathbail Rd, Karnataka Housing Board Colony, Kavoor, Mangaluru, Karnataka 575015, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.940276400000002,
+      "lng": 74.85475269999999
+    },
+    "phone": null,
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-kudupu-phc-28e8c5",
+    "place_id": "ChIJ9TwLWQBXozsRXJQ8oa-zXX0",
+    "osm_id": null,
+    "name": "Kudupu PHC",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "WW93+5W7, Thiruvail, Vamanjoor, Mangaluru, Karnataka 575028, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.917939599999999,
+      "lng": 74.9047097
+    },
+    "phone": null,
+    "website": null,
+    "level": "PHC",
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source",
+        "missing_evidence:level"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "moodbidri-community-health-centre-moodabidri-c38bb9",
+    "place_id": "ChIJu9WCVgCrpDsRRcqdm8yYCpE",
+    "osm_id": null,
+    "name": "Community health centre, Moodabidri",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "3X8W+Q76, Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.066912499999999,
+      "lng": 74.9956406
+    },
+    "phone": null,
+    "website": null,
+    "level": "CHC",
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source",
+        "missing_evidence:level"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-govt-health-center-7c7df3",
+    "place_id": "ChIJMdljzL5RozsR6LnyCMqANww",
+    "osm_id": null,
+    "name": "Govt. Health Center",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "XR95+Q5R, Hosabettu, Surathkal, Mangaluru, Karnataka 575019, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.969494599999999,
+      "lng": 74.807885
+    },
+    "phone": null,
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-urban-primary-helth-center-e5bc7f",
+    "place_id": "ChIJAVGr4_ZbozsRmxhVrIBJfro",
+    "osm_id": null,
+    "name": "Urban Primary Helth Center",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "MJM Rd, Bengre, Kasba Bengre, Mangaluru, Karnataka 575013, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.8582226,
+      "lng": 74.8253495
+    },
+    "phone": null,
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "moodbidri-community-health-officer-3da816",
+    "place_id": "ChIJtV1CUHyrpDsRp8KzHk7xyvw",
+    "osm_id": null,
+    "name": "Community health officer",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "Thenkamijar, Kallamundkur, Badagayedapadavu, Karnataka 574225, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.021308699999999,
+      "lng": 74.9764024
+    },
+    "phone": null,
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-kanachur-urban-health-centre-595480",
+    "place_id": "ChIJd4l3jthbozsR2NBeupi1BwI",
+    "osm_id": null,
+    "name": "Kanachur Urban health Centre",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Alfa Center, 16-3-75/33, Kankanady Bypass Rd, Kankanady, Mangaluru, Karnataka 575002, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.8694522,
+      "lng": 74.8586049
+    },
+    "phone": null,
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-namma-clinic-kodikal-8c8b5d",
+    "place_id": "ChIJb5BfnfBbozsRGSQqU6wjKjo",
+    "osm_id": null,
+    "name": "NAMMA CLINIC KODIKAL",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "1-2/52/20, Kottara, Mangaluru, Karnataka 575006, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.901067999999999,
+      "lng": 74.8339697
+    },
+    "phone": null,
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-adyapady-subcentre-34d920",
+    "place_id": "ChIJafraasBXozsR0TeMZMeswQM",
+    "osm_id": null,
+    "name": "Adyapady subcentre",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Adypady, health and wellness center, government school, opposite of adyapady, near post office, Mangaluru, Adyapady, Karnataka 574142, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.954910400000001,
+      "lng": 74.8904634
+    },
+    "phone": null,
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-chetan-nagar-rhcdc-84f549",
+    "place_id": "ChIJG_-VOyBdozsRo64qtElx4AU",
+    "osm_id": null,
+    "name": "Chetan nagar RHCDC",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "RV46+8JG, Kumpala Rd, Ullal, Kumpala Village, Someshwara, Karnataka 575022, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.805813599999999,
+      "lng": 74.8615798
+    },
+    "phone": "063645 51657",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-prabhu-clinic-07f071",
+    "place_id": "ChIJl4gWhIJbozsRRnHUYB5byX4",
+    "osm_id": null,
+    "name": "Prabhu Clinic",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Konchadi road, opposite to Karnataka Bank, Derebail, Mangaluru, Karnataka 575006, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.9059981,
+      "lng": 74.8474418
+    },
+    "phone": null,
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-derebail-clinic-clinical-laboratory-e95195",
+    "place_id": "ChIJMc0OXVFbozsRRnwJ_u1aM40",
+    "osm_id": null,
+    "name": "Derebail Clinic & Clinical Laboratory",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "beside Apollo Pharmacy, near Derebail, Church, Derebail, Mangaluru, Karnataka 575006, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.9026863,
+      "lng": 74.8447181
+    },
+    "phone": "098440 86539",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-dr-vrinda-shetty-vaishnavi-clinic-0f06a5",
+    "place_id": "ChIJmxfYUhBaozsRW7TFZgMkWeY",
+    "osm_id": null,
+    "name": "Dr Vrinda Shetty -Vaishnavi Clinic",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Yeyyadi, Mangaluru, Karnataka 575008, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.897369,
+      "lng": 74.859534
+    },
+    "phone": null,
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-sri-bhramari-clinic-8b5caa",
+    "place_id": "ChIJPz6gbQBRozsR4O_kHTQFLg0",
+    "osm_id": null,
+    "name": "Sri Bhramari Clinic",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "WRGR+C9R, Padukodi, Mangaluru, Karnataka 575013, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.9261027,
+      "lng": 74.84089089999999
+    },
+    "phone": null,
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-falnir-clinic-3bccc6",
+    "place_id": "ChIJfXzlr0taozsRdJmcdcsJNx8",
+    "osm_id": null,
+    "name": "Falnir Clinic",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Don Bosco Road, Falnir Rd, Hampankatta, Mangaluru, Karnataka 575001, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.8688179,
+      "lng": 74.8472176
+    },
+    "phone": "0824 242 2167",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source",
+        "invalid_phone"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-pooja-clinic-e86a24",
+    "place_id": "ChIJv4_q5epRozsR_yxuY1hEgtA",
+    "osm_id": null,
+    "name": "Pooja Clinic",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Kordabbu Stana, Mullerkad, Akashbhavan Road, Derebail, Mangaluru, Karnataka 575015, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.9130974,
+      "lng": 74.850808
+    },
+    "phone": null,
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-bhramari-clinic-skin-ent-and-allergy-centre-57f02b",
+    "place_id": "ChIJtcKNOQBRozsRQ-KQWr1F0P4",
+    "osm_id": null,
+    "name": "Bhramari Clinic Skin, ENT and Allergy Centre",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "First Floor, Surya Aman Arcade, Airport Rd, above Hap daily, Padavinangady, Mangaluru, Karnataka 575008, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.914031,
+      "lng": 74.8689376
+    },
+    "phone": "080883 42466",
+    "website": "https://www.clinicia.com/calendar/book?u=67471",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "https://www.clinicia.com/calendar/book?u=67471",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "https://www.clinicia.com/calendar/book?u=67471",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:54:25+00:00"
+  },
+  {
+    "id": "mangaluru-vatsala-clinic-a6a6e2",
+    "place_id": "ChIJJTgsSaFRozsRel3xL_BW8QU",
+    "osm_id": null,
+    "name": "Vatsala clinic",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Padavinangady, Konchady, Mangaluru, Karnataka 575008, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.911665399999999,
+      "lng": 74.8691465
+    },
+    "phone": "094822 53983",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-skin-clinic-ff6aa9",
+    "place_id": "ChIJQ8olMKFQozsRVjqmpol1l2A",
+    "osm_id": null,
+    "name": "Skin Clinic",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "1st Floor, Millenium Tower, opposite Hyland Hospital, Mullakad, Bunder, Mangaluru, Karnataka 575015, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.914141700000002,
+      "lng": 74.8559568
+    },
+    "phone": "096201 23030",
+    "website": "https://www.theskinclinic.org.in/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "https://www.theskinclinic.org.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "https://www.theskinclinic.org.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:54:37+00:00"
+  },
+  {
+    "id": "mangaluru-arogyam-holistic-health-clinic-dr-ananya-phadke-55c42c",
+    "place_id": "ChIJyTGSsCJbozsRmX7XkTIweXQ",
+    "osm_id": null,
+    "name": "Arogyam Holistic Health Clinic - Dr.Ananya Phadke",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Basement Floor, N Square Complex, B3, near Karnataka Bank, Derebail, Mangaluru, Karnataka 575006, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.906069599999999,
+      "lng": 74.8471135
+    },
+    "phone": "099804 81272",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-dr-prats-positive-health-clinic-503d38",
+    "place_id": "ChIJ3YgpmIpRozsRGgfzmTpv3hU",
+    "osm_id": null,
+    "name": "Dr.Prats positive health clinic",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "1st Main Rd, Prashant Nagar, Derebail, Mangaluru, Karnataka 575006, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.9051016,
+      "lng": 74.84533130000001
+    },
+    "phone": "093538 95479",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-janatha-clinic-406ea8",
+    "place_id": "ChIJ1Sz1xQ5bozsRV112mkJsqeQ",
+    "osm_id": null,
+    "name": "JANATHA CLINIC",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Eden Friends Club, Kodange Rd, Nanthoor, Kulshekar, Mangaluru, Karnataka 575005, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.893461499999999,
+      "lng": 74.8641002
+    },
+    "phone": "084313 42406",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-mohini-clinic-21bcd0",
+    "place_id": "ChIJ02TDDUBaozsREG7fJTeXlY4",
+    "osm_id": null,
+    "name": "Mohini Clinic",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "213, 2nd Floor, VRPX+5GR Paradise Streak, Bejai Main Rd, Mallikatte, Kadri, Mangaluru, Karnataka 575004, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.885482500000002,
+      "lng": 74.8487528
+    },
+    "phone": "0824 221 1881",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source",
+        "invalid_phone"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-dr-maumita-s-meditrust-clinic-and-diagnostics-6c4919",
+    "place_id": "ChIJO9KD4zNbozsRDCTjN5YqRDI",
+    "osm_id": null,
+    "name": "Dr Maumita's MediTrust Clinic and Diagnostics",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Basement, vyasanagar, Viswas Sagar Apartment, Kadri Hills, Yeyyadi, Mangaluru, Karnataka 575004, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.8964615,
+      "lng": 74.85371289999999
+    },
+    "phone": "094021 33875",
+    "website": "https://dr-maumitas-meditrust.grexa.site/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "https://dr-maumitas-meditrust.grexa.site/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:54:38+00:00"
+  },
+  {
+    "id": "mangaluru-cure-care-clinics-sushidhama-building-kjk-road-ponjimogaru-mangalore-575013-e92d06",
+    "place_id": "ChIJWWSWdS1RozsRCRARYfL8sv4",
+    "osm_id": null,
+    "name": "CURE&CARE CLINICS,SUSHIDHAMA BUILDING ,KJK Road PONJIMOGARU ,MANGALORE -575013",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Cure&Care clinic, sushidhama building, near kjk ballal road, opposite of Shree Heights, Padukodi, Mangaluru, Karnataka 575013, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.9262108,
+      "lng": 74.83936609999999
+    },
+    "phone": "079752 65643",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-swaasthya-clinic-862f02",
+    "place_id": "ChIJsY9wEQBbozsRnGxhe_2uqHA",
+    "osm_id": null,
+    "name": "SWAASTHYA CLINIC",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Groud floor, Datta chris apartment, Shediguri, Ashok Nagar, Mangaluru, Karnataka 575006, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.8996262,
+      "lng": 74.8265969
+    },
+    "phone": "063611 80905",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-mangala-health-centre-9e1cbd",
+    "place_id": "ChIJ59TIBYNZozsROIUrII7X52w",
+    "osm_id": null,
+    "name": "Mangala Health Centre",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "VVCM+882, 1st Cross Road, opp. Bajal, Padil, Mangaluru, Karnataka 575007, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.8707616,
+      "lng": 74.8832688
+    },
+    "phone": "076194 51245",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-dr-r-s-mahale-s-clinic-1bf4a3",
+    "place_id": "ChIJQ8olMKFQozsRynxM34LZK68",
+    "osm_id": null,
+    "name": "Dr R S Mahale's Clinic",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Jabtaz Complex, Highlands Falnir Road, Mullakad, Konchady, Mangaluru, Karnataka 575015, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.914141700000002,
+      "lng": 74.8559568
+    },
+    "phone": null,
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-medilife-clinic-lab-sample-processed-agilus-diagnostics-a00d54",
+    "place_id": "ChIJjwVRZrpbozsR4k0gL4bJ31k",
+    "osm_id": null,
+    "name": "MEDILIFE CLINIC & LAB( sample processed @ AGILUS DIAGNOSTICS)",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Medilife Clinic, N Square Complex, Bejai Kavoor Rd, above Karnataka Bank, Derebail, Mangaluru, Karnataka 575006, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.906108099999999,
+      "lng": 74.8471495
+    },
+    "phone": "063636 48116",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-konchady-clinic-353b93",
+    "place_id": "ChIJG1na6ZBbozsRncLvmSTKCKk",
+    "osm_id": null,
+    "name": "Konchady clinic",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Konchady clinic, Opposite Vidya Higher Primary school Derebail, Konchady, Mangaluru, Karnataka 575006, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.9072333,
+      "lng": 74.8488835
+    },
+    "phone": "077959 35001",
+    "website": "https://spano360photo.github.io/Konchady-Clinic/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "https://spano360photo.github.io/Konchady-Clinic/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "https://spano360photo.github.io/Konchady-Clinic/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:54:40+00:00"
+  },
+  {
+    "id": "mangaluru-aj-hospital-emergency-department-9c7101",
+    "place_id": "ChIJtWlrVwBbozsROAcFhCgth3I",
+    "osm_id": null,
+    "name": "AJ hospital Emergency Department",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "VRXW+FC6, Kuntikan, Mangaluru, Karnataka 575004, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.8984624,
+      "lng": 74.845854
+    },
+    "phone": null,
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-father-muller-emergency-ward-aa8cfc",
+    "place_id": "ChIJLb4BLzNaozsRhODux19PnHg",
+    "osm_id": null,
+    "name": "Father Muller Emergency Ward",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "VV85+JHG, Near Kankanady Junction, Kankanady, Mangaluru, Karnataka 575002, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.866567,
+      "lng": 74.858954
+    },
+    "phone": "0824 243 5100",
+    "website": "https://fathermuller.edu.in/frmullerhospital/contact-father-muller.php",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed",
+        "invalid_phone",
+        "website_unreachable"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "https://fathermuller.edu.in/frmullerhospital/contact-father-muller.php",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:54:44+00:00"
+  },
+  {
+    "id": "mangaluru-yenepoya-emergency-24-7-64f6ea",
+    "place_id": "ChIJP0-vyRtfozsRNtwgSkXLLD8",
+    "osm_id": null,
+    "name": "Yenepoya Emergency 24 * 7",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Yenepoya Medical College Hospital Campus, Deralakatte, Kotekar, Karnataka 575018, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.8126778,
+      "lng": 74.88073279999999
+    },
+    "phone": null,
+    "website": "http://www.yenepoya.edu.in/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "http://www.yenepoya.edu.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:54:46+00:00"
+  },
+  {
+    "id": "mangaluru-a-j-hospital-pet-ct-205ed2",
+    "place_id": "ChIJda9PdnJaozsRLKItrA0OUqM",
+    "osm_id": null,
+    "name": "A J Hospital - PET/CT",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "VRXW+JP4, NH 66, Kuntikan, Mangaluru, Karnataka 575004, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.8990115,
+      "lng": 74.8468384
+    },
+    "phone": "0824 222 5533",
+    "website": "http://www.ajhospital.in/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed",
+        "invalid_phone"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "http://www.ajhospital.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "http://www.ajhospital.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:54:52+00:00"
+  },
+  {
+    "id": "mangaluru-mangala-hospital-mangala-kidney-foundation-2c37d2",
+    "place_id": "ChIJ8bkcOzhaozsRUi-30DPXe5o",
+    "osm_id": null,
+    "name": "Mangala Hospital & Mangala Kidney Foundation",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Vajra Hills, Kadri Rd, Mallikatte, Kadri, Mangaluru, Karnataka 575003, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.8776669,
+      "lng": 74.8526004
+    },
+    "phone": "074068 80222",
+    "website": "https://mangalahospital.in/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed",
+        "website_unreachable"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "https://mangalahospital.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "https://mangalahospital.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:54:57+00:00"
+  },
+  {
+    "id": "mangaluru-lady-goschen-hospital-a3f073",
+    "place_id": "ChIJbyKER01aozsRxlsLxACmRpw",
+    "osm_id": null,
+    "name": "Lady Goschen Hospital",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Maidan Rd, Bhavathi, Hampankatta, Mangaluru, Karnataka 575001, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.8652044,
+      "lng": 74.8385711
+    },
+    "phone": null,
+    "website": "http://ladygoschenhospital.com/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed",
+        "website_unreachable"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "http://ladygoschenhospital.com/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "http://ladygoschenhospital.com/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:55:03+00:00"
+  },
+  {
+    "id": "mangaluru-a-j-hospital-urban-health-centre-46ec9f",
+    "place_id": "ChIJa4BIdxdRozsR3VTxV9GlmKU",
+    "osm_id": null,
+    "name": "A J Hospital Urban health centre",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "WVF5+JHH, Kavoor, Mangaluru, Karnataka 575015, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.924054799999999,
+      "lng": 74.8589844
+    },
+    "phone": null,
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-wenlock-hospital-super-speciality-block-68c31f",
+    "place_id": "ChIJdxdTC6RbozsRG5VAD859FDg",
+    "osm_id": null,
+    "name": "Wenlock hospital super speciality block",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "VR8V+GH8, Hampankatta, Mangaluru, Karnataka 575001, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.866287999999999,
+      "lng": 74.8439396
+    },
+    "phone": "0824 242 2300",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source",
+        "invalid_phone"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-k-m-c-hospital-02a811",
+    "place_id": "ChIJQ8olMKFQozsRlhs6YbDSOI4",
+    "osm_id": null,
+    "name": "K M c Hospital",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Renjala, Konchady, Mangaluru, Karnataka 575015, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.914141700000002,
+      "lng": 74.8559568
+    },
+    "phone": "0824 222 2227",
+    "website": "https://www.manipalhospitals.com/mangalore/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed",
+        "invalid_phone"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "https://www.manipalhospitals.com/mangalore/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "https://www.manipalhospitals.com/mangalore/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:55:08+00:00"
+  },
+  {
+    "id": "mangaluru-e-s-i-hospital-kadri-mangalore-0c8423",
+    "place_id": "ChIJD6_EtDFaozsRU1GRr69O81w",
+    "osm_id": null,
+    "name": "E.S.I. HOSPITAL KADRI MANGALORE",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "3rd Cross Rd, Shivabagh, VVG5+2XQ, Kadri, Bendoor, Mangaluru, Karnataka 575002, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.8745554,
+      "lng": 74.8607408
+    },
+    "phone": "0824 221 8630",
+    "website": "http://www.esic.nic.in/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed",
+        "invalid_phone",
+        "website_unreachable"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "http://www.esic.nic.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:55:13+00:00"
+  },
+  {
+    "id": "mangaluru-government-hospital-047fa9",
+    "place_id": "ChIJ__-_tfJRozsRYVhx7BhcfpM",
+    "osm_id": null,
+    "name": "Government Hospital",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "XRP3+VFC, Maidan Rd, Hosabettu, Surathkal, Mangaluru, Karnataka 575014, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.98719,
+      "lng": 74.8036463
+    },
+    "phone": null,
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-government-tuberculosis-hospital-99fa92",
+    "place_id": "ChIJvQv23WdXozsR1x8PxCugJeQ",
+    "osm_id": null,
+    "name": "Government Tuberculosis Hospital",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Pilkula, Vamanjoor, Mangaluru, Moodushedde, Karnataka 575028, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.923928,
+      "lng": 74.8989589
+    },
+    "phone": null,
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-government-hospital-eliyarpadau-phc-e766a8",
+    "place_id": "ChIJe3LaHjtZozsR2S1NVXRcivk",
+    "osm_id": null,
+    "name": "Government Hospital Eliyarpadau PHC",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "RWQ5+926, Eliyar Padavu, Amblamogru, Karnataka 575017, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.838420399999999,
+      "lng": 74.90751159999999
+    },
+    "phone": null,
+    "website": null,
+    "level": "PHC",
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source",
+        "missing_evidence:level"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-bhats-nursing-home-8a8749",
+    "place_id": "ChIJ-a3HTmdaozsRKxOzKzY2dvA",
+    "osm_id": null,
+    "name": "BHATS NURSING HOME",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "7th Cross Rd, Gandhinagar, Mangaluru, Karnataka 575003, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.8878966,
+      "lng": 74.83351119999999
+    },
+    "phone": "072046 06383",
+    "website": "http://bhatsnursinghome.com/Index.html",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed",
+        "website_unreachable"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "http://bhatsnursinghome.com/Index.html",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "http://bhatsnursinghome.com/Index.html",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:55:19+00:00"
+  },
+  {
+    "id": "mangaluru-vishal-children-s-maternity-clinic-499c5e",
+    "place_id": "ChIJeZCuhFxaozsRyrcqprMSDWA",
+    "osm_id": null,
+    "name": "Vishal Children's & Maternity Clinic",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "West Kodialguthu, Mannagudda Rd, Kodailbail, Mangaluru, Karnataka 575003, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.879498499999999,
+      "lng": 74.8361558
+    },
+    "phone": "0824 249 3032",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source",
+        "invalid_phone"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-mangalore-nursing-home-bcc099",
+    "place_id": "ChIJyzISvjZaozsRBp8OUrAHass",
+    "osm_id": null,
+    "name": "Mangalore Nursing Home",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Kankanady Bypass Rd, Upper, Bendoor, Mangaluru, Karnataka 575002, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.872637099999999,
+      "lng": 74.85509619999999
+    },
+    "phone": "0824 221 8316",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source",
+        "invalid_phone"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-dr-arthika-s-wellness-clinic-for-women-4d4589",
+    "place_id": "ChIJbVGU-XBbozsRXVkk3LBglGM",
+    "osm_id": null,
+    "name": "Dr. Arthika's Wellness clinic for women",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "First floor, Sanjeevini clinic, West gate pride building, Falnir Rd, opp. Bharat petroleum, Attavar, Mangaluru, Karnataka 575002, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.8676268,
+      "lng": 74.852094
+    },
+    "phone": "093261 10647",
+    "website": "http://drarthikaswellnessclinic.com/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "http://drarthikaswellnessclinic.com/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "http://drarthikaswellnessclinic.com/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:55:25+00:00"
+  },
+  {
+    "id": "mangaluru-vijaya-clinic-6e8030",
+    "place_id": "ChIJEYf-lD5aozsRjMTtrOL3ZmQ",
+    "osm_id": null,
+    "name": "Vijaya Clinic",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Kadri Kambla Rd, Mallikatte, Kadri, Mangaluru, Karnataka 575004, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.880979,
+      "lng": 74.853146
+    },
+    "phone": "0824 221 7877",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source",
+        "invalid_phone"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-birth-beyond-11faa5",
+    "place_id": "ChIJXSdf5DRaozsRdb70FfPbfAE",
+    "osm_id": null,
+    "name": "Birth & beyond",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "3rd floor, unity hospital, Falnir Road, kankanady, 535, Kankanady, Mangaluru, Karnataka 575002, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.867664,
+      "lng": 74.854113
+    },
+    "phone": "0824 427 8888",
+    "website": "http://birthandbeyond.co.in/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed",
+        "invalid_phone"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "http://birthandbeyond.co.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "http://birthandbeyond.co.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:55:38+00:00"
+  },
+  {
+    "id": "mangaluru-nirmala-health-center-5fba79",
+    "place_id": "ChIJ6ZT-G3dcozsRGiZFGJZDExk",
+    "osm_id": null,
+    "name": "Nirmala Health Center",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "Near, Abbakka Cir, Azad Nagar, Ullla, Karnataka 575020, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.816448099999999,
+      "lng": 74.84264410000002
+    },
+    "phone": "0824 246 5692",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source",
+        "invalid_phone"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-good-health-clinic-b94366",
+    "place_id": "ChIJCXUhsdxZozsRIBPlNnqglgc",
+    "osm_id": null,
+    "name": "Good Health Clinic",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "VVMH+WPW, Kulashekara, Mangaluru, Karnataka 575005, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.8848567,
+      "lng": 74.87933699999999
+    },
+    "phone": "090490 00729",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-medifit-clinic-045a7b",
+    "place_id": "ChIJLd89DMBbozsRqr_70eQ4rO4",
+    "osm_id": null,
+    "name": "MediFit Clinic",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "1st floor, Millennium Towers, Falnir Rd, opposite Highland Hospital, Kankanady, Mangaluru, Karnataka 575002, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.866883699999999,
+      "lng": 74.8547794
+    },
+    "phone": "080737 18403",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "mangaluru-first-care-clinic-328fac",
+    "place_id": "ChIJEWIm6AlZozsRjnP0kAwaYMU",
+    "osm_id": null,
+    "name": "FIRST CARE CLINIC",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "VW93+5W7, Rahamania Masjid Rd, Yusuf Nagar, Mangaluru, Karnataka 575007, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.8679046,
+      "lng": 74.9047818
+    },
+    "phone": null,
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "moodbidri-alva-s-health-centre-9909ea",
+    "place_id": "ChIJb5_8jeyqpDsRvQeKNjLn6qw",
+    "osm_id": null,
+    "name": "Alva's Health Centre",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "Alvas Hospital Rd, Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.068777,
+      "lng": 74.992485
+    },
+    "phone": "082582 38104",
+    "website": "https://alvashealthcentre.com/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "https://alvashealthcentre.com/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "https://alvashealthcentre.com/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:55:43+00:00"
+  },
+  {
+    "id": "moodbidri-g-v-pai-memorial-hospital-adca03",
+    "place_id": "ChIJS9w92-6qpDsRoszN31jKbnw",
+    "osm_id": null,
+    "name": "G.V.Pai Memorial Hospital",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "SH64A, Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.0695543,
+      "lng": 74.9990293
+    },
+    "phone": null,
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "moodbidri-mount-rosary-hospital-22744b",
+    "place_id": "ChIJH16bWsGqpDsRVgIeqlqKRWU",
+    "osm_id": null,
+    "name": "Mount Rosary Hospital",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "Mount Rosary Hospital, Solapur - Mangaluru Hwy, Alangar, Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.0804208,
+      "lng": 74.99635599999999
+    },
+    "phone": "098458 92925",
+    "website": "https://mountrosaryhospital.org/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "https://mountrosaryhospital.org/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "https://mountrosaryhospital.org/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:55:46+00:00"
+  },
+  {
+    "id": "moodbidri-jain-medical-center-463c72",
+    "place_id": "ChIJUR7hRFWrpDsRIGoqnDfF9RE",
+    "osm_id": null,
+    "name": "Jain Medical Center",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "Rotary school Road, Rathnaverma Nagara, Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.067746399999999,
+      "lng": 75.0021218
+    },
+    "phone": "090083 49397",
+    "website": "http://jainmedicenter.com/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "http://jainmedicenter.com/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "http://jainmedicenter.com/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:55:51+00:00"
+  },
+  {
+    "id": "moodbidri-evercare-health-services-moodbidri-a87d3a",
+    "place_id": "ChIJ_8Io9-6qpDsRgoAEeds75Sk",
+    "osm_id": null,
+    "name": "Evercare Health Services Moodbidri",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "3X9X+4G9, Mulki - Belthangady Hwy, Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.0677854,
+      "lng": 74.9988467
+    },
+    "phone": "082582 37824",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "moodbidri-prabhu-hospital-9a643e",
+    "place_id": "ChIJL8Coy-2qpDsRwtfG_RFEzL4",
+    "osm_id": null,
+    "name": "Prabhu Hospital",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "3X8W+Q5V, Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.0669762,
+      "lng": 74.99543109999999
+    },
+    "phone": "082582 37258",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "moodbidri-bhandara-medicals-f79fe0",
+    "place_id": "ChIJdzfXLOCrpDsRztvokzQ99uY",
+    "osm_id": null,
+    "name": "Bhandara Medicals",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "Fortune Neethi Heights, opposite Municipality Office, Marpady Village, Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.0669151,
+      "lng": 74.9951385
+    },
+    "phone": "080881 56563",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "moodbidri-rathna-womens-clinic-scanning-centre-4213aa",
+    "place_id": "ChIJuyZzW-WrpDsRlui-DZjejZ0",
+    "osm_id": null,
+    "name": "Rathna Womens Clinic & Scanning Centre",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "3X9W+4G9, Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.0677836,
+      "lng": 74.9963531
+    },
+    "phone": "082582 61158",
+    "website": "https://www.rathnawomensclinic.com/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "https://www.rathnawomensclinic.com/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "https://www.rathnawomensclinic.com/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:55:54+00:00"
+  },
+  {
+    "id": "moodbidri-alvas-niraamaya-multispeciality-ayush-hospital-364bb2",
+    "place_id": "ChIJz5NT9qarpDsRULUwJqcBIoY",
+    "osm_id": null,
+    "name": "Alvas Niraamaya Multispeciality Ayush Hospital",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "Alvas PU College, Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.062032199999999,
+      "lng": 74.97791959999999
+    },
+    "phone": "097424 73545",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "moodbidri-dr-vinay-m-alva-best-surgeon-in-moodubidire-aa8837",
+    "place_id": "ChIJacRlogurpDsR6pf_E9sH1-Y",
+    "osm_id": null,
+    "name": "DR. VINAY M ALVA - BEST SURGEON IN MOODUBIDIRE",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "ALVA'S HEALTH CENTRE COMPLEX, Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.0687806,
+      "lng": 74.9924942
+    },
+    "phone": "099457 22671",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "moodbidri-c-h-medicals-bc72a1",
+    "place_id": "ChIJ-248G-yqpDsRYTAjCN44xxM",
+    "osm_id": null,
+    "name": "C H Medicals",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.069358099999999,
+      "lng": 74.9963672
+    },
+    "phone": "099016 59965",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "moodbidri-yashaswi-clinic-and-laboratory-537949",
+    "place_id": "ChIJ3zy29u2qpDsRHcufiUpUdzc",
+    "osm_id": null,
+    "name": "YASHASWI Clinic and laboratory",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "Mastikatte road, Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.0645762,
+      "lng": 74.99562150000001
+    },
+    "phone": "099724 09974",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "moodbidri-aarogya-polyclinic-moodbidri-c66bcd",
+    "place_id": "ChIJT1NyiSOrpDsRKg4n5j0ESXU",
+    "osm_id": null,
+    "name": "AAROGYA POLYCLINIC, MOODBIDRI",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "above SAI BABA MEDICAL, Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.0689089,
+      "lng": 74.99618459999999
+    },
+    "phone": "070229 93553",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "moodbidri-aayushya-clinic-96c1c5",
+    "place_id": "ChIJxy8VeESrpDsR9ECc2R9WczI",
+    "osm_id": null,
+    "name": "Aayushya clinic",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "Ramanath Complex, Carmel School Road, near Range Forest Office, Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.0644536,
+      "lng": 74.997298
+    },
+    "phone": "081055 91839",
+    "website": "https://aayushyawellnessclinic.com/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed",
+        "website_unreachable"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "https://aayushyawellnessclinic.com/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:55:55+00:00"
+  },
+  {
+    "id": "moodbidri-life-care-diagnostic-center-f673e5",
+    "place_id": "ChIJf4yOi-yqpDsRQrlubCn8kvc",
+    "osm_id": null,
+    "name": "Life Care Diagnostic Center",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "Near, gv pai Hospital main road, opposite vishwas city centre, Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.0698235,
+      "lng": 74.9992402
+    },
+    "phone": "073534 94092",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "moodbidri-dr-cletus-pinto-clinic-8ea059",
+    "place_id": "ChIJ2fhAosaqpDsR1Ovs12o1sB0",
+    "osm_id": null,
+    "name": "Dr Cletus Pinto Clinic",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "NH 13, near Union bank of india, Alangar, Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.082640900000001,
+      "lng": 74.9963612
+    },
+    "phone": "094481 51642",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "moodbidri-dr-jathin-kumar-shetty-sowparnika-laser-cosmetic-dental-clinic-near-post-office-moodbidri-349b5b",
+    "place_id": "ChIJ_0dWVOmqpDsRkduOPCjJQ9o",
+    "osm_id": null,
+    "name": "Dr. Jathin Kumar Shetty sowparnika laser cosmetic dental clinic,near post office ,moodbidri",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "1st Floor, Sowparnika dental clinic, SVS building, near post office, Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.070255,
+      "lng": 74.9972155
+    },
+    "phone": "082582 37181",
+    "website": "https://sowparnikadentalclinic.com/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "https://sowparnikadentalclinic.com/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "https://sowparnikadentalclinic.com/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:55:58+00:00"
+  },
+  {
+    "id": "moodbidri-sanjana-clinic-e51a35",
+    "place_id": "ChIJ-5naLZKrpDsRoCaULY2prVA",
+    "osm_id": null,
+    "name": "Sanjana Clinic",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "Hospital, opposite GV Pai Road, Nagara, Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.0695733,
+      "lng": 74.9993783
+    },
+    "phone": "098456 98823",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "moodbidri-homoeopathy-clinic-dr-remya-r-e332a7",
+    "place_id": "ChIJh8nfQCSrpDsRH54SezX2HlY",
+    "osm_id": null,
+    "name": "Homoeopathy clinic ( Dr Remya R)",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "First floor, G v pai hospital, Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.0676127,
+      "lng": 74.9943414
+    },
+    "phone": "095391 84863",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "moodbidri-dr-libin-mathew-pt-physiotherapy-clinic-7f6ab0",
+    "place_id": "ChIJd6pABrWrpDsRnQNSHiv6844",
+    "osm_id": null,
+    "name": "Dr LIBIN MATHEW(PT) physiotherapy clinic",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.069536099999999,
+      "lng": 74.99907859999999
+    },
+    "phone": "095352 81147",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "moodbidri-shri-srinivas-netralaya-a9fa97",
+    "place_id": "ChIJZ_LiKemqpDsR3rMNDs6DKrk",
+    "osm_id": null,
+    "name": "Shri Srinivas Netralaya",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "Solapur - Mangaluru Hwy, Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.065910899999999,
+      "lng": 74.9909169
+    },
+    "phone": "072592 91550",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "moodbidri-hexa-lab-moodbidre-7b37cf",
+    "place_id": "ChIJTfw7XwCrpDsR6jHH7Wy7KH4",
+    "osm_id": null,
+    "name": "Hexa Lab Moodbidre",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "3X8W+VHG, Vijaya Nagar, Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.0671836,
+      "lng": 74.99646369999999
+    },
+    "phone": "093809 81653",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "moodbidri-modern-dental-clinic-e89fac",
+    "place_id": "ChIJ336p1kerpDsR6Pg-palupco",
+    "osm_id": null,
+    "name": "Modern Dental Clinic",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "Vijaya Nagar, Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.068058599999999,
+      "lng": 74.9967173
+    },
+    "phone": "081054 41201",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "moodbidri-esic-meu-dispensary-moodbidri-13b0ab",
+    "place_id": "ChIJ15PYEtCrpDsRxGaR93H2A7A",
+    "osm_id": null,
+    "name": "ESIC MEU Dispensary Moodbidri",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "1st Floor, Pancharatna Business Center, Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.068529199999999,
+      "lng": 74.99322599999999
+    },
+    "phone": null,
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "moodbidri-padmamba-clinic-6ec065",
+    "place_id": "ChIJy7Pt6l-rpDsRtR8ijNcYU0c",
+    "osm_id": null,
+    "name": "Padmamba Clinic",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "Arihant Complex, near Canara Bank, Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.0702693,
+      "lng": 74.9967075
+    },
+    "phone": "098457 26888",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "moodbidri-soukhya-clinic-109ad2",
+    "place_id": "ChIJteBct0KrpDsRKcDQplwoSS8",
+    "osm_id": null,
+    "name": "Soukhya clinic",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "Trade centre building, near G V Pai hospital, Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.069181799999999,
+      "lng": 74.9988999
+    },
+    "phone": "098452 74680",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "moodbidri-physiotherapy-clinic-537059",
+    "place_id": "ChIJi2c9Zu6rpDsROcpg-lSlA0k",
+    "osm_id": null,
+    "name": "Physiotherapy clinic",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "GV Pai Rd, Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.069511799999999,
+      "lng": 74.9991629
+    },
+    "phone": "095352 81147",
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "moodbidri-sri-kateel-yatri-nivasa-ebe951",
+    "place_id": "ChIJR3zzXQCrpDsRAaYNo9uF8Ec",
+    "osm_id": null,
+    "name": "Sri Kateel Yatri Nivasa",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "22, Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.0685234,
+      "lng": 74.9947888
+    },
+    "phone": null,
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  },
+  {
+    "id": "moodbidri-tmc-moodbidri-c1c473",
+    "place_id": "ChIJDwk0se2qpDsRCS-cU30jIg0",
+    "osm_id": null,
+    "name": "TMC Moodbidri",
+    "name_kn": null,
+    "taluk": "moodbidri",
+    "address": "Solapur - Mangaluru Hwy, Moodbidri, Karnataka 574227, India",
+    "pincode": null,
+    "location": {
+      "lat": 13.0667858,
+      "lng": 74.99500929999999
+    },
+    "phone": "082582 36236",
+    "website": "http://www.moodbidritown.mrc.gov.in/",
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "enrichment_failed"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": "http://www.moodbidritown.mrc.gov.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      },
+      {
+        "type": "website",
+        "url": "http://www.moodbidritown.mrc.gov.in/",
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:56:01+00:00"
+  },
+  {
+    "id": "mangaluru-ayu-care-clinic-7a5366",
+    "place_id": "ChIJ9wSdbwBZozsRDStMpdlSBxI",
+    "osm_id": null,
+    "name": "Ayu Care Clinic",
+    "name_kn": null,
+    "taluk": "mangaluru",
+    "address": "VXG6+VMH, Pudu, Karnataka 574143, India",
+    "pincode": null,
+    "location": {
+      "lat": 12.877210999999999,
+      "lng": 74.9617371
+    },
+    "phone": null,
+    "website": null,
+    "level": null,
+    "ownership": null,
+    "emergency_24x7": null,
+    "ambulance": null,
+    "specialties": [],
+    "schemes_accepted": [],
+    "consult_fee_inr": {
+      "min": null,
+      "max": null,
+      "as_of": null
+    },
+    "opening_hours_note": null,
+    "transit_notes": null,
+    "data_quality": {
+      "verified": false,
+      "verified_by": null,
+      "verified_on": null,
+      "confidence": "low",
+      "flags": [
+        "no_source"
+      ]
+    },
+    "sources": [
+      {
+        "type": "google_places",
+        "url": null,
+        "retrieved_on": "2026-12-04",
+        "evidence": null
+      }
+    ],
+    "created_at": "2026-12-04T10:52:11+00:00",
+    "updated_at": "2026-12-04T10:52:11+00:00"
+  }
+]

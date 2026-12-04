@@ -6,13 +6,27 @@ from .config import TALUK_CENTRES, TALUK_RADII_KM
 from .utils import retry_request
 ROOT=Path(__file__).resolve().parents[1]
 
+MIRRORS=["https://overpass.kumi.systems/api/interpreter","https://overpass.private.coffee/api/interpreter","https://overpass-api.de/api/interpreter"]
+def _post(q):
+    last=None
+    for url in MIRRORS:
+        try:
+            r=requests.post(url,data={"data":q},headers={"User-Agent":"cocompass-hackathon/1.0 (student project)","Accept":"application/json"},timeout=120)
+            r.raise_for_status()
+            try: r.json()
+            except ValueError: raise RuntimeError("non-JSON body: "+r.text[:200].replace("\n"," "))
+            return r
+        except Exception as e:
+            last=e; print("overpass mirror failed:",url,type(e).__name__,str(e)[:200])
+    raise last
+
 def query(taluk, dry_run=False):
     if dry_run: return {"elements":[]}
     lat,lng=TALUK_CENTRES[taluk]; radius=int(TALUK_RADII_KM[taluk]*1000)
-    q=f'''[out:json][timeout:30];(nwr["amenity"~"^(hospital|clinic|doctors)$"](around:{radius},{lat},{lng});nwr["healthcare"](around:{radius},{lat},{lng}););out center tags;'''
+    q=f'''[out:json][timeout:90];(nwr["amenity"~"^(hospital|clinic|doctors)$"](around:{radius},{lat},{lng});nwr["healthcare"](around:{radius},{lat},{lng}););out center tags;'''
     path=ROOT/"data/raw/osm"/f"{taluk}.json"
     if path.exists(): return json.loads(path.read_text())
-    data=retry_request(lambda: requests.post("https://overpass-api.de/api/interpreter",data=q,timeout=45)).json()
+    data=retry_request(lambda: _post(q)).json()
     path.parent.mkdir(parents=True,exist_ok=True); path.write_text(json.dumps(data,indent=2)); return data
 
 def normalise(taluk, data):

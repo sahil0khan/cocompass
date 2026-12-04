@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 from jsonschema import validate
 from src.enrich import evidence_present
-from src.export import emergency_eligible
+from src.export import apply_overrides, emergency_eligible
 from src.merge import merge_records, within_taluk, blank
 
 def test_evidence_is_case_insensitive_substring():
@@ -26,3 +26,11 @@ def test_emergency_requires_verification():
 def test_taluk_radius_filter():
     assert within_taluk(12.9141,74.8560) == "mangaluru"
     assert within_taluk(0,0) is None
+
+def test_overrides_require_both_verification_fields():
+    record=blank("mangaluru","Override Clinic",12.9141,74.8560)
+    apply_overrides([record], {record["id"]: {"level":"clinic", "verified_by":"reviewer"}})
+    assert record["data_quality"]["verified"] is False
+    apply_overrides([record], {record["id"]: {"verified_by":"reviewer", "verified_on":"2026-12-04"}})
+    assert record["data_quality"]["verified"] is True
+    assert record["sources"][-1]["type"] == "manual"

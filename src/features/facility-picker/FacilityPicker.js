@@ -1,7 +1,8 @@
 import { CENTRES } from "./config.js";
 import { loadFacilities } from "./loadFacilities.js";
-import { buildFacts, callHref, groupOptions, normalizeBand } from "./ranking.js";
+import { buildFacts, buildReferralText, callHref, costTier, groupOptions, normalizeBand } from "./ranking.js";
 import { t } from "./i18n.js";
+import { CONDITION_ICONS, CONDITION_OPTIONS } from "./conditions.js";
 
 let dialog;
 let currentHandoff;
@@ -55,7 +56,7 @@ function renderEmpty(handoff, message = t("noOptions")) {
   return content;
 }
 
-function card(item, groupLabel) {
+function card(item, badges) {
   const facility = item.facility;
   const article = el("li", "facility-option");
   article.setAttribute("aria-label", facility.name);
@@ -85,7 +86,16 @@ function card(item, groupLabel) {
     const call = el("a", "button button-secondary", t("call"));
     call.href = phone; call.setAttribute("aria-label", `${t("call")} ${facility.name}`); actions.append(call);
   }
-  article.append(el("p", "facility-group-label", groupLabel), title, distance, facts, address);
+  const badgeRow = el("div", "facility-badges");
+  badges.forEach((badge) => badgeRow.append(el("span", "facility-badge", badge)));
+  article.append(badgeRow, title, distance, facts, address);
+  if ((facility.consult_fee_inr?.min != null || facility.consult_fee_inr?.max != null) && facility.consult_fee_inr?.as_of) {
+    const fee = facility.consult_fee_inr.min != null && facility.consult_fee_inr.max != null && facility.consult_fee_inr.max !== facility.consult_fee_inr.min
+      ? t("fee", { min: facility.consult_fee_inr.min, max: facility.consult_fee_inr.max, asOf: facility.consult_fee_inr.as_of })
+      : facility.consult_fee_inr.min != null ? t("feeOne", { min: facility.consult_fee_inr.min, asOf: facility.consult_fee_inr.as_of }) : t("feeMax", { max: facility.consult_fee_inr.max, asOf: facility.consult_fee_inr.as_of });
+    article.append(el("p", "facility-fee", fee));
+  }
+  article.append(el("p", "facility-referral", buildReferralText(item)));
   if (facility.call_before_you_go === true) article.append(el("p", "facility-call-note", t("callBefore")));
   article.append(actions);
   return article;
@@ -97,15 +107,37 @@ function renderResults(handoff, facilities, approximate = false) {
   if (approximate) dialog.append(el("p", "facility-approximate", t("approximateDistance")));
   const grouped = groupOptions(facilities, handoff);
   if (grouped.widened) dialog.append(el("p", "notice", t("widenedNotice")));
-  if (!grouped.results.length) { dialog.append(renderEmpty(handoff)); return; }
-  const groupData = [["closest", t("closest")], ["bestEquipped", t("bestEquipped")], ["otherOptions", t("otherOptions")]];
-  groupData.forEach(([key, label]) => {
-    if (!grouped.groups[key].length) return;
-    const section = el("section", "facility-group"); section.append(el("h3", null, label));
-    const list = el("ul", "facility-list"); grouped.groups[key].forEach((item) => list.append(card(item, label)));
-    section.append(list); dialog.append(section);
-  });
+  if (!grouped.results.length) { dialog.append(renderEmpty(handoff, facilities.length ? t("noOptions") : t("facilityDataUnavailable"))); return; }
+  const enough = grouped.enoughMessage.key === "oneMayBeEnough" ? t("oneMayBeEnough", grouped.enoughMessage) : t("mayNeedReferralLine");
+  dialog.append(el("p", "facility-referral-summary", enough));
+  const badgeFor = (item) => (grouped.badgeMap.get(item.facility.id) || []).map((key) => t(key));
+  const costNote = grouped.winners.some((item) => (grouped.badgeMap.get(item.facility.id) || []).includes("lowestCostBadge"));
+  if (costNote) dialog.append(el("p", "facility-cost-note", t("lowerCostNote")));
+  const top = el("section", "facility-group"); top.append(el("h3", null, t("topOptions")));
+  const topList = el("ul", "facility-list"); grouped.winners.forEach((item) => { item.condition = grouped.condition; topList.append(card(item, badgeFor(item))); });
+  top.append(topList); dialog.append(top);
+  if (grouped.others.length) {
+    const other = el("section", "facility-group"); other.append(el("h3", null, t("otherOptions")));
+    const list = el("ul", "facility-list"); grouped.others.forEach((item) => { item.condition = grouped.condition; list.append(card(item, [])); });
+    other.append(list); dialog.append(other);
+  }
   const details = el("details", "facility-ranking"); details.append(el("summary", null, t("howWeRank")), el("p", null, t("rankingRules"))); dialog.append(details);
+}
+
+function showConditionChoice(handoff) {
+  dialog.replaceChildren(header());
+  if (handoff.band === "emergency") dialog.append(emergencyBanner());
+  dialog.append(el("p", null, t("whatIsThisAbout")));
+  const choices = el("div", "facility-condition-choices");
+  CONDITION_OPTIONS.forEach(([condition, key]) => {
+    const button = el("button", "button button-secondary condition-choice"); button.type = "button";
+    const icon = el("span", "condition-icon", CONDITION_ICONS[condition] || "?"); icon.setAttribute("aria-hidden", "true");
+    button.append(icon, el("span", null, t(key)));
+    button.addEventListener("click", () => requestLocation({ ...handoff, condition })); choices.append(button);
+  });
+  const skip = el("button", "button button-secondary condition-choice", t("skipCondition")); skip.type = "button";
+  skip.addEventListener("click", () => requestLocation({ ...handoff, condition: "general" })); choices.append(skip);
+  dialog.append(choices);
 }
 
 function showTalukChoice(handoff) {
@@ -142,10 +174,10 @@ function requestLocation(handoff) {
 }
 
 export function openFacilityPicker(handoff = {}) {
-  const safeHandoff = { band: normalizeBand(handoff.band), lat: handoff.lat, lng: handoff.lng };
+  const safeHandoff = { band: normalizeBand(handoff.band), condition: handoff.condition, lat: handoff.lat, lng: handoff.lng };
   ensureDialog();
   if (!dialog.open) dialog.showModal();
-  requestLocation(safeHandoff);
+  if (!safeHandoff.condition) showConditionChoice(safeHandoff); else requestLocation(safeHandoff);
 }
 
 // The chatbot can call this structured handoff without importing a module.

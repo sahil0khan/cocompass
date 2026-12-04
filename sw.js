@@ -1,5 +1,5 @@
-const CACHE_NAME = "cocompass-static-v1-facilities-20261204";
-const PRECACHE = ["/", "/index.html", "/styles.css", "/app.js", "/data/facilities.min.json", "/src/features/facility-picker/FacilityPicker.js", "/src/features/facility-picker/config.js", "/src/features/facility-picker/i18n.js", "/src/features/facility-picker/loadFacilities.js", "/src/features/facility-picker/ranking.js", "/src/features/facility-picker/types.js"];
+const CACHE_NAME = "cocompass-static-v2-facilities-suitability-20261204";
+const PRECACHE = ["/", "/index.html", "/styles.css", "/app.js", "/assistant.js", "/data/facilities.min.json", "/data/dev/facilities.dev.json", "/src/features/facility-picker/FacilityPicker.js", "/src/features/facility-picker/config.js", "/src/features/facility-picker/conditions.js", "/src/features/facility-picker/i18n.js", "/src/features/facility-picker/loadFacilities.js", "/src/features/facility-picker/ranking.js", "/src/features/facility-picker/services.js", "/src/features/facility-picker/types.js"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(PRECACHE)).then(() => self.skipWaiting()));

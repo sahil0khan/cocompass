@@ -49,9 +49,9 @@
     awaitingInterestReply = false;
   }
 
-  function requestLocationConsent(query, label, band = "same_day") {
+  function requestLocationConsent(query, label, band = "same_day", condition) {
     if (typeof window.openFacilityPicker !== "function") return;
-    window.openFacilityPicker({ band });
+    window.openFacilityPicker({ band, condition: condition || window.detectFacilityCondition?.(query), lat: null, lng: null });
   }
 
   function addAppointmentReminder(place) {
@@ -240,7 +240,7 @@
         [
           { label: "Show emergency contact options", onClick: () => byId("sos-button").click() },
           { label: "Show recent health details", onClick: showMedicalSummary },
-          { label: "Find a nearby hospital", onClick: () => requestLocationConsent("hospital", "a nearby hospital", "emergency") }
+          { label: "Find a nearby hospital", onClick: () => requestLocationConsent(query, "a nearby hospital", "emergency") }
         ]
       );
       return;
@@ -251,7 +251,10 @@
     }
     if (/pharmac|chemist|medical store/.test(query)) {
       clearConversationContext();
-      requestLocationConsent("pharmacy", "nearby pharmacies");
+      addAssistantMessage("You can search for nearby pharmacies on Google Maps.", [{
+        label: "Search pharmacies on Google Maps",
+        href: "https://www.google.com/maps/search/?api=1&query=pharmacy"
+      }]);
       return;
     }
     if (/hospital|emergency room|\ber\b/.test(query)) {

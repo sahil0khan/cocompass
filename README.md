@@ -47,9 +47,22 @@ Website pages may block automated retrieval, JavaScript-only content is not extr
 
 ## Nearby care options
 
-The PWA exposes `window.openFacilityPicker({ band, lat, lng })` for the chatbot handoff. `band` is normalized to `same_day` when absent or invalid. If coordinates are absent, the picker requests browser location; on denial it asks for Mangaluru or Moodbidri and labels centre-based distances as approximate. This repo currently has no chatbot implementation, so this public handoff is the integration point.
+The chatbot calls `window.openFacilityPicker({ band, condition, lat, lng })`. `band` is normalized to `same_day` when absent or invalid. `condition` is a care-type category from `src/features/facility-picker/conditions.js`, never a diagnosis. If coordinates are absent, the picker requests browser location; on denial it asks for Mangaluru or Moodbidri and labels centre-based distances as approximate. Pharmacy requests remain a plain Google Maps link because pharmacies are not in the curated dataset.
 
-The picker loads `/data/facilities.min.json`, validates its shape at runtime, and uses only stored fields for card facts. It groups eligible facilities into Closest, Best equipped, and Other options. Radius, group limits, and capability weights live in `src/features/facility-picker/config.js`; pure distance, eligibility, scoring, fact construction, and grouping live in `ranking.js`. It deliberately includes no fares, cost estimates, transit routes, Google API calls, LLM calls, or generated facility summaries. Directions are ordinary Google Maps links and calls require a valid Indian mobile number.
+The picker loads `/data/facilities.min.json`, validates its shape at runtime, and uses only stored fields for card facts. Production data is currently pipeline output; `npm run data:status` prints its count, taluk counts, and null rates and clearly reports an empty dataset. For UI work only, `?dev=1` loads the clearly fake `data/dev/facilities.dev.json`; production never falls back to it. An empty or invalid production file shows the unavailable-data state and a Google Maps search button.
+
+Suitability is deterministic: condition requirements are in `conditions.js`; distance, eligibility, coverage, referral wording, cost ordering, and grouping are pure functions in `ranking.js`; tunable level/service/emergency/ambulance/verification weights and radius limits are in `config.js`. Cards identify Closest, Lowest cost, and Best match, show only stored fee values with their `as_of` date, and use static referral text. The picker deliberately includes no fares, transit routes, Google API calls, LLM calls, diagnoses, or generated facility summaries. Directions are ordinary Google Maps links and calls require a valid Indian phone number.
+
+### Data flow and overrides
+
+The pipeline writes canonical records to `data/processed/facilities.json`; `src/export.py` writes the PWA payload to both `data/export/facilities.min.json` and `data/facilities.min.json`. `data/raw/` remains cached and gitignored. Hand-verified corrections belong in `data/overrides/facilities.overrides.json`, keyed by facility `id` or `place_id`, and are applied during export:
+
+```bash
+python -m src.export
+python -m src.export --include-examples
+```
+
+Example override entries are prefixed `example-` and ignored by default. A record becomes verified through an override only when both `verified_by` and `verified_on` are present; exports add a `manual` source. Unknown specialty text is dropped after normalization and flagged rather than guessed. Edit `conditions.js` to change care-type keywords or required services, and edit `config.js` to tune ranking weights. Never put real facility data in `data/dev/`.
 
 The service worker precaches the facility JSON and its versioned cache name is in `sw.js`; update that name when the dataset changes. Fake test-only records are in `tests/fixtures/facilities.fake.js`.
 

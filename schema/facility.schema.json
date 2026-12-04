@@ -9,9 +9,9 @@
     "phone":{"type":["string","null"]},"website":{"type":["string","null"]},
     "level":{"type":["string","null"],"enum":["PHC","CHC","taluk_hospital","district_hospital","private_hospital","clinic","unknown",null]},
     "ownership":{"type":["string","null"],"enum":["government","private","trust","unknown",null]},
-    "emergency_24x7":{"type":["boolean","null"]},"ambulance":{"type":["boolean","null"]},"specialties":{"type":"array","items":{"type":"string"}},"schemes_accepted":{"type":"array","items":{"type":"string"}},
+    "emergency_24x7":{"type":["boolean","null"]},"ambulance":{"type":["boolean","null"]},"specialties":{"type":"array","items":{"enum":["general_medicine","emergency_trauma","cardiology","neurology","maternity_obstetrics","pediatrics","orthopedics_trauma","surgery","icu","ent","ophthalmology","dental","dermatology"]}},"schemes_accepted":{"type":"array","items":{"type":"string"}},
     "consult_fee_inr":{"type":"object","additionalProperties":false,"required":["min","max","as_of"],"properties":{"min":{"type":["number","null"]},"max":{"type":["number","null"]},"as_of":{"type":["string","null"]}}},
-    "opening_hours_note":{"type":["string","null"]},"transit_notes":{"type":["string","null"]},
+    "opening_hours_note":{"type":["string","null"]},"transit_notes":{"type":["string","null"]},"cost_tier":{"enum":["government","trust","private","unknown"]},"accepts_scheme":{"type":["boolean","null"]},"call_before_you_go":{"type":"boolean"},"verified":{"type":"boolean"},
     "data_quality":{"type":"object","additionalProperties":false,"required":["verified","verified_by","verified_on","confidence","flags"],"properties":{"verified":{"type":"boolean"},"verified_by":{"type":["string","null"]},"verified_on":{"type":["string","null"]},"confidence":{"enum":["high","medium","low"]},"flags":{"type":"array","items":{"type":"string"}}}},
     "sources":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["type","url","retrieved_on","evidence"],"properties":{"type":{"enum":["google_places","osm","website","manual"]},"url":{"type":["string","null"]},"retrieved_on":{"type":"string"},"evidence":{"type":["string","null"]}}}},
     "created_at":{"type":"string"},"updated_at":{"type":"string"}

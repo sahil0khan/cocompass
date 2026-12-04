@@ -1,4 +1,5 @@
 const DATA_URL = "/data/facilities.min.json";
+const DEV_DATA_URL = "/data/dev/facilities.dev.json";
 let memoryFacilities = null;
 
 const isStringOrNull = (value) => typeof value === "string" || value === null;
@@ -17,6 +18,7 @@ export function isFacility(value) {
     isBoolOrNull(value.emergency_24x7) && isBoolOrNull(value.ambulance) &&
     Array.isArray(value.specialties) && value.specialties.every((item) => typeof item === "string") &&
     Array.isArray(value.schemes_accepted) && value.schemes_accepted.every((item) => typeof item === "string") &&
+    (!value.consult_fee_inr || ((value.consult_fee_inr.min == null || Number.isFinite(value.consult_fee_inr.min)) && (value.consult_fee_inr.max == null || Number.isFinite(value.consult_fee_inr.max)))) &&
     isStringOrNull(value.opening_hours_note) && typeof value.emergency_eligible === "boolean" &&
     typeof value.call_before_you_go === "boolean" && typeof value.verified === "boolean";
 }
@@ -28,7 +30,8 @@ export function validateFacilities(value) {
 export async function loadFacilities(fetchImpl = fetch) {
   if (memoryFacilities) return memoryFacilities;
   try {
-    const response = await fetchImpl(DATA_URL, { credentials: "same-origin" });
+    const url = typeof window !== "undefined" && new URL(window.location.href).searchParams.get("dev") === "1" ? DEV_DATA_URL : DATA_URL;
+    const response = await fetchImpl(url, { credentials: "same-origin" });
     if (!response.ok) throw new Error(`Facilities request failed: ${response.status}`);
     const payload = await response.json();
     if (!validateFacilities(payload)) throw new Error("Facility data failed runtime validation");
