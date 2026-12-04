@@ -1,23 +1,29 @@
-# Medical Record Keeper
+# My Health Book
 
-A simple, accessible medical-record and reminder page. It uses plain HTML, CSS, and JavaScript; there are no packages or build steps.
+A calm, accessible medical-record and reminder page. It uses plain HTML, CSS, and JavaScript; there are no packages or build steps.
 
 ## Open the app
 
-Open `index.html` in a recent browser. The app works offline after the files are on your device. Your profiles, reminders, and display settings are saved in that browser's local storage.
+Open `index.html` in a recent browser, or serve this folder locally. The app works offline after the files are on your device. Profiles, conditions, record details, reminders, and display settings are saved in that browser's local storage. Record attachments are kept in the browser's IndexedDB storage.
 
 ## Using the app
 
-- The profile card shows common details: name, age, weight, height, and blood group. Open **View details** for emergency information and the saved record list; choose **Add new record** there to add a record.
-- Use **Edit profile** in the details panel to update personal details, including weight and height.
-- Ask about saved health records by keyword or date using **How may I help you?**
-- Add reminders and appointments, mark them done, or delete them. The app asks before deleting.
-- Use **Print records** to print or save a PDF from your browser's print dialog.
-- Open **Settings** to change text size, switch to high contrast, or clear all saved data.
-- For SOS, choose **Call emergency**, then confirm with **Yes, call**. The emergency number can be changed in the profile.
+- On each page load, choose **I'm a patient** or **I'm a doctor** to open the matching workspace. Use **Switch role** to return to the chooser. This is a local interface choice, not sign-in or identity verification.
+- Use the bottom navigation or the side menu to switch between **Home**, **Search**, **Chatbot**, and **Settings**. The side menu also links directly to **Previous conditions**.
+- Add, edit, and delete medical records on **Home**. Attach multiple JPG/JPEG images or PDF files to a record, then view, download, or remove them later. Add or delete previous conditions on **Chatbot**.
+- Search saved records by name, details, or date using **Search**.
+- Use **Chatbot** for simple conversation (greetings, check-ins, thanks, and follow-ups), to find saved records and conditions, or to request nearby clinics, hospitals, and pharmacies. It is a rule-based on-device companion, not a connected AI service; chat history is kept only in the open page and is not saved. It does not diagnose or replace professional medical advice.
+- Ask the Chatbot to add, remind, schedule, or put a task on your to-do list. It saves the item directly to your list, understands common dates and times (such as “tomorrow at 3 pm”), and asks what to add when the task is missing.
+- Use **Doctor** to create patients and add clinical records to the local patient database. Select an existing patient or create a new one, then save consultation, diagnosis, lab, prescription, follow-up, or procedure details with optional JPG/JPEG or PDF attachments.
+- Nearby searches always ask first. If you continue, the browser requests your location; with a Google Places API key configured in `assistant.js`, the approximate location and place category are sent to Google Places. Without a key, location is included only in a Google Maps link and is sent only if you open that link. Your saved records and chat text are not sent. Any key added to client-side code is visible to users; restrict it to your app's referrer and the required Places API, and never use a server key here.
+- Record files stay in this browser on this device and are not uploaded to a server. Browser storage is not encrypted by this app; protect the device and browser profile if the files contain sensitive information.
+- Add reminders and appointments to the to-do list on **Home**, choose a priority, mark tasks done, or delete them.
+- Use **Print** on Home to print or save your profile and medical records from the browser's print dialog.
+- Open **Settings** to view account details, edit personal or emergency details, change text size, switch to high contrast, or clear saved data.
+- Emergency contact details are shown beside the health companion. Choose **Call emergency contact** and confirm before placing the call.
 
 ## Reset data
 
-Open **Settings** and choose **Clear all data**, then confirm. The app restores its sample profiles the next time it loads. You can also clear this page's site data in your browser settings.
+Open **Settings** and choose **Clear all saved data**, then confirm. This also removes the attached files from this browser. The app restores its sample profile the next time it loads. You can also clear this page's site data in your browser settings.
 
-The app does not send records to a server. For safety, do not rely on this page as a substitute for emergency services or professional medical advice.
+The app does not send records to a server. Nearby search is an optional Google Maps/Places integration as described above. For safety, do not rely on this page as a substitute for emergency services or professional medical advice.
