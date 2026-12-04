@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f7f6">
+  <title>Medical Record Keeper</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="top-bar">
+      <a class="brand" href="#" aria-label="Medical Record Keeper home">My Health Book</a>
+      <button class="button button-secondary settings-button" id="settings-open" type="button" aria-label="Open settings">
+        <span aria-hidden="true">⚙️</span><span>Settings</span>
+      </button>
+    </header>
+
+    <section class="card profile-card" aria-labelledby="profile-heading">
+      <div class="section-heading">
+        <h1 id="profile-heading">Your profile</h1>
+        <button class="button button-secondary" id="profile-open" type="button" aria-haspopup="dialog" aria-controls="profile-view-dialog">
+          View details
+        </button>
+      </div>
+      <div class="profile-content">
+        <div class="avatar" id="profile-avatar" aria-hidden="true">AM</div>
+        <div class="profile-details">
+          <h2 id="profile-name"></h2>
+          <p><strong>Age:</strong> <span id="profile-age"></span></p>
+          <p><strong>Weight:</strong> <span id="profile-weight"></span></p>
+          <p><strong>Height:</strong> <span id="profile-height"></span></p>
+          <p><strong>Blood group:</strong> <span id="profile-blood"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="search-heading">
+      <h2 id="search-heading">How may I help you?</h2>
+      <p class="chat-help">Ask about a saved record by keyword or date.</p>
+      <form class="search-form" id="search-form" role="search">
+        <label class="visually-hidden" for="search-query">Search health records</label>
+        <input id="search-query" type="search" placeholder="Ask about your health records…" autocomplete="off">
+        <button class="button button-primary" type="submit"><span aria-hidden="true">➤</span> Send</button>
+      </form>
+      <div id="search-results" class="search-results" aria-live="polite"></div>
+    </section>
+
+    <section class="card print-records" aria-labelledby="print-records-heading">
+      <h2 id="print-records-heading">Health records</h2>
+      <div id="print-record-list"></div>
+    </section>
+
+    <section class="card todo-card" aria-labelledby="todo-heading">
+      <div class="section-heading">
+        <div>
+          <h2 id="todo-heading">To-do list</h2>
+          <p class="today-summary" id="today-summary"></p>
+        </div>
+        <button class="button button-secondary print-button" id="print-button" type="button">Print records</button>
+      </div>
+      <div id="reminder-message" class="notice" role="alert" hidden></div>
+      <ul class="todo-list" id="todo-list" aria-label="Medicine reminders and appointments"></ul>
+      <button class="button button-primary add-button" id="add-todo" type="button" aria-label="Add reminder or appointment">
+        <span aria-hidden="true">＋</span> Add reminder
+      </button>
+    </section>
+
+    <section class="card sos-card" aria-labelledby="sos-heading">
+      <h2 id="sos-heading">Need urgent help?</h2>
+      <p>Call for help. Your important details will stay on this screen.</p>
+      <button class="button sos-button" id="sos-button" type="button" aria-label="SOS emergency call">
+        <span aria-hidden="true">🆘</span> Call emergency
+      </button>
+      <div id="sos-confirmation" class="sos-details" role="alert" hidden>
+        <p><strong>Call emergency now?</strong></p>
+        <p>Blood group: <strong id="sos-blood"></strong></p>
+        <p>Emergency contact: <strong id="sos-contact"></strong></p>
+        <div class="button-row">
+          <a class="button button-danger" id="emergency-call" href="tel:112">Yes, call</a>
+          <button class="button button-secondary" id="sos-cancel" type="button">No, go back</button>
+        </div>
+        <p class="small-note">If this is an emergency, call your local emergency service.</p>
+      </div>
+    </section>
+
+    <footer class="app-footer">A simple place to keep health details close.</footer>
+  </main>
+
+  <dialog id="profile-view-dialog" aria-labelledby="profile-view-title">
+    <div class="section-heading">
+      <h2 id="profile-view-title">Your profile</h2>
+      <button class="icon-close" type="button" data-close="profile-view-dialog" aria-label="Close your profile">×</button>
+    </div>
+    <div class="profile-content">
+      <div class="avatar" id="profile-avatar-dialog" aria-hidden="true">AM</div>
+      <div class="profile-details">
+        <p><strong>Emergency contact:</strong> <span id="profile-contact"></span></p>
+        <p><strong>Emergency phone:</strong> <span id="profile-phone"></span></p>
+      </div>
+    </div>
+    <section class="profile-records" aria-labelledby="profile-records-heading">
+      <div class="section-heading">
+        <h3 id="profile-records-heading">Health records</h3>
+        <button class="button button-primary" id="record-open" type="button" aria-haspopup="dialog" aria-controls="record-dialog">
+          Add new record
+        </button>
+      </div>
+      <ul class="profile-record-list" id="profile-record-list"></ul>
+    </section>
+    <div class="button-row">
+      <button class="button button-secondary" id="profile-edit" type="button">Edit profile</button>
+    </div>
+  </dialog>
+
+  <dialog id="record-dialog" aria-labelledby="record-dialog-title">
+    <form id="record-form">
+      <div class="section-heading">
+        <h2 id="record-dialog-title">Add a health record</h2>
+        <button class="icon-close" type="button" data-close="record-dialog" aria-label="Close add record">×</button>
+      </div>
+      <label class="field"><span>Record name</span><input id="record-title" required maxlength="100" placeholder="For example, Blood pressure check"></label>
+      <label class="field"><span>Date</span><input id="record-date" type="date" required></label>
+      <label class="field"><span>Details</span><textarea id="record-detail" rows="3" maxlength="500" placeholder="Add a short note"></textarea></label>
+      <p class="form-error" id="record-error" role="alert" hidden></p>
+      <div class="button-row"><button class="button button-primary" type="submit">Add record</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <form method="dialog" class="dialog-close-form"><button class="icon-close" aria-label="Close settings">×</button></form>
+    <h2 id="settings-title">Settings</h2>
+    <label class="field">
+      <span>Text size</span>
+      <select id="font-size">
+        <option value="normal">Normal</option>
+        <option value="large">Large</option>
+        <option value="extra-large">Extra large</option>
+      </select>
+    </label>
+    <label class="toggle-row" for="high-contrast"><input id="high-contrast" type="checkbox"> Use high contrast</label>
+    <label class="field">
+      <span>Language</span>
+      <select aria-label="Language (coming soon)" disabled><option>English (more languages coming soon)</option></select>
+    </label>
+    <p class="privacy-note">🔒 Your data stays on this device.</p>
+    <button class="button button-danger" id="clear-data" type="button">Clear all data</button>
+  </dialog>
+
+  <dialog id="profile-dialog" aria-labelledby="profile-dialog-title">
+    <form id="profile-form">
+      <div class="section-heading">
+        <h2 id="profile-dialog-title">Edit profile</h2>
+        <button class="icon-close" type="button" data-close="profile-dialog" aria-label="Close edit profile">×</button>
+      </div>
+      <label class="field"><span>Full name</span><input id="edit-name" required maxlength="80"></label>
+      <label class="field"><span>Age</span><input id="edit-age" type="number" min="0" max="130"></label>
+      <label class="field"><span>Weight (kg)</span><input id="edit-weight" type="number" min="0" max="700" step="0.1" placeholder="For example, 72"></label>
+      <label class="field"><span>Height (cm)</span><input id="edit-height" type="number" min="0" max="300" step="0.1" placeholder="For example, 175"></label>
+      <label class="field"><span>Blood group</span><input id="edit-blood" maxlength="12" placeholder="For example, O+"></label>
+      <label class="field"><span>Emergency contact</span><input id="edit-contact" maxlength="100"></label>
+      <label class="field"><span>Emergency phone number</span><input id="edit-phone" type="tel" maxlength="30" placeholder="For example, 112"></label>
+      <div class="button-row"><button class="button button-primary" type="submit">Done</button></div>
+      <p class="form-error" id="profile-error" role="alert" hidden></p>
+    </form>
+  </dialog>
+
+  <dialog id="todo-dialog" aria-labelledby="todo-dialog-title">
+    <form id="todo-form">
+      <div class="section-heading">
+        <h2 id="todo-dialog-title">Add to your list</h2>
+        <button class="icon-close" type="button" data-close="todo-dialog" aria-label="Close add reminder">×</button>
+      </div>
+      <label class="field"><span>What do you need to do?</span><input id="todo-title" required maxlength="120" placeholder="For example, Take morning medicine"></label>
+      <label class="field"><span>Date</span><input id="todo-date" type="date" required></label>
+      <label class="field"><span>Time</span><input id="todo-time" type="time" required></label>
+      <div class="button-row"><button class="button button-primary" type="submit">Add to list</button></div>
+      <p class="form-error" id="todo-error" role="alert" hidden></p>
+    </form>
+  </dialog>
+</body>
+</html>
