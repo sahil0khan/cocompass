@@ -9,15 +9,35 @@
   <script src="app.js" defer></script>
   <script src="assistant.js" defer></script>
 </head>
-<body>
+<body class="role-selecting">
   <main class="app-shell">
+    <section class="role-picker card" id="role-picker" aria-labelledby="role-picker-heading">
+      <p class="eyebrow">WELCOME TO MY HEALTH BOOK</p>
+      <h1 id="role-picker-heading">How would you like to continue?</h1>
+      <p class="section-hint">Choose the workspace that fits you.</p>
+      <div class="role-picker-options">
+        <button class="role-option" id="choose-patient" type="button" aria-describedby="patient-role-description">
+          <span class="role-option-icon" aria-hidden="true">♡</span>
+          <strong>I'm a patient</strong>
+          <span id="patient-role-description">View your health records, reminders, and health companion.</span>
+        </button>
+        <button class="role-option" id="choose-doctor" type="button" aria-describedby="doctor-role-description">
+          <span class="role-option-icon" aria-hidden="true">✚</span>
+          <strong>I'm a doctor</strong>
+          <span id="doctor-role-description">Select a patient and add clinical records.</span>
+        </button>
+      </div>
+      <p class="role-picker-note">This role choice changes the interface only. It does not verify identity or restrict access to data stored in this browser.</p>
+    </section>
+
     <div class="app-toolbar">
       <button class="menu-toggle" id="side-menu-toggle" type="button" aria-controls="side-menu" aria-expanded="false">
         <span aria-hidden="true">☰</span> Menu
       </button>
+      <button class="button button-secondary role-switch" id="role-switch" type="button">Switch role</button>
     </div>
 
-    <section class="page-view" id="home-view" aria-labelledby="home-heading">
+    <section class="page-view" id="home-view" aria-labelledby="home-heading" hidden>
       <section class="card profile-card" aria-labelledby="home-heading">
         <div class="section-heading">
           <div>
@@ -80,6 +100,79 @@
         </form>
         <p class="search-summary" id="search-summary" aria-live="polite">Your saved records will appear here.</p>
         <div class="record-feed search-results" id="search-results" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <section class="page-view" id="doctor-view" aria-labelledby="doctor-heading" hidden>
+      <section class="card doctor-header-card">
+        <p class="eyebrow">CLINICAL WORKSPACE</p>
+        <h1 id="doctor-heading">Doctor patient records</h1>
+        <p class="section-hint">Select a patient or create a new patient, then add a clinical record to their file.</p>
+      </section>
+
+      <section class="card doctor-layout">
+        <div class="doctor-patient-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">PATIENT DATABASE</p>
+              <h2>Select patient</h2>
+            </div>
+          </div>
+          <label class="field">
+            <span>Patient</span>
+            <select id="doctor-patient-select"></select>
+          </label>
+          <div class="doctor-patient-summary" id="doctor-patient-summary"></div>
+
+          <details class="doctor-new-patient">
+            <summary>Create a new patient</summary>
+            <form id="doctor-new-patient-form">
+              <label class="field"><span>Full name</span><input id="doctor-patient-name" required maxlength="80"></label>
+              <div class="form-grid">
+                <label class="field"><span>Age</span><input id="doctor-patient-age" type="number" min="0" max="130"></label>
+                <label class="field"><span>Blood group</span><input id="doctor-patient-blood" maxlength="12"></label>
+              </div>
+              <p class="form-error" id="doctor-patient-error" role="alert" hidden></p>
+              <button class="button button-primary" type="submit">Create patient</button>
+            </form>
+          </details>
+        </div>
+
+        <div class="doctor-record-panel">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">NEW CLINICAL ENTRY</p>
+              <h2>Add patient record</h2>
+            </div>
+          </div>
+          <form id="doctor-record-form">
+            <div class="form-grid">
+              <label class="field"><span>Record type</span><select id="doctor-record-type"><option>Consultation</option><option>Diagnosis</option><option>Lab report</option><option>Prescription</option><option>Follow-up</option><option>Procedure</option></select></label>
+              <label class="field"><span>Date</span><input id="doctor-record-date" type="date" required></label>
+            </div>
+            <label class="field"><span>Record title</span><input id="doctor-record-title" required maxlength="100" placeholder="For example, Follow-up consultation"></label>
+            <label class="field"><span>Doctor name</span><input id="doctor-name" maxlength="100" placeholder="For example, Dr. Lee"></label>
+            <label class="field"><span>Clinical details</span><textarea id="doctor-record-details" rows="5" maxlength="1000" required placeholder="Diagnosis, observations, medications, or next steps"></textarea></label>
+            <label class="field">
+              <span>Attach files <small>(JPG/JPEG or PDF)</small></span>
+              <input id="doctor-record-files" type="file" accept=".jpg,.jpeg,.pdf,image/jpeg,application/pdf" multiple>
+              <small>Stored in this browser on this device; files are not uploaded.</small>
+            </label>
+            <p id="doctor-record-file-summary" class="file-summary" aria-live="polite"></p>
+            <p class="form-error" id="doctor-record-error" role="alert" hidden></p>
+            <button class="button button-primary" id="doctor-record-submit" type="submit">Save to patient database</button>
+          </form>
+        </div>
+      </section>
+
+      <section class="card doctor-record-history">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">PATIENT FILE</p>
+            <h2>Saved records</h2>
+          </div>
+        </div>
+        <div class="record-feed" id="doctor-patient-records" aria-live="polite"></div>
       </section>
     </section>
 
@@ -201,20 +294,22 @@
       <button class="icon-close" id="side-menu-close" type="button" aria-label="Close menu">×</button>
     </div>
     <nav class="side-menu-links" aria-label="Site sections">
-      <button class="side-menu-link" type="button" data-page="home">Home</button>
-      <button class="side-menu-link" type="button" data-page="search">Search records</button>
-      <button class="side-menu-link" type="button" data-page="chatbot">Chatbot</button>
-      <button class="side-menu-link" type="button" data-page="chatbot" data-scroll-target="conditions-panel">Previous conditions</button>
-      <button class="side-menu-link" type="button" data-page="settings">Settings</button>
+      <button class="side-menu-link patient-nav" type="button" data-page="home">Home</button>
+      <button class="side-menu-link patient-nav" type="button" data-page="search">Search records</button>
+      <button class="side-menu-link doctor-nav" type="button" data-page="doctor">Doctor patient records</button>
+      <button class="side-menu-link patient-nav" type="button" data-page="chatbot">Chatbot</button>
+      <button class="side-menu-link patient-nav" type="button" data-page="chatbot" data-scroll-target="conditions-panel">Previous conditions</button>
+      <button class="side-menu-link patient-nav" type="button" data-page="settings">Settings</button>
     </nav>
   </dialog>
 
   <nav class="bottom-nav" aria-label="Main navigation">
     <div class="bottom-nav-inner">
-      <button class="nav-button" type="button" data-page="home" aria-controls="home-view" aria-current="page"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></button>
-      <button class="nav-button" type="button" data-page="search" aria-controls="search-view"><span class="nav-icon" aria-hidden="true">⌕</span><span>Search</span></button>
-      <button class="nav-button" type="button" data-page="chatbot" aria-controls="chatbot-view"><span class="nav-icon" aria-hidden="true">✧</span><span>Chatbot</span></button>
-      <button class="nav-button" type="button" data-page="settings" aria-controls="settings-view"><span class="nav-icon" aria-hidden="true">⚙</span><span>Settings</span></button>
+      <button class="nav-button patient-nav" type="button" data-page="home" aria-controls="home-view"><span class="nav-icon" aria-hidden="true">⌂</span><span>Home</span></button>
+      <button class="nav-button patient-nav" type="button" data-page="search" aria-controls="search-view"><span class="nav-icon" aria-hidden="true">⌕</span><span>Search</span></button>
+      <button class="nav-button doctor-nav" type="button" data-page="doctor" aria-controls="doctor-view"><span class="nav-icon" aria-hidden="true">✚</span><span>Doctor</span></button>
+      <button class="nav-button patient-nav" type="button" data-page="chatbot" aria-controls="chatbot-view"><span class="nav-icon" aria-hidden="true">✧</span><span>Chatbot</span></button>
+      <button class="nav-button patient-nav" type="button" data-page="settings" aria-controls="settings-view"><span class="nav-icon" aria-hidden="true">⚙</span><span>Settings</span></button>
     </div>
   </nav>
 

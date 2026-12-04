@@ -10,6 +10,7 @@
   const STOP = new Set("a an the my me i of on in for to is was what show tell about any do did have has when records record history health please can you give last latest recent previous all list".split(" "));
   const RECORD_WORDS = /record|visit|history|blood|pressure|medicine|medication|vitamin|prescription|report|test|result|appointment|checkup|check-up|\d{4}-\d{2}-\d{2}/i;
   let lastPos = null;
+  let awaitingTodoDetails = false;
 
   function el(tag, cls, text) {
     const node = document.createElement(tag);
@@ -68,6 +69,138 @@
     byId("todo-error").hidden = true;
     byId("todo-dialog").showModal();
     byId("todo-title").focus();
+  }
+
+  function localDateString(date) {
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+  }
+
+  function parseTodoRequest(text, requireIntent) {
+    const intent = /^(?:please\s+)?(?:(?:(?:can|could|would)\s+you(?:\s+please)?(?:\s+help\s+me)?|i\s+(?:need|have|should)\s+to|i\s+(?:want|would like)\s+(?:you\s+)?to)\s+)?(?:add|put|create|make|schedule|plan|set(?:\s+up)?|remind|reminder|book|arrange|remember|don't forget|do not forget)\b/i.test(text);
+    if (requireIntent && !intent) return null;
+
+    const source = text.trim();
+    const dateMatches = [];
+    const timeMatches = [];
+    let date = null;
+    let time = null;
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const isoDate = source.match(/\b(20\d{2})-(\d{1,2})-(\d{1,2})\b/);
+    const slashDate = source.match(/\b(\d{1,2})\/(\d{1,2})(?:\/(20\d{2}))?\b/);
+    const relativeDate = source.match(/\b(day after tomorrow|tomorrow|today|tonight|next week|in \d+ days?|in \d+ weeks?)\b/i);
+    const weekday = source.match(/\b(next\s+)?(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/i);
+
+    if (isoDate) {
+      const parsed = new Date(Number(isoDate[1]), Number(isoDate[2]) - 1, Number(isoDate[3]));
+      if (parsed.getFullYear() === Number(isoDate[1]) && parsed.getMonth() === Number(isoDate[2]) - 1 && parsed.getDate() === Number(isoDate[3])) {
+        date = localDateString(parsed);
+      }
+      dateMatches.push(isoDate[0]);
+    } else if (slashDate) {
+      const year = Number(slashDate[3] || today.getFullYear());
+      const parsed = new Date(year, Number(slashDate[1]) - 1, Number(slashDate[2]));
+      if (parsed.getFullYear() === year && parsed.getMonth() === Number(slashDate[1]) - 1 && parsed.getDate() === Number(slashDate[2])) {
+        date = localDateString(parsed);
+      }
+      dateMatches.push(slashDate[0]);
+    } else if (relativeDate) {
+      const phrase = relativeDate[0].toLowerCase();
+      const parsed = new Date(today);
+      if (phrase === "tomorrow") parsed.setDate(parsed.getDate() + 1);
+      else if (phrase === "day after tomorrow") parsed.setDate(parsed.getDate() + 2);
+      else if (phrase === "next week") parsed.setDate(parsed.getDate() + 7);
+      else if (phrase === "tonight") {
+        time = "20:00";
+        timeMatches.push(relativeDate[0]);
+      } else {
+        const amount = phrase.match(/\d+/);
+        parsed.setDate(parsed.getDate() + Number(amount[0]) * (phrase.includes("week") ? 7 : 1));
+      }
+      date = localDateString(parsed);
+      dateMatches.push(relativeDate[0]);
+    } else if (weekday) {
+      const days = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+      const target = days.indexOf(weekday[2].toLowerCase());
+      let offset = (target - today.getDay() + 7) % 7;
+      if (offset === 0) offset = 7;
+      const parsed = new Date(today);
+      parsed.setDate(parsed.getDate() + offset);
+      date = localDateString(parsed);
+      dateMatches.push(weekday[0]);
+    }
+
+    const clockTime = source.match(/\b(?:at\s*)?(\d{1,2})(?::(\d{2}))?\s*(a\.?m\.?|p\.?m\.?)\b/i);
+    const militaryTime = source.match(/\b(?:at\s*)?([01]?\d|2[0-3]):([0-5]\d)\b/i);
+    const namedTime = source.match(/\b(noon|midnight|morning|afternoon|evening|tonight)\b/i);
+    if (clockTime) {
+      let hour = Number(clockTime[1]) % 12;
+      if (/p/i.test(clockTime[3])) hour += 12;
+      time = `${String(hour).padStart(2, "0")}:${clockTime[2] || "00"}`;
+      timeMatches.push(clockTime[0]);
+    } else if (militaryTime) {
+      time = `${String(Number(militaryTime[1])).padStart(2, "0")}:${militaryTime[2]}`;
+      timeMatches.push(militaryTime[0]);
+    } else if (namedTime && !time) {
+      time = { noon: "12:00", midnight: "00:00", morning: "09:00", afternoon: "14:00", evening: "18:00", tonight: "20:00" }[namedTime[0].toLowerCase()];
+      timeMatches.push(namedTime[0]);
+    }
+
+    let title = source
+      .replace(/^(?:please\s+)?(?:(?:can|could|would)\s+you(?:\s+please)?(?:\s+help\s+me)?\s*)?/i, "")
+      .replace(/^remind me(?:\s+to)?\s*/i, "")
+      .replace(/^(?:don't|do not)\s+forget\s+(?:to\s+)?/i, "")
+      .replace(/^remember\s+(?:to\s+)?/i, "")
+      .replace(/^(?:i need to\s+|i have to\s+|i should\s+|i want (?:you )?to\s+|i would like (?:you )?to\s+|(?:add|put|create|make|schedule|plan|set up|set|remind|reminder|book|arrange)\s+)/i, "")
+      .replace(/^(?:(?:a|an|the|new|to-?do|task|reminder|list|on|in|to|for|my)\s+)*/i, "")
+      .replace(/\b(?:to|on|in)\s+my\s+to-?do\s+list\b/ig, "")
+      .replace(/\b(?:to|on|in|into)\s+(?:my\s+)?(?:to-?do|task|reminder)\s+list\b/ig, "")
+      .replace(/\b(?:to-?do|task|reminder)\s+list\b/ig, "")
+      .replace(/\b(?:on|for)\s+my\s+(?:schedule|calendar|list)\b/ig, "");
+    [...dateMatches, ...timeMatches].forEach((match) => {
+      title = title.replace(match, "");
+    });
+    title = title
+      .replace(/\b(?:today|tomorrow|tonight|next week|next monday|next tuesday|next wednesday|next thursday|next friday|next saturday|next sunday|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b/ig, "")
+      .replace(/\b(?:in\s+\d+\s+(?:days?|weeks?))\b/ig, "")
+      .replace(/\b(?:at|on|by|for)\s*$/i, "")
+      .replace(/^to\s+/i, "")
+      .replace(/^[\s:,-]+|[\s:,-]+$/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    if (/^(?:something|anything|a task|a reminder|a to-?do|it)$/i.test(title)) title = "";
+
+    if (!date) date = localDateString(today);
+    if (!time) {
+      if (date === localDateString(today)) {
+        const nextHour = new Date();
+        nextHour.setHours(nextHour.getHours() + 1, 0, 0, 0);
+        if (localDateString(nextHour) !== date) date = localDateString(nextHour);
+        time = `${String(nextHour.getHours()).padStart(2, "0")}:00`;
+      } else {
+        time = "09:00";
+      }
+    }
+    return { title, date, time };
+  }
+
+  function addTodoFromChat(text, requireIntent = true) {
+    const task = parseTodoRequest(text, requireIntent);
+    if (!task) return false;
+    if (!task.title) {
+      awaitingTodoDetails = true;
+      addBot("What should I add to your to-do list? You can include a day and time, like “call the clinic tomorrow at 3 pm.”");
+      return true;
+    }
+    awaitingTodoDetails = false;
+    if (!window.HealthTodo || !window.HealthTodo.addFromAssistant(task.title, task.date, task.time)) {
+      addBot("I couldn't save that to your to-do list. Please check that this device has available storage and try again.");
+      return true;
+    }
+    addBot(`Added “${task.title}” to your to-do list for ${formatDate(task.date)} at ${task.time}.`);
+    return true;
   }
 
   function medicalCard() {
@@ -415,6 +548,17 @@
     addUser(text);
 
     const assessment = assess(normalized);
+    if (assessment && EMERGENCY.test(normalized)) return symptomFlow(assessment);
+
+    if (awaitingTodoDetails) {
+      if (/^(cancel|never mind|nevermind|stop|no)$/i.test(normalized)) {
+        awaitingTodoDetails = false;
+        return addBot("Okay, I didn't add anything to your to-do list.");
+      }
+      if (addTodoFromChat(text, false)) return;
+    }
+
+    if (addTodoFromChat(text)) return;
     if (assessment) return symptomFlow(assessment);
 
     if (/^(hi+|hello+|hey+|hola|namaste|howdy|good (morning|afternoon|evening|day))\b/.test(normalized)) return greet();
