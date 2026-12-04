@@ -36,6 +36,12 @@ test("cost ordering puts unknown last and uses stored fee second", () => {
   assert.equal(result.winners[0].facility.id, "gov");
 });
 
+test("pharmacy is not a care option", () => {
+  const result = groupOptions([facility({ id: "pharmacy", name: "Fake Pharmacy", category: "pharmacy" }), facility({ id: "clinic", name: "Fake Clinic", category: "general_clinic", level: "clinic", specialties: ["general_medicine"] })], { ...base.location, band: "routine", condition: "general" });
+  assert.equal(result.results.some(({ facility: item }) => item.category === "pharmacy"), false);
+  assert.equal(result.pharmacies.length, 1);
+});
+
 test("referral wording covers full, partial, unknown, and low-level cases", () => {
   const item = (facilityValue, coverage, condition = "general") => ({ facility: facilityValue, coverageInfo: coverage, condition });
   assert.match(buildReferralText(item(facility({ level: "district_hospital", verified: true }), { coverage: "full", missing: [] })), /usually needed/);

@@ -23,7 +23,7 @@ def _post(q):
 def query(taluk, dry_run=False):
     if dry_run: return {"elements":[]}
     lat,lng=TALUK_CENTRES[taluk]; radius=int(TALUK_RADII_KM[taluk]*1000)
-    q=f'''[out:json][timeout:90];(nwr["amenity"~"^(hospital|clinic|doctors)$"](around:{radius},{lat},{lng});nwr["healthcare"](around:{radius},{lat},{lng}););out center tags;'''
+    q=f'''[out:json][timeout:90];(nwr["amenity"~"^(hospital|clinic|doctors|pharmacy|dentist)$"](around:{radius},{lat},{lng});nwr["healthcare"](around:{radius},{lat},{lng}););out center tags;'''
     path=ROOT/"data/raw/osm"/f"{taluk}.json"
     if path.exists(): return json.loads(path.read_text())
     data=retry_request(lambda: _post(q)).json()
@@ -35,7 +35,7 @@ def normalise(taluk, data):
         tags=item.get("tags",{}); center=item.get("center",{})
         lat=item.get("lat",center.get("lat")); lng=item.get("lon",center.get("lon"))
         if not tags.get("name") or lat is None or lng is None: continue
-        rows.append({"taluk":taluk,"name":tags.get("name"),"lat":lat,"lng":lng,"operator":tags.get("operator"),"operator_type":tags.get("operator:type"),"emergency":tags.get("emergency"),"phone":tags.get("phone"),"website":tags.get("website"),"osm_id":f"{item.get('type')}/{item.get('id')}","tags":tags})
+        rows.append({"taluk":taluk,"name":tags.get("name"),"lat":lat,"lng":lng,"operator":tags.get("operator"),"operator_type":tags.get("operator:type"),"emergency":tags.get("emergency"),"phone":tags.get("phone"),"website":tags.get("website"),"osm_id":f"{item.get('type')}/{item.get('id')}","osm_tags":{key:tags.get(key) for key in ("amenity","healthcare","healthcare:speciality","beds","operator:type","emergency","name:kn") if tags.get(key) is not None},"tags":tags})
     return rows
 
 def main():

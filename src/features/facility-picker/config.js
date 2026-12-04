@@ -18,6 +18,7 @@ export const CAPABILITY_WEIGHTS = Object.freeze({
 
 export const COST_ORDER = Object.freeze({ government: 0, trust: 1, private: 2, unknown: 3 });
 export const SERVICE_KEYS = Object.freeze(["general_medicine", "emergency_trauma", "cardiology", "neurology", "maternity_obstetrics", "pediatrics", "orthopedics_trauma", "surgery", "icu", "ent", "ophthalmology", "dental", "dermatology"]);
+export const CATEGORY_WEIGHTS = Object.freeze({ government_health_centre: 24, general_clinic: 22, specialized_clinic: 20, hospital: 8, unknown: 0 });
 
 export const LEVEL_LABEL_KEYS = Object.freeze({
   district_hospital: "levelDistrictHospital",

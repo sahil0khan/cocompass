@@ -42,6 +42,15 @@ class Facility(BaseModel):
     location: Location
     phone: str | None = None
     website: str | None = None
+    google_types: list[str] = Field(default_factory=list)
+    google_primary_type: str | None = None
+    osm_tags: dict[str, str] = Field(default_factory=dict)
+    category: Literal["general_clinic", "specialized_clinic", "hospital", "pharmacy", "government_health_centre", "unknown"] = "unknown"
+    specialty_focus: list[Literal["ent", "dental", "eye", "skin", "womens_health", "pediatric", "orthopedic", "cardiac"]] = Field(default_factory=list)
+    gov_subtype: Literal["phc", "chc", "uphc", "hwc", "sub_centre", "dispensary"] | None = None
+    practice_system: Literal["allopathy", "ayurveda", "homeopathy", "unani", "siddha", "naturopathy_yoga", "unknown"] = "unknown"
+    category_basis: str | None = None
+    category_confidence: Literal["high", "medium", "low"] = "low"
     level: Literal["PHC", "CHC", "taluk_hospital", "district_hospital", "private_hospital", "clinic", "unknown"] | None = None
     ownership: Literal["government", "private", "trust", "unknown"] | None = None
     emergency_24x7: bool | None = None

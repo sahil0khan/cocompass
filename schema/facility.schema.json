@@ -6,7 +6,8 @@
     "id":{"type":"string"},"place_id":{"type":["string","null"]},"osm_id":{"type":["string","null"]},"name":{"type":"string"},"name_kn":{"type":["string","null"]},
     "taluk":{"enum":["mangaluru","moodbidri"]},"address":{"type":"string"},"pincode":{"type":["string","null"]},
     "location":{"type":"object","additionalProperties":false,"required":["lat","lng"],"properties":{"lat":{"type":"number","minimum":-90,"maximum":90},"lng":{"type":"number","minimum":-180,"maximum":180}}},
-    "phone":{"type":["string","null"]},"website":{"type":["string","null"]},
+    "phone":{"type":["string","null"]},"website":{"type":["string","null"]},"google_types":{"type":"array","items":{"type":"string"}},"google_primary_type":{"type":["string","null"]},"osm_tags":{"type":"object","additionalProperties":{"type":"string"}},
+    "category":{"enum":["general_clinic","specialized_clinic","hospital","pharmacy","government_health_centre","unknown"]},"specialty_focus":{"type":"array","items":{"enum":["ent","dental","eye","skin","womens_health","pediatric","orthopedic","cardiac"]}},"gov_subtype":{"type":["string","null"],"enum":["phc","chc","uphc","hwc","sub_centre","dispensary",null]},"practice_system":{"enum":["allopathy","ayurveda","homeopathy","unani","siddha","naturopathy_yoga","unknown"]},"category_basis":{"type":["string","null"]},"category_confidence":{"enum":["high","medium","low"]},
     "level":{"type":["string","null"],"enum":["PHC","CHC","taluk_hospital","district_hospital","private_hospital","clinic","unknown",null]},
     "ownership":{"type":["string","null"],"enum":["government","private","trust","unknown",null]},
     "emergency_24x7":{"type":["boolean","null"]},"ambulance":{"type":["boolean","null"]},"specialties":{"type":"array","items":{"enum":["general_medicine","emergency_trauma","cardiology","neurology","maternity_obstetrics","pediatrics","orthopedics_trauma","surgery","icu","ent","ophthalmology","dental","dermatology"]}},"schemes_accepted":{"type":"array","items":{"type":"string"}},
@@ -15,5 +16,6 @@
     "data_quality":{"type":"object","additionalProperties":false,"required":["verified","verified_by","verified_on","confidence","flags"],"properties":{"verified":{"type":"boolean"},"verified_by":{"type":["string","null"]},"verified_on":{"type":["string","null"]},"confidence":{"enum":["high","medium","low"]},"flags":{"type":"array","items":{"type":"string"}}}},
     "sources":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["type","url","retrieved_on","evidence"],"properties":{"type":{"enum":["google_places","osm","website","manual"]},"url":{"type":["string","null"]},"retrieved_on":{"type":"string"},"evidence":{"type":["string","null"]}}}},
     "created_at":{"type":"string"},"updated_at":{"type":"string"}
-  }
+  },
+  "allOf":[{"if":{"required":["category"],"properties":{"category":{"const":"government_health_centre"}}},"then":{"properties":{"gov_subtype":{"type":"string"}}}},{"if":{"required":["category"],"properties":{"category":{"const":"specialized_clinic"}}},"then":{"properties":{"specialty_focus":{"minItems":1}}}}]
 }

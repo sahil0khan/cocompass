@@ -15,6 +15,7 @@ TALUK_CENTRES = {
 }
 TALUK_RADII_KM = {"mangaluru": 15.0, "moodbidri": 10.0}
 GOOGLE_QUERIES = ("hospital", "primary health centre", "community health centre", "clinic", "24 hour emergency hospital", "government hospital", "maternity hospital", "urgent care")
+GOOGLE_NEW_QUERIES = ("pharmacy", "medical store", "chemist", "general physician clinic", "ENT clinic", "dental clinic", "eye hospital", "skin clinic", "gynecologist maternity", "children's hospital pediatric clinic", "orthopedic clinic", "cardiology heart clinic")
 
 @dataclass(frozen=True)
 class Settings:

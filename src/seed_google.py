@@ -2,10 +2,10 @@ from __future__ import annotations
 import argparse, json, time
 from pathlib import Path
 import requests
-from .config import GOOGLE_QUERIES, SETTINGS, TALUK_CENTRES, TALUK_RADII_KM
+from .config import GOOGLE_NEW_QUERIES, GOOGLE_QUERIES, SETTINGS, TALUK_CENTRES, TALUK_RADII_KM
 from .utils import retry_request, today
 
-FIELDS = "places.id,places.displayName,places.formattedAddress,places.location,places.nationalPhoneNumber,places.websiteUri,places.types,places.businessStatus,places.regularOpeningHours"
+FIELDS = "places.id,places.displayName,places.formattedAddress,places.location,places.nationalPhoneNumber,places.websiteUri,places.types,places.primaryType,places.businessStatus,places.regularOpeningHours"
 ROOT = Path(__file__).resolve().parents[1]
 
 def verify_centres():
@@ -41,14 +41,15 @@ def search(taluk, query, limit=None, dry_run=False):
     return found[:limit] if limit else found
 
 def main():
-    parser=argparse.ArgumentParser(); parser.add_argument("--limit",type=int); parser.add_argument("--dry-run",action="store_true"); args=parser.parse_args()
+    parser=argparse.ArgumentParser(); parser.add_argument("--limit",type=int); parser.add_argument("--dry-run",action="store_true"); parser.add_argument("--only-new-queries",action="store_true"); args=parser.parse_args()
     if args.dry_run: return
     verify_centres()
-    all_records=[]; seen=set()
+    existing_path=ROOT/"data/raw/google/seed.json"; all_records=json.loads(existing_path.read_text()) if args.only_new_queries and existing_path.exists() else []; seen={record.get("place",{}).get("id") for record in all_records}
     for taluk in TALUK_CENTRES:
-        for query in GOOGLE_QUERIES:
+        queries = GOOGLE_NEW_QUERIES if args.only_new_queries else GOOGLE_QUERIES + GOOGLE_NEW_QUERIES
+        for query in queries:
             for place in search(taluk,query,args.limit):
                 if place.get("businessStatus","OPERATIONAL") != "OPERATIONAL" or place.get("id") in seen: continue
-                seen.add(place.get("id")); all_records.append({"taluk":taluk,"query":query,"place":place,"retrieved_on":today()})
+                seen.add(place.get("id")); all_records.append({"taluk":taluk,"query":query,"place":place,"google_types":place.get("types", []),"google_primary_type":place.get("primaryType"),"retrieved_on":today()})
     out=ROOT/"data/raw/google/seed.json"; out.parent.mkdir(parents=True,exist_ok=True); out.write_text(json.dumps(all_records,indent=2))
 if __name__ == "__main__": main()

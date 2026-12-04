@@ -101,13 +101,26 @@ function card(item, badges) {
   return article;
 }
 
+function pharmacyCard(item) {
+  const facility = item.facility; const article = el("li", "facility-option pharmacy-option");
+  article.append(el("h4", null, facility.name), el("p", "facility-distance", t("aboutAway", { distance: item.distanceKm.toFixed(1) })));
+  const address = el("p", "facility-address"); address.append(el("strong", null, `${t("address")}: `), el("span", null, facility.address)); article.append(address);
+  const actions = el("div", "facility-actions"); const directions = el("a", "button button-secondary", t("directions"));
+  directions.href = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${facility.location.lat},${facility.location.lng}`)}${facility.place_id ? `&destination_place_id=${encodeURIComponent(facility.place_id)}` : ""}&travelmode=driving`; directions.target = "_blank"; directions.rel = "noopener noreferrer"; actions.append(directions);
+  const phone = callHref(facility.phone); if (phone) { const call = el("a", "button button-secondary", t("call")); call.href = phone; actions.append(call); } article.append(actions); return article;
+}
+function pharmacySection(items) {
+  if (!items.length) return null;
+  const section = el("section", "facility-group pharmacy-section"); section.append(el("h3", null, t("pharmacySection"))); const list = el("ul", "facility-list"); items.forEach((item) => list.append(pharmacyCard(item))); section.append(list); return section;
+}
+
 function renderResults(handoff, facilities, approximate = false) {
   dialog.replaceChildren(header());
   if (normalizeBand(handoff.band) === "emergency") dialog.append(emergencyBanner());
   if (approximate) dialog.append(el("p", "facility-approximate", t("approximateDistance")));
   const grouped = groupOptions(facilities, handoff);
   if (grouped.widened) dialog.append(el("p", "notice", t("widenedNotice")));
-  if (!grouped.results.length) { dialog.append(renderEmpty(handoff, facilities.length ? t("noOptions") : t("facilityDataUnavailable"))); return; }
+  if (!grouped.results.length) { dialog.append(renderEmpty(handoff, facilities.length ? t("noOptions") : t("facilityDataUnavailable"))); const pharmacy = pharmacySection(grouped.pharmacies); if (pharmacy) dialog.append(pharmacy); return; }
   const enough = grouped.enoughMessage.key === "oneMayBeEnough" ? t("oneMayBeEnough", grouped.enoughMessage) : t("mayNeedReferralLine");
   dialog.append(el("p", "facility-referral-summary", enough));
   const badgeFor = (item) => (grouped.badgeMap.get(item.facility.id) || []).map((key) => t(key));
@@ -121,6 +134,7 @@ function renderResults(handoff, facilities, approximate = false) {
     const list = el("ul", "facility-list"); grouped.others.forEach((item) => { item.condition = grouped.condition; list.append(card(item, [])); });
     other.append(list); dialog.append(other);
   }
+  const pharmacy = pharmacySection(grouped.pharmacies); if (pharmacy) dialog.append(pharmacy);
   const details = el("details", "facility-ranking"); details.append(el("summary", null, t("howWeRank")), el("p", null, t("rankingRules"))); dialog.append(details);
 }
 

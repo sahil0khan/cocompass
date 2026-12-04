@@ -10,11 +10,14 @@ export function isFacility(value) {
   const location = value.location;
   const levels = ["PHC", "CHC", "taluk_hospital", "district_hospital", "private_hospital", "clinic", "unknown", null];
   const ownerships = ["government", "private", "trust", "unknown", null];
+  const categories = ["general_clinic", "specialized_clinic", "hospital", "pharmacy", "government_health_centre", "unknown"];
+  const focuses = ["ent", "dental", "eye", "skin", "womens_health", "pediatric", "orthopedic", "cardiac"];
   return typeof value.id === "string" && typeof value.name === "string" &&
     ["mangaluru", "moodbidri"].includes(value.taluk) && typeof value.address === "string" &&
     location && Number.isFinite(location.lat) && Number.isFinite(location.lng) &&
     isStringOrNull(value.place_id) && isStringOrNull(value.phone) && isStringOrNull(value.website) &&
-    levels.includes(value.level) && ownerships.includes(value.ownership) &&
+    levels.includes(value.level) && ownerships.includes(value.ownership) && categories.includes(value.category) &&
+    Array.isArray(value.specialty_focus) && value.specialty_focus.every((item) => focuses.includes(item)) &&
     isBoolOrNull(value.emergency_24x7) && isBoolOrNull(value.ambulance) &&
     Array.isArray(value.specialties) && value.specialties.every((item) => typeof item === "string") &&
     Array.isArray(value.schemes_accepted) && value.schemes_accepted.every((item) => typeof item === "string") &&

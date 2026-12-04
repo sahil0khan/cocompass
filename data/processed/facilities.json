@@ -52,7 +52,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:23+00:00"
+    "updated_at": "2026-12-04T10:52:23+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-kmc-hospital-mangaluru-d98b30",
@@ -101,7 +107,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:26+00:00"
+    "updated_at": "2026-12-04T10:52:26+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-indiana-hospital-heart-institute-ihhi-mangaluru-mangalore-c56729",
@@ -156,7 +168,15 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:29+00:00"
+    "updated_at": "2026-12-04T10:52:29+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [
+      "cardiac"
+    ],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-father-muller-hospital-7087e9",
@@ -211,7 +231,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:33+00:00"
+    "updated_at": "2026-12-04T10:52:33+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-highland-hospital-f67276",
@@ -266,7 +292,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:35+00:00"
+    "updated_at": "2026-12-04T10:52:35+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-unity-hospital-23948a",
@@ -315,7 +347,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:37+00:00"
+    "updated_at": "2026-12-04T10:52:37+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-s-c-s-hospital-708a78",
@@ -371,7 +409,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:47+00:00"
+    "updated_at": "2026-12-04T10:52:47+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-new-city-hospital-fda671",
@@ -420,7 +464,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:49+00:00"
+    "updated_at": "2026-12-04T10:52:49+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-tejasvini-hospital-f47bf5",
@@ -476,7 +526,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:52+00:00"
+    "updated_at": "2026-12-04T10:52:52+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-yenepoya-speciality-hospital-mangalore-bb25c8",
@@ -531,7 +587,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:56+00:00"
+    "updated_at": "2026-12-04T10:52:56+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-janapriya-multi-specialty-hospital-08be25",
@@ -586,7 +648,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:53:09+00:00"
+    "updated_at": "2026-12-04T10:53:09+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-kmc-hospital-attavar-1203c2",
@@ -642,7 +710,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:53:22+00:00"
+    "updated_at": "2026-12-04T10:53:22+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-srinivas-hospital-d545c7",
@@ -697,7 +771,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:53:26+00:00"
+    "updated_at": "2026-12-04T10:53:26+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-justice-k-s-hegde-charitable-hospital-6d6208",
@@ -751,7 +831,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:53:29+00:00"
+    "updated_at": "2026-12-04T10:53:29+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-tara-hospital-a-unit-of-ramesh-bharathi-healthcare-pvt-ltd-d3b12e",
@@ -806,7 +892,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:53:41+00:00"
+    "updated_at": "2026-12-04T10:53:41+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-wenlock-district-hospital-5a6fd4",
@@ -861,7 +953,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:53:44+00:00"
+    "updated_at": "2026-12-04T10:53:44+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-colaco-hospital-6871af",
@@ -916,7 +1014,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:53:47+00:00"
+    "updated_at": "2026-12-04T10:53:47+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-jayashree-hospital-4221b9",
@@ -965,7 +1069,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-city-hospital-481df5",
@@ -1014,7 +1124,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-kmc-hospital-attavar-blossom-cb35a6",
@@ -1070,7 +1186,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:53:50+00:00"
+    "updated_at": "2026-12-04T10:53:50+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-urban-primary-health-centre-bejai-71c540",
@@ -1088,7 +1210,7 @@
     "phone": null,
     "website": null,
     "level": "PHC",
-    "ownership": null,
+    "ownership": "government",
     "emergency_24x7": null,
     "ambulance": null,
     "specialties": [],
@@ -1119,7 +1241,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": "phc",
+    "category": "government_health_centre",
+    "category_basis": "R2_gov_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-prathamika-arogya-kendra-bondel-026da0",
@@ -1155,7 +1283,13 @@
       "verified_on": null,
       "confidence": "low",
       "flags": [
-        "no_source"
+        "no_source",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified"
       ]
     },
     "sources": [
@@ -1167,7 +1301,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "unknown",
+    "category_basis": "R7_unclassified",
+    "category_confidence": "low",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-urban-primary-health-center-kuloor-885f57",
@@ -1185,7 +1325,7 @@
     "phone": "0824 297 2798",
     "website": "https://www.dkhfw.in/urban-primary-health-centers/",
     "level": null,
-    "ownership": null,
+    "ownership": "government",
     "emergency_24x7": null,
     "ambulance": null,
     "specialties": [],
@@ -1222,7 +1362,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:53:55+00:00"
+    "updated_at": "2026-12-04T10:53:55+00:00",
+    "gov_subtype": "phc",
+    "category": "government_health_centre",
+    "category_basis": "R2_gov_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-shakthinagar-urban-primary-health-center-592455",
@@ -1240,7 +1386,7 @@
     "phone": null,
     "website": null,
     "level": null,
-    "ownership": null,
+    "ownership": "government",
     "emergency_24x7": null,
     "ambulance": null,
     "specialties": [],
@@ -1270,7 +1416,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": "phc",
+    "category": "government_health_centre",
+    "category_basis": "R2_gov_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-primary-health-centre-vamanjoor-thiruvail-7677a0",
@@ -1288,7 +1440,7 @@
     "phone": null,
     "website": null,
     "level": "PHC",
-    "ownership": null,
+    "ownership": "government",
     "emergency_24x7": null,
     "ambulance": null,
     "specialties": [],
@@ -1319,7 +1471,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": "phc",
+    "category": "government_health_centre",
+    "category_basis": "R2_gov_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-primary-health-centre-surathkal-3a554c",
@@ -1337,7 +1495,7 @@
     "phone": null,
     "website": null,
     "level": "PHC",
-    "ownership": null,
+    "ownership": "government",
     "emergency_24x7": null,
     "ambulance": null,
     "specialties": [],
@@ -1368,7 +1526,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": "phc",
+    "category": "government_health_centre",
+    "category_basis": "R2_gov_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-urban-primary-health-centre-padil-dd72e1",
@@ -1386,7 +1550,7 @@
     "phone": "0824 223 1258",
     "website": null,
     "level": "PHC",
-    "ownership": null,
+    "ownership": "government",
     "emergency_24x7": null,
     "ambulance": null,
     "specialties": [],
@@ -1418,7 +1582,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": "phc",
+    "category": "government_health_centre",
+    "category_basis": "R2_gov_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-urban-primary-health-centre-yekkur-4e7037",
@@ -1436,7 +1606,7 @@
     "phone": null,
     "website": null,
     "level": "PHC",
-    "ownership": null,
+    "ownership": "government",
     "emergency_24x7": null,
     "ambulance": null,
     "specialties": [],
@@ -1467,7 +1637,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": "phc",
+    "category": "government_health_centre",
+    "category_basis": "R2_gov_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-urban-primary-health-center-kulai-e062c9",
@@ -1485,7 +1661,7 @@
     "phone": null,
     "website": "http://www.dkhfw.in/",
     "level": null,
-    "ownership": null,
+    "ownership": "government",
     "emergency_24x7": null,
     "ambulance": null,
     "specialties": [],
@@ -1521,7 +1697,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:53:57+00:00"
+    "updated_at": "2026-12-04T10:53:57+00:00",
+    "gov_subtype": "phc",
+    "category": "government_health_centre",
+    "category_basis": "R2_gov_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-urban-primary-health-center-0a38f7",
@@ -1539,7 +1721,7 @@
     "phone": null,
     "website": null,
     "level": null,
-    "ownership": null,
+    "ownership": "government",
     "emergency_24x7": null,
     "ambulance": null,
     "specialties": [],
@@ -1569,7 +1751,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": "phc",
+    "category": "government_health_centre",
+    "category_basis": "R2_gov_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-primary-health-centre-bajpe-d1dd1a",
@@ -1587,7 +1775,7 @@
     "phone": null,
     "website": "http://www.karnataka.gov.in/",
     "level": "PHC",
-    "ownership": null,
+    "ownership": "government",
     "emergency_24x7": null,
     "ambulance": null,
     "specialties": [],
@@ -1619,7 +1807,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:54:17+00:00"
+    "updated_at": "2026-12-04T10:54:17+00:00",
+    "gov_subtype": "phc",
+    "category": "government_health_centre",
+    "category_basis": "R2_gov_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-primary-healthcare-centre-kotekar-d90116",
@@ -1668,7 +1862,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-primary-health-centre-4a4969",
@@ -1686,7 +1886,7 @@
     "phone": null,
     "website": null,
     "level": "PHC",
-    "ownership": null,
+    "ownership": "government",
     "emergency_24x7": null,
     "ambulance": null,
     "specialties": [],
@@ -1717,7 +1917,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": "phc",
+    "category": "government_health_centre",
+    "category_basis": "R2_gov_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-urban-primary-health-center-jeppu-b11f38",
@@ -1735,7 +1941,7 @@
     "phone": null,
     "website": null,
     "level": null,
-    "ownership": null,
+    "ownership": "government",
     "emergency_24x7": null,
     "ambulance": null,
     "specialties": [],
@@ -1765,7 +1971,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": "phc",
+    "category": "government_health_centre",
+    "category_basis": "R2_gov_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-primary-health-centre-pavoor-boliyar-aa6f0f",
@@ -1783,7 +1995,7 @@
     "phone": null,
     "website": null,
     "level": "PHC",
-    "ownership": null,
+    "ownership": "government",
     "emergency_24x7": null,
     "ambulance": null,
     "specialties": [],
@@ -1814,7 +2026,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": "phc",
+    "category": "government_health_centre",
+    "category_basis": "R2_gov_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-prathamika-arogya-kendra-phc-adyar-a4f1bc",
@@ -1832,7 +2050,7 @@
     "phone": null,
     "website": null,
     "level": "PHC",
-    "ownership": null,
+    "ownership": "government",
     "emergency_24x7": null,
     "ambulance": null,
     "specialties": [],
@@ -1863,7 +2081,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": "phc",
+    "category": "government_health_centre",
+    "category_basis": "R2_gov_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-primary-health-centre-beluvai-16c91c",
@@ -1881,7 +2105,7 @@
     "phone": null,
     "website": null,
     "level": "PHC",
-    "ownership": null,
+    "ownership": "government",
     "emergency_24x7": null,
     "ambulance": null,
     "specialties": [],
@@ -1912,7 +2136,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": "phc",
+    "category": "government_health_centre",
+    "category_basis": "R2_gov_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-primary-health-centre-3e4e5d",
@@ -1930,7 +2160,7 @@
     "phone": null,
     "website": null,
     "level": "PHC",
-    "ownership": null,
+    "ownership": "government",
     "emergency_24x7": null,
     "ambulance": null,
     "specialties": [],
@@ -1961,7 +2191,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": "phc",
+    "category": "government_health_centre",
+    "category_basis": "R2_gov_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-kiocl-health-center-b9c5ac",
@@ -1997,7 +2233,11 @@
       "verified_on": null,
       "confidence": "low",
       "flags": [
-        "no_source"
+        "no_source",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified"
       ]
     },
     "sources": [
@@ -2009,7 +2249,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "unknown",
+    "category_basis": "R7_unclassified",
+    "category_confidence": "low",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-community-health-center-government-of-karnataka-206608",
@@ -2027,7 +2273,7 @@
     "phone": null,
     "website": null,
     "level": null,
-    "ownership": null,
+    "ownership": "government",
     "emergency_24x7": null,
     "ambulance": null,
     "specialties": [],
@@ -2057,7 +2303,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": "chc",
+    "category": "government_health_centre",
+    "category_basis": "R2_gov_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-namma-clinic-kunjathbail-0756e0",
@@ -2105,7 +2357,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-kudupu-phc-28e8c5",
@@ -2123,7 +2381,7 @@
     "phone": null,
     "website": null,
     "level": "PHC",
-    "ownership": null,
+    "ownership": "government",
     "emergency_24x7": null,
     "ambulance": null,
     "specialties": [],
@@ -2154,7 +2412,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": "phc",
+    "category": "government_health_centre",
+    "category_basis": "R2_gov_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-community-health-centre-moodabidri-c38bb9",
@@ -2172,7 +2436,7 @@
     "phone": null,
     "website": null,
     "level": "CHC",
-    "ownership": null,
+    "ownership": "government",
     "emergency_24x7": null,
     "ambulance": null,
     "specialties": [],
@@ -2203,7 +2467,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": "chc",
+    "category": "government_health_centre",
+    "category_basis": "R2_gov_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-govt-health-center-7c7df3",
@@ -2239,7 +2509,11 @@
       "verified_on": null,
       "confidence": "low",
       "flags": [
-        "no_source"
+        "no_source",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified"
       ]
     },
     "sources": [
@@ -2251,7 +2525,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "unknown",
+    "category_basis": "R7_unclassified",
+    "category_confidence": "low",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-urban-primary-helth-center-e5bc7f",
@@ -2287,7 +2567,11 @@
       "verified_on": null,
       "confidence": "low",
       "flags": [
-        "no_source"
+        "no_source",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified"
       ]
     },
     "sources": [
@@ -2299,7 +2583,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "unknown",
+    "category_basis": "R7_unclassified",
+    "category_confidence": "low",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-community-health-officer-3da816",
@@ -2335,7 +2625,13 @@
       "verified_on": null,
       "confidence": "low",
       "flags": [
-        "no_source"
+        "no_source",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified"
       ]
     },
     "sources": [
@@ -2347,7 +2643,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "unknown",
+    "category_basis": "R7_unclassified",
+    "category_confidence": "low",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-kanachur-urban-health-centre-595480",
@@ -2365,7 +2667,7 @@
     "phone": null,
     "website": null,
     "level": null,
-    "ownership": null,
+    "ownership": "government",
     "emergency_24x7": null,
     "ambulance": null,
     "specialties": [],
@@ -2395,7 +2697,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": "uphc",
+    "category": "government_health_centre",
+    "category_basis": "R2_gov_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-namma-clinic-kodikal-8c8b5d",
@@ -2443,7 +2751,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-adyapady-subcentre-34d920",
@@ -2479,7 +2793,11 @@
       "verified_on": null,
       "confidence": "low",
       "flags": [
-        "no_source"
+        "no_source",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified"
       ]
     },
     "sources": [
@@ -2491,7 +2809,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "unknown",
+    "category_basis": "R7_unclassified",
+    "category_confidence": "low",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-chetan-nagar-rhcdc-84f549",
@@ -2527,7 +2851,13 @@
       "verified_on": null,
       "confidence": "low",
       "flags": [
-        "no_source"
+        "no_source",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified"
       ]
     },
     "sources": [
@@ -2539,7 +2869,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "unknown",
+    "category_basis": "R7_unclassified",
+    "category_confidence": "low",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-prabhu-clinic-07f071",
@@ -2587,7 +2923,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-derebail-clinic-clinical-laboratory-e95195",
@@ -2623,7 +2965,13 @@
       "verified_on": null,
       "confidence": "low",
       "flags": [
-        "no_source"
+        "no_source",
+        "excluded_not_care",
+        "excluded_not_care",
+        "excluded_not_care",
+        "excluded_not_care",
+        "excluded_not_care",
+        "excluded_not_care"
       ]
     },
     "sources": [
@@ -2635,7 +2983,12 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "category": "unknown",
+    "category_basis": "R0_exclude",
+    "category_confidence": "high",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-dr-vrinda-shetty-vaishnavi-clinic-0f06a5",
@@ -2683,7 +3036,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-sri-bhramari-clinic-8b5caa",
@@ -2731,7 +3090,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-falnir-clinic-3bccc6",
@@ -2780,7 +3145,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-pooja-clinic-e86a24",
@@ -2828,7 +3199,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-bhramari-clinic-skin-ent-and-allergy-centre-57f02b",
@@ -2882,7 +3259,16 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:54:25+00:00"
+    "updated_at": "2026-12-04T10:54:25+00:00",
+    "gov_subtype": null,
+    "category": "specialized_clinic",
+    "category_basis": "R4_specialty",
+    "category_confidence": "medium",
+    "specialty_focus": [
+      "skin",
+      "ent"
+    ],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-vatsala-clinic-a6a6e2",
@@ -2930,7 +3316,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-skin-clinic-ff6aa9",
@@ -2984,7 +3376,15 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:54:37+00:00"
+    "updated_at": "2026-12-04T10:54:37+00:00",
+    "gov_subtype": null,
+    "category": "specialized_clinic",
+    "category_basis": "R4_specialty",
+    "category_confidence": "medium",
+    "specialty_focus": [
+      "skin"
+    ],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-arogyam-holistic-health-clinic-dr-ananya-phadke-55c42c",
@@ -3032,7 +3432,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-dr-prats-positive-health-clinic-503d38",
@@ -3080,7 +3486,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-janatha-clinic-406ea8",
@@ -3128,7 +3540,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-mohini-clinic-21bcd0",
@@ -3177,7 +3595,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-dr-maumita-s-meditrust-clinic-and-diagnostics-6c4919",
@@ -3213,7 +3637,13 @@
       "verified_on": null,
       "confidence": "low",
       "flags": [
-        "enrichment_failed"
+        "enrichment_failed",
+        "excluded_not_care",
+        "excluded_not_care",
+        "excluded_not_care",
+        "excluded_not_care",
+        "excluded_not_care",
+        "excluded_not_care"
       ]
     },
     "sources": [
@@ -3225,7 +3655,12 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:54:38+00:00"
+    "updated_at": "2026-12-04T10:54:38+00:00",
+    "category": "unknown",
+    "category_basis": "R0_exclude",
+    "category_confidence": "high",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-cure-care-clinics-sushidhama-building-kjk-road-ponjimogaru-mangalore-575013-e92d06",
@@ -3261,7 +3696,12 @@
       "verified_on": null,
       "confidence": "low",
       "flags": [
-        "no_source"
+        "no_source",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified"
       ]
     },
     "sources": [
@@ -3273,7 +3713,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-swaasthya-clinic-862f02",
@@ -3321,7 +3767,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-mangala-health-centre-9e1cbd",
@@ -3357,7 +3809,11 @@
       "verified_on": null,
       "confidence": "low",
       "flags": [
-        "no_source"
+        "no_source",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified"
       ]
     },
     "sources": [
@@ -3369,7 +3825,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "unknown",
+    "category_basis": "R7_unclassified",
+    "category_confidence": "low",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-dr-r-s-mahale-s-clinic-1bf4a3",
@@ -3417,7 +3879,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-medilife-clinic-lab-sample-processed-agilus-diagnostics-a00d54",
@@ -3453,7 +3921,13 @@
       "verified_on": null,
       "confidence": "low",
       "flags": [
-        "no_source"
+        "no_source",
+        "excluded_not_care",
+        "excluded_not_care",
+        "excluded_not_care",
+        "excluded_not_care",
+        "excluded_not_care",
+        "excluded_not_care"
       ]
     },
     "sources": [
@@ -3465,7 +3939,12 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "category": "unknown",
+    "category_basis": "R0_exclude",
+    "category_confidence": "high",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-konchady-clinic-353b93",
@@ -3519,7 +3998,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:54:40+00:00"
+    "updated_at": "2026-12-04T10:54:40+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-aj-hospital-emergency-department-9c7101",
@@ -3567,7 +4052,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-father-muller-emergency-ward-aa8cfc",
@@ -3605,7 +4096,13 @@
       "flags": [
         "enrichment_failed",
         "invalid_phone",
-        "website_unreachable"
+        "website_unreachable",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified"
       ]
     },
     "sources": [
@@ -3617,7 +4114,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:54:44+00:00"
+    "updated_at": "2026-12-04T10:54:44+00:00",
+    "gov_subtype": null,
+    "category": "unknown",
+    "category_basis": "R7_unclassified",
+    "category_confidence": "low",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-yenepoya-emergency-24-7-64f6ea",
@@ -3653,7 +4156,13 @@
       "verified_on": null,
       "confidence": "low",
       "flags": [
-        "enrichment_failed"
+        "enrichment_failed",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified"
       ]
     },
     "sources": [
@@ -3665,7 +4174,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:54:46+00:00"
+    "updated_at": "2026-12-04T10:54:46+00:00",
+    "gov_subtype": null,
+    "category": "unknown",
+    "category_basis": "R7_unclassified",
+    "category_confidence": "low",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-a-j-hospital-pet-ct-205ed2",
@@ -3720,7 +4235,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:54:52+00:00"
+    "updated_at": "2026-12-04T10:54:52+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-mangala-hospital-mangala-kidney-foundation-2c37d2",
@@ -3775,7 +4296,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:54:57+00:00"
+    "updated_at": "2026-12-04T10:54:57+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-lady-goschen-hospital-a3f073",
@@ -3830,7 +4357,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:55:03+00:00"
+    "updated_at": "2026-12-04T10:55:03+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-a-j-hospital-urban-health-centre-46ec9f",
@@ -3848,7 +4381,7 @@
     "phone": null,
     "website": null,
     "level": null,
-    "ownership": null,
+    "ownership": "government",
     "emergency_24x7": null,
     "ambulance": null,
     "specialties": [],
@@ -3878,7 +4411,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": "uphc",
+    "category": "government_health_centre",
+    "category_basis": "R2_gov_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-wenlock-hospital-super-speciality-block-68c31f",
@@ -3927,7 +4466,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-k-m-c-hospital-02a811",
@@ -3982,7 +4527,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:55:08+00:00"
+    "updated_at": "2026-12-04T10:55:08+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-e-s-i-hospital-kadri-mangalore-0c8423",
@@ -4032,7 +4583,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:55:13+00:00"
+    "updated_at": "2026-12-04T10:55:13+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-government-hospital-047fa9",
@@ -4080,7 +4637,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-government-tuberculosis-hospital-99fa92",
@@ -4128,7 +4691,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-government-hospital-eliyarpadau-phc-e766a8",
@@ -4146,7 +4715,7 @@
     "phone": null,
     "website": null,
     "level": "PHC",
-    "ownership": null,
+    "ownership": "government",
     "emergency_24x7": null,
     "ambulance": null,
     "specialties": [],
@@ -4177,7 +4746,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": "phc",
+    "category": "government_health_centre",
+    "category_basis": "R2_gov_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-bhats-nursing-home-8a8749",
@@ -4232,7 +4807,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:55:19+00:00"
+    "updated_at": "2026-12-04T10:55:19+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-vishal-children-s-maternity-clinic-499c5e",
@@ -4281,7 +4862,16 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "specialized_clinic",
+    "category_basis": "R4_specialty",
+    "category_confidence": "medium",
+    "specialty_focus": [
+      "pediatric",
+      "womens_health"
+    ],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-mangalore-nursing-home-bcc099",
@@ -4330,7 +4920,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-dr-arthika-s-wellness-clinic-for-women-4d4589",
@@ -4384,7 +4980,15 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:55:25+00:00"
+    "updated_at": "2026-12-04T10:55:25+00:00",
+    "gov_subtype": null,
+    "category": "specialized_clinic",
+    "category_basis": "R4_specialty",
+    "category_confidence": "medium",
+    "specialty_focus": [
+      "womens_health"
+    ],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-vijaya-clinic-6e8030",
@@ -4433,7 +5037,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-birth-beyond-11faa5",
@@ -4470,7 +5080,13 @@
       "confidence": "low",
       "flags": [
         "enrichment_failed",
-        "invalid_phone"
+        "invalid_phone",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified"
       ]
     },
     "sources": [
@@ -4488,7 +5104,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:55:38+00:00"
+    "updated_at": "2026-12-04T10:55:38+00:00",
+    "gov_subtype": null,
+    "category": "unknown",
+    "category_basis": "R7_unclassified",
+    "category_confidence": "low",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-nirmala-health-center-5fba79",
@@ -4525,7 +5147,11 @@
       "confidence": "low",
       "flags": [
         "no_source",
-        "invalid_phone"
+        "invalid_phone",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified"
       ]
     },
     "sources": [
@@ -4537,7 +5163,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "unknown",
+    "category_basis": "R7_unclassified",
+    "category_confidence": "low",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-good-health-clinic-b94366",
@@ -4585,7 +5217,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-medifit-clinic-045a7b",
@@ -4633,7 +5271,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-first-care-clinic-328fac",
@@ -4681,7 +5325,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-alva-s-health-centre-9909ea",
@@ -4717,7 +5367,11 @@
       "verified_on": null,
       "confidence": "low",
       "flags": [
-        "enrichment_failed"
+        "enrichment_failed",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified"
       ]
     },
     "sources": [
@@ -4735,7 +5389,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:55:43+00:00"
+    "updated_at": "2026-12-04T10:55:43+00:00",
+    "gov_subtype": null,
+    "category": "unknown",
+    "category_basis": "R7_unclassified",
+    "category_confidence": "low",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-g-v-pai-memorial-hospital-adca03",
@@ -4783,7 +5443,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-mount-rosary-hospital-22744b",
@@ -4837,7 +5503,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:55:46+00:00"
+    "updated_at": "2026-12-04T10:55:46+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-jain-medical-center-463c72",
@@ -4891,7 +5563,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:55:51+00:00"
+    "updated_at": "2026-12-04T10:55:51+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-evercare-health-services-moodbidri-a87d3a",
@@ -4927,7 +5605,13 @@
       "verified_on": null,
       "confidence": "low",
       "flags": [
-        "no_source"
+        "no_source",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified"
       ]
     },
     "sources": [
@@ -4939,7 +5623,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "unknown",
+    "category_basis": "R7_unclassified",
+    "category_confidence": "low",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-prabhu-hospital-9a643e",
@@ -4987,7 +5677,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-bhandara-medicals-f79fe0",
@@ -5035,7 +5731,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "pharmacy",
+    "category_basis": "R1_pharmacy",
+    "category_confidence": "high",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-rathna-womens-clinic-scanning-centre-4213aa",
@@ -5089,7 +5791,15 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:55:54+00:00"
+    "updated_at": "2026-12-04T10:55:54+00:00",
+    "gov_subtype": null,
+    "category": "specialized_clinic",
+    "category_basis": "R4_specialty",
+    "category_confidence": "medium",
+    "specialty_focus": [
+      "womens_health"
+    ],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-alvas-niraamaya-multispeciality-ayush-hospital-364bb2",
@@ -5137,7 +5847,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "hospital",
+    "category_basis": "R3_hospital_name",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "ayurveda"
   },
   {
     "id": "moodbidri-dr-vinay-m-alva-best-surgeon-in-moodubidire-aa8837",
@@ -5185,7 +5901,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-c-h-medicals-bc72a1",
@@ -5233,7 +5955,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "pharmacy",
+    "category_basis": "R1_pharmacy",
+    "category_confidence": "high",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-yashaswi-clinic-and-laboratory-537949",
@@ -5269,7 +5997,13 @@
       "verified_on": null,
       "confidence": "low",
       "flags": [
-        "no_source"
+        "no_source",
+        "excluded_not_care",
+        "excluded_not_care",
+        "excluded_not_care",
+        "excluded_not_care",
+        "excluded_not_care",
+        "excluded_not_care"
       ]
     },
     "sources": [
@@ -5281,7 +6015,12 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "category": "unknown",
+    "category_basis": "R0_exclude",
+    "category_confidence": "high",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-aarogya-polyclinic-moodbidri-c66bcd",
@@ -5329,7 +6068,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-aayushya-clinic-96c1c5",
@@ -5378,7 +6123,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:55:55+00:00"
+    "updated_at": "2026-12-04T10:55:55+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "ayurveda"
   },
   {
     "id": "moodbidri-life-care-diagnostic-center-f673e5",
@@ -5414,7 +6165,11 @@
       "verified_on": null,
       "confidence": "low",
       "flags": [
-        "no_source"
+        "no_source",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified"
       ]
     },
     "sources": [
@@ -5426,7 +6181,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "unknown",
+    "category_basis": "R7_unclassified",
+    "category_confidence": "low",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-dr-cletus-pinto-clinic-8ea059",
@@ -5474,7 +6235,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-dr-jathin-kumar-shetty-sowparnika-laser-cosmetic-dental-clinic-near-post-office-moodbidri-349b5b",
@@ -5528,7 +6295,15 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:55:58+00:00"
+    "updated_at": "2026-12-04T10:55:58+00:00",
+    "gov_subtype": null,
+    "category": "specialized_clinic",
+    "category_basis": "R4_specialty",
+    "category_confidence": "medium",
+    "specialty_focus": [
+      "dental"
+    ],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-sanjana-clinic-e51a35",
@@ -5576,7 +6351,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-homoeopathy-clinic-dr-remya-r-e332a7",
@@ -5624,7 +6405,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-dr-libin-mathew-pt-physiotherapy-clinic-7f6ab0",
@@ -5672,7 +6459,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-shri-srinivas-netralaya-a9fa97",
@@ -5720,7 +6513,15 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "specialized_clinic",
+    "category_basis": "R4_specialty",
+    "category_confidence": "medium",
+    "specialty_focus": [
+      "eye"
+    ],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-hexa-lab-moodbidre-7b37cf",
@@ -5756,7 +6557,13 @@
       "verified_on": null,
       "confidence": "low",
       "flags": [
-        "no_source"
+        "no_source",
+        "excluded_not_care",
+        "excluded_not_care",
+        "excluded_not_care",
+        "excluded_not_care",
+        "excluded_not_care",
+        "excluded_not_care"
       ]
     },
     "sources": [
@@ -5768,7 +6575,12 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "category": "unknown",
+    "category_basis": "R0_exclude",
+    "category_confidence": "high",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-modern-dental-clinic-e89fac",
@@ -5816,7 +6628,15 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "specialized_clinic",
+    "category_basis": "R4_specialty",
+    "category_confidence": "medium",
+    "specialty_focus": [
+      "dental"
+    ],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-esic-meu-dispensary-moodbidri-13b0ab",
@@ -5864,7 +6684,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-padmamba-clinic-6ec065",
@@ -5912,7 +6738,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-soukhya-clinic-109ad2",
@@ -5960,7 +6792,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-physiotherapy-clinic-537059",
@@ -6008,7 +6846,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-sri-kateel-yatri-nivasa-ebe951",
@@ -6044,7 +6888,13 @@
       "verified_on": null,
       "confidence": "low",
       "flags": [
-        "no_source"
+        "no_source",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified"
       ]
     },
     "sources": [
@@ -6056,7 +6906,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "unknown",
+    "category_basis": "R7_unclassified",
+    "category_confidence": "low",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "moodbidri-tmc-moodbidri-c1c473",
@@ -6092,7 +6948,13 @@
       "verified_on": null,
       "confidence": "low",
       "flags": [
-        "enrichment_failed"
+        "enrichment_failed",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified",
+        "unclassified"
       ]
     },
     "sources": [
@@ -6110,7 +6972,13 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:56:01+00:00"
+    "updated_at": "2026-12-04T10:56:01+00:00",
+    "gov_subtype": null,
+    "category": "unknown",
+    "category_basis": "R7_unclassified",
+    "category_confidence": "low",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   },
   {
     "id": "mangaluru-ayu-care-clinic-7a5366",
@@ -6158,6 +7026,12 @@
       }
     ],
     "created_at": "2026-12-04T10:52:11+00:00",
-    "updated_at": "2026-12-04T10:52:11+00:00"
+    "updated_at": "2026-12-04T10:52:11+00:00",
+    "gov_subtype": null,
+    "category": "general_clinic",
+    "category_basis": "R5_clinic",
+    "category_confidence": "medium",
+    "specialty_focus": [],
+    "practice_system": "unknown"
   }
 ]

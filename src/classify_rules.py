@@ -1,0 +1,13 @@
+"""Editable classification vocabulary and ordered rule inputs."""
+import re
+EXCLUDE_TERMS = ("diagnostic centre", "diagnostics", "laboratory", "lab", "scan centre", "imaging", "optical", "opticals", "optician", "blood bank", "ambulance service", "medical equipment", "veterinary", "pet clinic")
+PHARMACY_TERMS = ("pharmacy", "pharma", "medical store", "medicals", "medico", "chemist", "drug store", "drugs", "apollo pharmacy", "medplus")
+GOVERNMENT_PATTERNS = (r"primary health cent(?:re|er)", r"\bphc\b", r"community health cent(?:re|er)", r"\bchc\b", r"urban health cent(?:re|er)", r"\buphc\b", r"arogya mandir", r"ayushman arogya", r"health and wellness cent", r"\bhwc\b", r"sub cent(?:re|er)", r"government dispensary", r"govt dispensary", r"ಆರೋಗ್ಯ ಕೇಂದ್ರ")
+HOSPITAL_PATTERNS = (r"\bhospitals?\b", r"nursing home", r"maternity home", r"medical college", r"institute of medical sciences", r"multispeciality", r"multi speciality", r"super speciality", r"general hospital", r"district hospital", r"taluk hospital", r"ಆಸ್ಪತ್ರೆ")
+CLINIC_PATTERNS = (r"\bclinics?\b", r"polyclinic", r"dispensary", r"health ?care", r"medical cent(?:re|er)", r"family", r"general physician", r"physician", r"\bdr\.?\s+[a-z]")
+SPECIALTY_PATTERNS = {"ent": ("ent", "ear nose throat", "otolaryngolog", "hearing"), "dental": ("dental", "dentist", "dentistry", "orthodont", "endodont", "tooth", "teeth", "implant dentist"), "eye": ("eye", "ophthalm", "retina", "lasik", "vision care", "netralaya"), "skin": ("skin", "derma", "dermatolog", "cosmetolog", "trichology", "hair clinic"), "womens_health": ("maternity", "gyn", "obstetric", "women", "ladies", "lady doctor", "fertility", "ivf", "antenatal", "prenatal"), "pediatric": ("child", "children", "pediatric", "paediatric", "kids", "baby", "neonat", "newborn"), "orthopedic": ("ortho", "bone", "joint", "fracture", "spine", "trauma care"), "cardiac": ("heart", "cardi", "cardiac", "cardiology")}
+GOOGLE_TYPE_SPECIALTY = {"dentist": "dental"}
+OSM_SPECIALTY = {"ent": "ent", "dentist": "dental", "ophthalmology": "eye", "dermatology": "skin", "gynaecology": "womens_health", "paediatrics": "pediatric", "orthopaedics": "orthopedic", "cardiology": "cardiac"}
+PRACTICE_TERMS = {"ayurveda": "ayurveda", "ayur": "ayurveda", "ayush": "ayurveda", "homeo": "homeopathy", "unani": "unani", "siddha": "siddha", "naturopath": "naturopathy_yoga", "yoga": "naturopathy_yoga"}
+KANNADA = {"ಆಸ್ಪತ್ರೆ": "hospital", "ಕ್ಲಿನಿಕ್": "clinic", "ಔಷಧಾಲಯ": "pharmacy", "ಆರೋಗ್ಯ ಕೇಂದ್ರ": "health centre"}
+def pattern_hit(text, patterns): return next((pattern for pattern in patterns if re.search(pattern, text, re.I)), None)

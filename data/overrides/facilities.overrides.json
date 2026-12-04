@@ -1,5 +1,8 @@
 {
   "example-government-hospital": {
+    "category": "hospital",
+    "specialty_focus": [],
+    "practice_system": "unknown",
     "level": "district_hospital",
     "ownership": "government",
     "emergency_24x7": true,
@@ -7,6 +10,9 @@
     "verified_on": "2099-01-01"
   },
   "example-private-clinic": {
+    "category": "specialized_clinic",
+    "specialty_focus": ["dental"],
+    "practice_system": "allopathy",
     "level": "clinic",
     "ownership": "private",
     "specialties": ["general_medicine"],

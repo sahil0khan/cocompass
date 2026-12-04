@@ -17,12 +17,13 @@ python -m src.merge --limit 5 --dry-run
 python -m src.seed_google
 python -m src.seed_osm
 python -m src.merge
+python -m src.classify --report
 python -m src.enrich
 python -m src.validate
 python -m src.export
 ```
 
-`--limit` limits returned records and `--dry-run` performs no network call or quota-consuming request. Google and OSM responses are cached under `data/raw/`; reruns reuse those files. Google seeding uses Places API New, a restricted field mask, throttling, and exponential retry. Do not run full seeding until you have confirmed it.
+`--limit` limits returned records and `--dry-run` performs no network call or quota-consuming request. Google and OSM responses are cached under `data/raw/`; reruns reuse those files. Google seeding uses Places API New, a restricted field mask, throttling, and exponential retry. `--only-new-queries` runs only the pharmacy/category query set and preserves the existing Google seed cache. Do not run full seeding until you have confirmed it.
 
 ## Human verification
 
@@ -62,7 +63,7 @@ python -m src.export
 python -m src.export --include-examples
 ```
 
-Example override entries are prefixed `example-` and ignored by default. A record becomes verified through an override only when both `verified_by` and `verified_on` are present; exports add a `manual` source. Unknown specialty text is dropped after normalization and flagged rather than guessed. Edit `conditions.js` to change care-type keywords or required services, and edit `config.js` to tune ranking weights. Never put real facility data in `data/dev/`.
+Example override entries are prefixed `example-` and ignored by default. A record becomes verified through an override only when both `verified_by` and `verified_on` are present; exports add a `manual` source. Unknown specialty text is dropped after normalization and flagged rather than guessed. `src/classify_rules.py` is the editable source for category keywords, Kannada keywords, specialty terms, practice-system terms, and ordered rule inputs. Run `python -m src.classify --report` for category/specialty counts, the unknown percentage, and a deterministic 30-record spot-check; above 15% unknown it also prints common unclassified tokens. Edit `conditions.js` to change picker care-type keywords or required services, and edit `config.js` to tune ranking weights. Never put real facility data in `data/dev/`.
 
 The service worker precaches the facility JSON and its versioned cache name is in `sw.js`; update that name when the dataset changes. Fake test-only records are in `tests/fixtures/facilities.fake.js`.
 
