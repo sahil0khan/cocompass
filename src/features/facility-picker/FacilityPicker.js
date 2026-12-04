@@ -7,6 +7,12 @@ import { CONDITION_ICONS, CONDITION_OPTIONS } from "./conditions.js";
 let dialog;
 let currentHandoff;
 
+function saveLiveLocation(position) {
+  const location = { lat: position.coords.latitude, lng: position.coords.longitude, savedAt: Date.now() };
+  try { localStorage.setItem("cocompass:last-location", JSON.stringify(location)); } catch {}
+  return location;
+}
+
 const el = (tag, className, text) => {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -181,17 +187,36 @@ function requestLocation(handoff) {
   if (Number.isFinite(handoff.lat) && Number.isFinite(handoff.lng)) return renderAfterLocation(handoff);
   if (!navigator.geolocation) return showTalukChoice(handoff);
   navigator.geolocation.getCurrentPosition(
-    (position) => renderAfterLocation({ ...handoff, lat: position.coords.latitude, lng: position.coords.longitude }),
+    (position) => {
+      const location = saveLiveLocation(position);
+      renderAfterLocation({ ...handoff, ...location });
+    },
     () => showTalukChoice(handoff),
-    { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
+    { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
   );
 }
 
+function useCachedLocationOrTaluk(handoff) {
+  try {
+    const cached = JSON.parse(localStorage.getItem("cocompass:last-location") || "null");
+    if (cached && Number.isFinite(cached.lat) && Number.isFinite(cached.lng)) {
+      return renderAfterLocation({ ...handoff, lat: cached.lat, lng: cached.lng });
+    }
+  } catch {}
+  useSavedTaluk(handoff);
+}
+
+function useSavedTaluk(handoff) {
+  let taluk = "mangaluru";
+  try { taluk = localStorage.getItem("cocompass:last-taluk") === "moodbidri" ? "moodbidri" : "mangaluru"; } catch {}
+  renderAfterLocation({ ...handoff, ...CENTRES[taluk] }, true);
+}
+
 export function openFacilityPicker(handoff = {}) {
-  const safeHandoff = { band: normalizeBand(handoff.band), condition: handoff.condition, lat: handoff.lat, lng: handoff.lng };
+  const safeHandoff = { band: normalizeBand(handoff.band), condition: handoff.condition || "general", lat: handoff.lat, lng: handoff.lng };
   ensureDialog();
   if (!dialog.open) dialog.showModal();
-  if (!safeHandoff.condition) showConditionChoice(safeHandoff); else requestLocation(safeHandoff);
+  requestLocation(safeHandoff);
 }
 
 // The chatbot can call this structured handoff without importing a module.

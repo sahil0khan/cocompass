@@ -1,6 +1,6 @@
 // Product-editable care categories. These are care types, not diagnoses.
 export const CONDITION_RULES = Object.freeze({
-  chest_breathing: { keywords: ["chest pain", "chest tight", "breath", "heart"], services: ["cardiology", "icu", "general_medicine"], requiresEmergency: true, minimumLevels: ["taluk_hospital", "private_hospital", "district_hospital"] },
+  chest_breathing: { keywords: ["chest pain", "chest ache", "chest tight", "heart pain", "heart attack", "breath", "heart"], services: ["cardiology", "icu", "general_medicine"], requiresEmergency: true, minimumLevels: ["taluk_hospital", "private_hospital", "district_hospital"] },
   stroke_neuro: { keywords: ["stroke", "slurred", "face droop", "seizure", "faint"], services: ["neurology", "icu"], requiresEmergency: true, minimumLevels: ["taluk_hospital", "private_hospital", "district_hospital"] },
   pregnancy: { keywords: ["pregnant", "labour", "labor", "antenatal"], services: ["maternity_obstetrics"], requiresEmergency: false, minimumLevels: [] },
   child: { keywords: ["child", "baby", "infant", "my son", "my daughter"], services: ["pediatrics"], requiresEmergency: false, minimumLevels: [] },

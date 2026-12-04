@@ -88,6 +88,7 @@ let currentSearchQuery = "";
 let attachmentDatabasePromise = null;
 let attachmentRemovals = new Set();
 let recordSaveInProgress = false;
+let doctorProfileId = null;
 
 function showNotice(message) {
   const notice = byId("reminder-message");
@@ -583,6 +584,8 @@ function showRecordAttachmentError(error) {
 }
 
 function showPage(pageName) {
+  const role = document.body.dataset.role;
+  if ((role === "doctor" && pageName !== "doctor") || (role === "patient" && pageName === "doctor")) return;
   document.querySelectorAll(".page-view").forEach((view) => {
     view.hidden = view.id !== `${pageName}-view`;
   });
@@ -590,7 +593,28 @@ function showPage(pageName) {
     if (button.dataset.page === pageName) button.setAttribute("aria-current", "page");
     else button.removeAttribute("aria-current");
   });
+  if (pageName === "doctor") renderDoctorWorkspace();
   window.scrollTo(0, 0);
+}
+
+function showRolePicker() {
+  document.body.classList.remove("role-patient", "role-doctor");
+  document.body.classList.add("role-selecting");
+  delete document.body.dataset.role;
+  document.querySelectorAll(".page-view").forEach((view) => { view.hidden = true; });
+  document.querySelectorAll(".nav-button").forEach((button) => button.removeAttribute("aria-current"));
+  byId("role-picker").hidden = false;
+  if (byId("side-menu").open) byId("side-menu").close();
+  window.scrollTo(0, 0);
+}
+
+function selectRole(role) {
+  if (role !== "patient" && role !== "doctor") return;
+  document.body.classList.remove("role-selecting", "role-patient", "role-doctor");
+  document.body.classList.add(`role-${role}`);
+  document.body.dataset.role = role;
+  byId("role-picker").hidden = true;
+  showPage(role === "doctor" ? "doctor" : "home");
 }
 
 function normalizeSearchText(value) {
@@ -707,15 +731,71 @@ function openProfileEditor(section) {
   byId(section === "emergency" ? "edit-contact" : "edit-name").focus();
 }
 
+function getDoctorProfile() {
+  if (!doctorProfileId) doctorProfileId = data.activeProfileId;
+  return data.profiles.find((profile) => profile.id === doctorProfileId) || data.profiles[0];
+}
+
+function renderDoctorWorkspace() {
+  const select = byId("doctor-patient-select");
+  const previousId = getDoctorProfile().id;
+  select.replaceChildren();
+  data.profiles.forEach((profile) => {
+    const option = document.createElement("option");
+    option.value = profile.id;
+    option.textContent = `${profile.name}${profile.age ? ` · ${profile.age} years` : ""}`;
+    select.append(option);
+  });
+  select.value = previousId;
+  renderDoctorPatientDetails();
+  byId("doctor-record-date").value = todayISO();
+}
+
+function renderDoctorPatientDetails() {
+  const profile = getDoctorProfile();
+  const summary = byId("doctor-patient-summary");
+  summary.replaceChildren();
+  [
+    ["Patient", profile.name],
+    ["Age", profile.age ? `${profile.age} years` : "Not added"],
+    ["Blood group", profile.bloodGroup || "Not added"],
+    ["Records", String(profile.records.length)]
+  ].forEach(([label, value]) => {
+    const item = document.createElement("p");
+    const strong = document.createElement("strong");
+    strong.textContent = label;
+    item.append(strong, value);
+    summary.append(item);
+  });
+
+  const records = byId("doctor-patient-records");
+  records.replaceChildren();
+  if (!profile.records.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty-message";
+    empty.textContent = "No records have been saved for this patient.";
+    records.append(empty);
+  } else {
+    [...profile.records]
+      .sort((first, second) => (second.date || "").localeCompare(first.date || ""))
+      .forEach((record) => records.append(createRecordEntry(record, false)));
+  }
+}
+
 function setActiveProfile() {
   activeProfile = data.profiles.find((profile) => profile.id === data.activeProfileId) || data.profiles[0];
   data.activeProfileId = activeProfile.id;
+  doctorProfileId = data.activeProfileId;
   render();
 }
 
 document.querySelectorAll(".nav-button").forEach((button) => {
   button.addEventListener("click", () => showPage(button.dataset.page));
 });
+
+byId("choose-patient").addEventListener("click", () => selectRole("patient"));
+byId("choose-doctor").addEventListener("click", () => selectRole("doctor"));
+byId("role-switch").addEventListener("click", showRolePicker);
 
 const sideMenu = byId("side-menu");
 const sideMenuToggle = byId("side-menu-toggle");
@@ -989,8 +1069,153 @@ byId("sos-cancel").addEventListener("click", () => {
   byId("sos-button").focus();
 });
 
+window.HealthTodo = {
+  addFromAssistant(title, date, time) {
+    const normalizedTitle = title.trim();
+    if (!normalizedTitle) return false;
+    const todo = {
+      id: `todo-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+      title: normalizedTitle,
+      date: date || todayISO(),
+      time: time || "09:00",
+      priority: "normal",
+      done: false
+    };
+    activeProfile.todos.push(todo);
+    if (!saveData()) {
+      activeProfile.todos.pop();
+      return false;
+    }
+    renderTodos();
+    return true;
+  }
+};
+
 document.querySelectorAll("[data-close]").forEach((button) => {
   button.addEventListener("click", () => byId(button.dataset.close).close());
+});
+
+byId("doctor-patient-select").addEventListener("change", (event) => {
+  doctorProfileId = event.target.value;
+  renderDoctorPatientDetails();
+});
+
+byId("doctor-record-files").addEventListener("change", () => {
+  const files = Array.from(byId("doctor-record-files").files);
+  byId("doctor-record-file-summary").textContent = files.length
+    ? `${files.length} file${files.length === 1 ? "" : "s"} selected: ${files.map((file) => file.name).join(", ")}`
+    : "";
+});
+
+byId("doctor-new-patient-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = byId("doctor-patient-name").value.trim();
+  if (!name) {
+    byId("doctor-patient-error").textContent = "Enter the patient's name.";
+    byId("doctor-patient-error").hidden = false;
+    byId("doctor-patient-name").focus();
+    return;
+  }
+
+  const patient = {
+    id: `patient-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+    name,
+    age: byId("doctor-patient-age").value,
+    weight: "",
+    height: "",
+    bloodGroup: byId("doctor-patient-blood").value.trim(),
+    emergencyContact: "",
+    emergencyPhone: "112",
+    conditions: [],
+    records: [],
+    todos: []
+  };
+  data.profiles.push(patient);
+  data.activeProfileId = patient.id;
+  if (!saveData()) {
+    data.profiles.pop();
+    data.activeProfileId = activeProfile.id;
+    byId("doctor-patient-error").textContent = "The patient could not be added. Please check available browser storage and try again.";
+    byId("doctor-patient-error").hidden = false;
+    return;
+  }
+
+  doctorProfileId = patient.id;
+  byId("doctor-new-patient-form").reset();
+  byId("doctor-patient-error").hidden = true;
+  setActiveProfile();
+  renderDoctorWorkspace();
+  showNotice(`${name} was added to the patient database.`);
+});
+
+byId("doctor-record-form").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const profile = getDoctorProfile();
+  const title = byId("doctor-record-title").value.trim();
+  const details = byId("doctor-record-details").value.trim();
+  if (!title || !details) {
+    byId("doctor-record-error").textContent = "Enter both a record title and clinical details.";
+    byId("doctor-record-error").hidden = false;
+    (title ? byId("doctor-record-details") : byId("doctor-record-title")).focus();
+    return;
+  }
+
+  const files = Array.from(byId("doctor-record-files").files);
+  if (files.some((file) => !isSupportedRecordFile(file))) {
+    byId("doctor-record-error").textContent = "Choose non-empty JPG/JPEG images or PDF files only.";
+    byId("doctor-record-error").hidden = false;
+    byId("doctor-record-files").focus();
+    return;
+  }
+
+  const submit = byId("doctor-record-submit");
+  submit.disabled = true;
+  submit.textContent = "Saving...";
+  byId("doctor-record-error").hidden = true;
+  try {
+    let attachments;
+    try {
+      attachments = await storeAttachmentFiles(files);
+    } catch (error) {
+      showRecordAttachmentError(error);
+      byId("doctor-record-error").textContent = "The attached files could not be stored. The clinical record was not saved.";
+      byId("doctor-record-error").hidden = false;
+      return;
+    }
+
+    const doctorName = byId("doctor-name").value.trim();
+    const recordType = byId("doctor-record-type").value;
+    const record = {
+      date: byId("doctor-record-date").value || todayISO(),
+      title,
+      detail: `${recordType}${doctorName ? ` · Recorded by ${doctorName}` : ""}\n${details}`,
+      attachments,
+      recordType,
+      doctorName
+    };
+    profile.records.push(record);
+    if (!saveData()) {
+      profile.records.pop();
+      try {
+        await deleteStoredAttachments(attachments.map((attachment) => attachment.id));
+      } catch (error) {
+        console.error("Could not clean up unsaved doctor record attachments:", error);
+      }
+      byId("doctor-record-error").textContent = "This record could not be saved. Please check available browser storage and try again.";
+      byId("doctor-record-error").hidden = false;
+      return;
+    }
+
+    byId("doctor-record-form").reset();
+    byId("doctor-record-date").value = todayISO();
+    byId("doctor-record-file-summary").textContent = "";
+    renderDoctorPatientDetails();
+    renderRecords();
+    showNotice(`Clinical record saved for ${profile.name}.`);
+  } finally {
+    submit.disabled = false;
+    submit.textContent = "Save to patient database";
+  }
 });
 
 setActiveProfile();
