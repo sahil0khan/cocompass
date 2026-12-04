@@ -1,0 +1,1 @@
+"""Healthcare facility data pipeline."""

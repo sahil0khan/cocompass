@@ -1,0 +1,6 @@
+{
+  "name": "cocompass-pwa",
+  "private": true,
+  "type": "module",
+  "scripts": { "test:facility-picker": "node --test tests/facility-picker.test.mjs" }
+}

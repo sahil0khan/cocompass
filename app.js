@@ -2,6 +2,17 @@
 
 const STORAGE_KEY = "medical-record-keeper-v1";
 
+function todayISO() {
+  const date = new Date();
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+
+function tomorrowISO() {
+  const date = new Date();
+  date.setDate(date.getDate() + 1);
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+
 const sampleData = {
   settings: { fontSize: "normal", highContrast: false },
   activeProfileId: "alex",
@@ -15,29 +26,39 @@ const sampleData = {
       bloodGroup: "O+",
       emergencyContact: "Jamie Morgan",
       emergencyPhone: "112",
+      conditions: [],
       records: [
         { date: "2026-11-18", title: "Blood pressure check", detail: "Blood pressure was 124/82 at the clinic." },
         { date: "2026-10-30", title: "Last visit", detail: "Routine visit with Dr. Lee. Follow-up in three months." },
         { date: "2026-10-05", title: "Medicine list", detail: "Take one vitamin tablet with breakfast." }
       ],
       todos: [
-        { id: "todo-1", title: "Take morning vitamin", date: todayISO(), time: "09:00", done: false },
-        { id: "todo-2", title: "Clinic appointment", date: todayISO(), time: "14:30", done: false },
-        { id: "todo-3", title: "Pick up prescription", date: tomorrowISO(), time: "11:00", done: false }
+        { id: "todo-1", title: "Take morning vitamin", date: todayISO(), time: "09:00", priority: "normal", done: false },
+        { id: "todo-2", title: "Clinic appointment", date: todayISO(), time: "14:30", priority: "high", done: false },
+        { id: "todo-3", title: "Pick up prescription", date: tomorrowISO(), time: "11:00", priority: "low", done: false }
       ]
     }
   ]
 };
 
-function todayISO() {
-  const date = new Date();
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+const byId = (id) => document.getElementById(id);
+const root = document.documentElement;
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js").catch(() => {}));
 }
 
-function tomorrowISO() {
-  const date = new Date();
-  date.setDate(date.getDate() + 1);
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+function normalizeData(parsed) {
+  parsed.settings = { ...sampleData.settings, ...(parsed.settings || {}) };
+  parsed.profiles.forEach((profile) => {
+    if (!Array.isArray(profile.conditions)) profile.conditions = [];
+    if (!Array.isArray(profile.records)) profile.records = [];
+    if (!Array.isArray(profile.todos)) profile.todos = [];
+    profile.todos.forEach((todo) => {
+      if (!["high", "normal", "low"].includes(todo.priority)) todo.priority = "normal";
+    });
+  });
+  return parsed;
 }
 
 function loadData() {
@@ -48,7 +69,7 @@ function loadData() {
     if (!parsed || !Array.isArray(parsed.profiles) || parsed.profiles.length === 0) {
       throw new Error("Saved health data is not in the expected format.");
     }
-    return parsed;
+    return normalizeData(parsed);
   } catch (error) {
     console.error("Could not load saved health data:", error);
     return structuredClone(sampleData);
@@ -57,160 +78,273 @@ function loadData() {
 
 let data = loadData();
 let activeProfile = null;
-const root = document.documentElement;
-const byId = (id) => document.getElementById(id);
+let editingRecord = null;
+let currentSearchQuery = "";
+
+function showNotice(message) {
+  const notice = byId("reminder-message");
+  notice.textContent = message;
+  notice.hidden = !message;
+}
 
 function saveData() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-    byId("reminder-message").hidden = true;
+    showNotice("");
     return true;
   } catch (error) {
     console.error("Could not save health data:", error);
-    const notice = byId("reminder-message");
-    notice.textContent = "Your change could not be saved. Check that this device has storage available.";
-    notice.hidden = false;
+    showNotice("Your change could not be saved. Check that this device has storage available.");
     return false;
   }
-}
-
-function setActiveProfile() {
-  activeProfile = data.profiles.find((profile) => profile.id === data.activeProfileId) || data.profiles[0];
-  data.activeProfileId = activeProfile.id;
-  render();
-}
-
-function applySettings() {
-  root.dataset.fontSize = data.settings.fontSize || "normal";
-  root.classList.toggle("high-contrast", Boolean(data.settings.highContrast));
-  byId("font-size").value = data.settings.fontSize || "normal";
-  byId("high-contrast").checked = Boolean(data.settings.highContrast);
-}
-
-function formatDate(dateString) {
-  if (!dateString) return "Date not set";
-  return new Intl.DateTimeFormat(undefined, { weekday: "short", month: "short", day: "numeric" })
-    .format(new Date(`${dateString}T12:00:00`));
-}
-
-function renderProfile() {
-  byId("profile-name").textContent = activeProfile.name;
-  byId("profile-age").textContent = activeProfile.age ? `${activeProfile.age} years` : "Not added";
-  byId("profile-weight").textContent = activeProfile.weight ? `${activeProfile.weight} kg` : "Not added";
-  byId("profile-height").textContent = activeProfile.height ? `${activeProfile.height} cm` : "Not added";
-  byId("profile-blood").textContent = activeProfile.bloodGroup || "Not added";
-  byId("profile-contact").textContent = activeProfile.emergencyContact || "Not added";
-  byId("profile-phone").textContent = activeProfile.emergencyPhone || "112";
-  byId("profile-avatar").textContent = initials(activeProfile.name);
-  byId("profile-avatar-dialog").textContent = initials(activeProfile.name);
-  byId("sos-blood").textContent = activeProfile.bloodGroup || "Not added";
-  byId("sos-contact").textContent = activeProfile.emergencyContact || "Not added";
-  const phone = (activeProfile.emergencyPhone || "112").trim();
-  byId("emergency-call").href = `tel:${phone.replace(/[^\d+]/g, "") || "112"}`;
-  renderProfileRecords();
-  renderPrintRecords();
-}
-
-function createRecordEntry(record) {
-  const article = document.createElement("article");
-  article.className = "result-item";
-  const title = document.createElement("strong");
-  title.textContent = `${record.title} · ${formatDate(record.date)}`;
-  const detail = document.createElement("span");
-  detail.textContent = record.detail || "No details added.";
-  article.append(title, detail);
-  return article;
-}
-
-function renderProfileRecords() {
-  const list = byId("profile-record-list");
-  list.replaceChildren();
-  if (!activeProfile.records.length) {
-    const empty = document.createElement("li");
-    empty.className = "empty-message";
-    empty.textContent = "No health records yet. Add one when you are ready.";
-    list.append(empty);
-    return;
-  }
-  [...activeProfile.records]
-    .sort((first, second) => second.date.localeCompare(first.date))
-    .forEach((record) => {
-      const item = document.createElement("li");
-      item.append(createRecordEntry(record));
-      list.append(item);
-    });
-}
-
-function renderPrintRecords() {
-  const container = byId("print-record-list");
-  container.replaceChildren();
-  if (!activeProfile.records.length) {
-    container.textContent = "No health records have been added.";
-    return;
-  }
-  activeProfile.records.forEach((record) => {
-    container.append(createRecordEntry(record));
-  });
 }
 
 function initials(name) {
   return name.trim().split(/\s+/).slice(0, 2).map((part) => part[0] || "").join("").toUpperCase();
 }
 
+function formatDate(dateString) {
+  if (!dateString) return "Date not set";
+  const date = new Date(`${dateString}T12:00:00`);
+  if (Number.isNaN(date.getTime())) return "Date not set";
+  return new Intl.DateTimeFormat(undefined, { weekday: "short", month: "short", day: "numeric", year: "numeric" }).format(date);
+}
+
+function applySettings() {
+  const settings = data.settings || sampleData.settings;
+  root.dataset.fontSize = settings.fontSize || "normal";
+  root.classList.toggle("high-contrast", Boolean(settings.highContrast));
+  byId("font-size").value = settings.fontSize || "normal";
+  byId("high-contrast").checked = Boolean(settings.highContrast);
+}
+
+function renderProfile() {
+  byId("profile-name").textContent = activeProfile.name;
+  byId("chat-greeting").textContent = `Hi ${activeProfile.name.split(/\s+/)[0]}! How are you today? I can chat or look through the health notes saved on this device.`;
+  byId("profile-age").textContent = activeProfile.age ? `${activeProfile.age} years` : "Not added";
+  byId("profile-weight").textContent = activeProfile.weight ? `${activeProfile.weight} kg` : "Not added";
+  byId("profile-height").textContent = activeProfile.height ? `${activeProfile.height} cm` : "Not added";
+  byId("profile-blood").textContent = activeProfile.bloodGroup || "Not added";
+  byId("settings-name").textContent = activeProfile.name;
+  byId("settings-age").textContent = activeProfile.age ? `${activeProfile.age} years` : "Not added";
+  byId("settings-weight").textContent = activeProfile.weight ? `${activeProfile.weight} kg` : "Not added";
+  byId("settings-height").textContent = activeProfile.height ? `${activeProfile.height} cm` : "Not added";
+  byId("settings-blood").textContent = activeProfile.bloodGroup || "Not added";
+  byId("emergency-blood").textContent = activeProfile.bloodGroup || "Not added";
+  byId("profile-contact").textContent = activeProfile.emergencyContact || "Not added";
+  byId("settings-contact").textContent = activeProfile.emergencyContact || "Not added";
+
+  const phone = (activeProfile.emergencyPhone || "112").trim();
+  byId("profile-phone").textContent = phone;
+  byId("settings-phone").textContent = phone;
+  byId("sos-contact").textContent = activeProfile.emergencyContact || "Emergency services";
+  byId("emergency-call").href = `tel:${phone.replace(/[^\d+]/g, "") || "112"}`;
+  byId("profile-avatar").textContent = initials(activeProfile.name);
+  byId("settings-avatar").textContent = initials(activeProfile.name);
+  renderConditions();
+  renderRecords();
+}
+
+function createRecordEntry(record, allowActions) {
+  const article = document.createElement("article");
+  article.className = "record-entry";
+
+  const copy = document.createElement("div");
+  copy.className = "record-copy";
+  const title = document.createElement("strong");
+  title.textContent = record.title;
+  const date = document.createElement("time");
+  date.dateTime = record.date || "";
+  date.textContent = formatDate(record.date);
+  const detail = document.createElement("p");
+  detail.textContent = record.detail || "No details added.";
+  copy.append(title, date, detail);
+  article.append(copy);
+
+  if (allowActions) {
+    const controls = document.createElement("div");
+    controls.className = "record-controls";
+    const edit = document.createElement("button");
+    edit.type = "button";
+    edit.className = "edit-button";
+    edit.textContent = "Edit";
+    edit.setAttribute("aria-label", `Edit medical record: ${record.title}`);
+    edit.addEventListener("click", () => openRecordDialog(record));
+
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "delete-button";
+    remove.textContent = "Delete";
+    remove.setAttribute("aria-label", `Delete medical record: ${record.title}`);
+    remove.addEventListener("click", () => deleteRecord(record));
+    controls.append(edit, remove);
+    article.append(controls);
+  }
+
+  return article;
+}
+
+function renderRecords() {
+  const feed = byId("main-record-list");
+  feed.replaceChildren();
+  if (!activeProfile.records.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty-message";
+    empty.textContent = "No medical records yet. Add one whenever you’re ready.";
+    feed.append(empty);
+  } else {
+    [...activeProfile.records]
+      .sort((first, second) => (second.date || "").localeCompare(first.date || ""))
+      .forEach((record) => feed.append(createRecordEntry(record, true)));
+  }
+
+  renderSearchResults(currentSearchQuery);
+}
+
+function renderSearchResults(query) {
+  const results = byId("search-results");
+  const summary = byId("search-summary");
+  results.replaceChildren();
+  const normalized = normalizeSearchText(query);
+  if (!normalized) {
+    summary.textContent = "Your saved records will appear here.";
+    return;
+  }
+
+  const terms = normalized.split(/\s+/).filter(Boolean);
+  const matches = activeProfile.records.filter((record) => {
+    const content = normalizeSearchText(`${record.title} ${record.detail || ""} ${record.date || ""}`);
+    return content.includes(normalized) || terms.every((term) => content.includes(term));
+  }).sort((first, second) => (second.date || "").localeCompare(first.date || ""));
+
+  summary.textContent = matches.length
+    ? `${matches.length} record${matches.length === 1 ? "" : "s"} found.`
+    : "No matching records yet. Try another word or date.";
+  matches.forEach((record) => results.append(createRecordEntry(record, true)));
+}
+
+function deleteRecord(record) {
+  if (!window.confirm(`Delete "${record.title}" from your medical records?`)) return;
+  const previousRecords = activeProfile.records;
+  activeProfile.records = previousRecords.filter((entry) => entry !== record);
+  if (!saveData()) {
+    activeProfile.records = previousRecords;
+    renderRecords();
+    return;
+  }
+  renderRecords();
+}
+
+function renderConditions() {
+  const list = byId("condition-list");
+  list.replaceChildren();
+  if (!activeProfile.conditions.length) {
+    const empty = document.createElement("li");
+    empty.className = "empty-message";
+    empty.textContent = "No previous conditions added.";
+    list.append(empty);
+    return;
+  }
+
+  activeProfile.conditions.forEach((condition) => {
+    const item = document.createElement("li");
+    item.className = "condition-chip";
+    const name = document.createElement("span");
+    name.textContent = condition.name;
+    const remove = document.createElement("button");
+    remove.type = "button";
+    remove.className = "condition-remove";
+    remove.textContent = "×";
+    remove.setAttribute("aria-label", `Delete previous condition: ${condition.name}`);
+    remove.addEventListener("click", () => {
+      if (!window.confirm(`Remove "${condition.name}" from previous conditions?`)) return;
+      const previousConditions = activeProfile.conditions;
+      activeProfile.conditions = previousConditions.filter((entry) => entry.id !== condition.id);
+      if (!saveData()) {
+        activeProfile.conditions = previousConditions;
+      }
+      renderConditions();
+    });
+    item.append(name, remove);
+    list.append(item);
+  });
+}
+
+function priorityRank(todo) {
+  return { high: 0, normal: 1, low: 2 }[todo.priority] ?? 1;
+}
+
 function renderTodos() {
   const list = byId("todo-list");
   list.replaceChildren();
-  const sortedTodos = [...activeProfile.todos].sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`));
+
+  const sortedTodos = [...activeProfile.todos].sort((first, second) => {
+    if (Boolean(first.done) !== Boolean(second.done)) return Number(first.done) - Number(second.done);
+    return priorityRank(first) - priorityRank(second) || `${first.date} ${first.time}`.localeCompare(`${second.date} ${second.time}`);
+  });
   const todayTodos = activeProfile.todos.filter((todo) => todo.date === todayISO());
   const doneToday = todayTodos.filter((todo) => todo.done).length;
   byId("today-summary").textContent = todayTodos.length
-    ? `Today: ${doneToday} of ${todayTodos.length} done`
-    : "Today: nothing planned. You can add a reminder below.";
+    ? `Today, ${doneToday} of ${todayTodos.length} done`
+    : "A gentle nudge list for the things you want to remember.";
 
   if (!sortedTodos.length) {
     const empty = document.createElement("li");
     empty.className = "empty-message";
-    empty.textContent = "No reminders yet. Add one when you are ready.";
+    empty.textContent = "Nothing on your list yet. Add a to-do when you’re ready.";
     list.append(empty);
     return;
   }
 
   sortedTodos.forEach((todo) => {
     const item = document.createElement("li");
-    item.className = `todo-item${todo.done ? " is-done" : ""}`;
+    item.className = `todo-item priority-${todo.priority || "normal"}${todo.done ? " is-done" : ""}`;
+
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
     checkbox.checked = Boolean(todo.done);
     checkbox.setAttribute("aria-label", `Mark ${todo.title} ${todo.done ? "not done" : "done"}`);
     checkbox.addEventListener("change", () => {
+      const previousValue = todo.done;
       todo.done = checkbox.checked;
-      saveData();
+      if (!saveData()) {
+        todo.done = previousValue;
+        renderTodos();
+        return;
+      }
       renderTodos();
-      const notice = byId("reminder-message");
-      notice.textContent = todo.done ? `Done: ${todo.title}` : `Not done yet: ${todo.title}`;
-      notice.hidden = false;
+      showNotice(todo.done ? `Done: ${todo.title}` : `Added back to your list: ${todo.title}`);
     });
 
     const copy = document.createElement("div");
     copy.className = "todo-copy";
     const title = document.createElement("strong");
     title.textContent = todo.title;
+    const priority = document.createElement("span");
+    priority.className = `priority-label priority-text-${todo.priority || "normal"}`;
+    priority.textContent = `${(todo.priority || "normal").toUpperCase()} PRIORITY`;
     const time = document.createElement("time");
-    time.dateTime = `${todo.date}T${todo.time}`;
-    time.textContent = `${formatDate(todo.date)} at ${todo.time}`;
-    copy.append(title, time);
+    time.dateTime = `${todo.date || ""}T${todo.time || ""}`;
+    time.textContent = `${formatDate(todo.date)}${todo.time ? ` · ${todo.time}` : ""}`;
+    copy.append(title, priority, time);
 
     const remove = document.createElement("button");
     remove.type = "button";
     remove.className = "delete-button";
-    remove.setAttribute("aria-label", `Delete ${todo.title}`);
     remove.textContent = "Delete";
+    remove.setAttribute("aria-label", `Delete to-do: ${todo.title}`);
     remove.addEventListener("click", () => {
-      if (!window.confirm(`Delete "${todo.title}" from this list?`)) return;
-      activeProfile.todos = activeProfile.todos.filter((entry) => entry.id !== todo.id);
-      saveData();
+      if (!window.confirm(`Delete "${todo.title}" from your list?`)) return;
+      const previousTodos = activeProfile.todos;
+      activeProfile.todos = previousTodos.filter((entry) => entry.id !== todo.id);
+      if (!saveData()) {
+        activeProfile.todos = previousTodos;
+        renderTodos();
+        return;
+      }
       renderTodos();
     });
+
     item.append(checkbox, copy, remove);
     list.append(item);
   });
@@ -222,68 +356,221 @@ function render() {
   applySettings();
 }
 
-function searchRecords(query) {
-  const normalized = query.trim().toLocaleLowerCase();
-  const results = byId("search-results");
-  results.replaceChildren();
-  if (!normalized) {
-    results.textContent = "Type a word or phrase to look through this profile's records.";
-    results.className = "search-results empty-message";
-    return;
-  }
-  const matches = activeProfile.records.filter((record) =>
-    `${record.title} ${record.detail} ${record.date}`.toLocaleLowerCase().includes(normalized)
-  );
-  results.className = "search-results";
-  if (!matches.length) {
-    results.textContent = "No matching records found. Try a different word.";
-    results.className = "search-results empty-message";
-    return;
-  }
-  matches.forEach((record) => {
-    const article = document.createElement("article");
-    article.className = "result-item";
-    const title = document.createElement("strong");
-    title.textContent = `${record.title} · ${formatDate(record.date)}`;
-    const detail = document.createElement("span");
-    detail.textContent = record.detail;
-    article.append(title, detail);
-    results.append(article);
+function showPage(pageName) {
+  document.querySelectorAll(".page-view").forEach((view) => {
+    view.hidden = view.id !== `${pageName}-view`;
   });
+  document.querySelectorAll(".nav-button").forEach((button) => {
+    if (button.dataset.page === pageName) button.setAttribute("aria-current", "page");
+    else button.removeAttribute("aria-current");
+  });
+  window.scrollTo(0, 0);
 }
 
-byId("settings-open").addEventListener("click", () => byId("settings-dialog").showModal());
+function normalizeSearchText(value) {
+  return value.toLocaleLowerCase().replace(/[’']/g, "").replace(/[^a-z0-9]+/g, " ").trim();
+}
+
+const conversationalWords = new Set(["a", "added", "all", "about", "are", "can", "do", "have", "health", "i", "is", "medical", "me", "my", "of", "please", "previous", "saved", "show", "tell", "the", "what", "you"]);
+
+function formatRecordForChat(record) {
+  const detail = record.detail ? ` — ${record.detail}` : "";
+  return `• ${record.title} · ${formatDate(record.date)}${detail}`;
+}
+
+function getAssistantResponse(query) {
+  const normalized = normalizeSearchText(query);
+  const terms = normalized.split(/\s+/).filter((term) => term && !conversationalWords.has(term));
+  const recordOnlyRequest = (terms.length === 0 && /\b(?:records?|history)\b/.test(normalized))
+    || (terms.length === 1 && ["record", "records", "history"].includes(terms[0]));
+  const conditionOnlyRequest = terms.length === 1 && ["condition", "conditions"].includes(terms[0]);
+  const todoOnlyRequest = terms.length === 1 && ["reminder", "reminders", "todo", "todos", "task", "tasks"].includes(terms[0]);
+
+  if (recordOnlyRequest) {
+    return activeProfile.records.length
+      ? `Here are your saved medical records:\n${activeProfile.records.map(formatRecordForChat).join("\n")}`
+      : "There are no medical records saved yet. You can add one in the Medical records section.";
+  }
+
+  if (conditionOnlyRequest) {
+    return activeProfile.conditions.length
+      ? `Here are your previous conditions:\n${activeProfile.conditions.map((condition) => `• ${condition.name}`).join("\n")}`
+      : "You haven’t added any previous conditions yet.";
+  }
+
+  if (todoOnlyRequest) {
+    return activeProfile.todos.length
+      ? `You have ${activeProfile.todos.length} to-do${activeProfile.todos.length === 1 ? "" : "s"} saved. Your high-priority items are shown first in the list below.`
+      : "Your to-do list is empty. Add a reminder or task whenever you like.";
+  }
+
+  const matches = [];
+  activeProfile.records.forEach((record) => {
+    const content = normalizeSearchText(`${record.title} ${record.detail || ""} ${record.date || ""}`);
+    if (terms.some((term) => content.includes(term))) matches.push(formatRecordForChat(record));
+  });
+  activeProfile.conditions.forEach((condition) => {
+    if (terms.some((term) => normalizeSearchText(condition.name).includes(term))) matches.push(`• Previous condition: ${condition.name}`);
+  });
+
+  if (matches.length) return `I found these saved notes that may help:\n${matches.join("\n")}`;
+  return "I couldn’t find a matching note in your saved records or previous conditions. Try a different keyword, or add the information to your health book.";
+}
+
+function addChatMessage(role, text) {
+  const message = document.createElement("div");
+  message.className = `chat-message ${role === "user" ? "user-message" : "assistant-message"}`;
+  const label = document.createElement("span");
+  label.className = "message-label";
+  label.textContent = role === "user" ? "You" : "Health companion";
+  const body = document.createElement("p");
+  body.textContent = text;
+  message.append(label, body);
+  byId("chat-log").append(message);
+  message.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+
+function resetChat() {
+  const greeting = document.createElement("div");
+  greeting.className = "chat-message assistant-message";
+  const label = document.createElement("span");
+  label.className = "message-label";
+  label.textContent = "Health companion";
+  const body = document.createElement("p");
+  body.id = "chat-greeting";
+  greeting.append(label, body);
+  byId("chat-log").replaceChildren(greeting);
+}
+
+function openRecordDialog(record) {
+  editingRecord = record || null;
+  byId("record-dialog-title").textContent = editingRecord ? "Edit medical record" : "Add a medical record";
+  byId("record-submit").textContent = editingRecord ? "Save changes" : "Save record";
+  byId("record-title").value = editingRecord ? editingRecord.title : "";
+  byId("record-date").value = editingRecord ? editingRecord.date : todayISO();
+  byId("record-detail").value = editingRecord ? editingRecord.detail || "" : "";
+  byId("record-error").hidden = true;
+  byId("record-dialog").showModal();
+  byId("record-title").focus();
+}
+
+function openTodoDialog() {
+  byId("todo-title").value = "";
+  byId("todo-date").value = todayISO();
+  byId("todo-time").value = "09:00";
+  byId("todo-priority").value = "normal";
+  byId("todo-error").hidden = true;
+  byId("todo-dialog").showModal();
+  byId("todo-title").focus();
+}
+
+function openProfileEditor(section) {
+  byId("edit-name").value = activeProfile.name;
+  byId("edit-age").value = activeProfile.age || "";
+  byId("edit-weight").value = activeProfile.weight || "";
+  byId("edit-height").value = activeProfile.height || "";
+  byId("edit-blood").value = activeProfile.bloodGroup || "";
+  byId("edit-contact").value = activeProfile.emergencyContact || "";
+  byId("edit-phone").value = activeProfile.emergencyPhone || "";
+  byId("profile-error").hidden = true;
+  byId("profile-dialog").showModal();
+  byId(section === "emergency" ? "edit-contact" : "edit-name").focus();
+}
+
+function setActiveProfile() {
+  activeProfile = data.profiles.find((profile) => profile.id === data.activeProfileId) || data.profiles[0];
+  data.activeProfileId = activeProfile.id;
+  render();
+}
+
+document.querySelectorAll(".nav-button").forEach((button) => {
+  button.addEventListener("click", () => showPage(button.dataset.page));
+});
+document.querySelectorAll("[data-home-link]").forEach((link) => {
+  link.addEventListener("click", (event) => {
+    event.preventDefault();
+    showPage("home");
+  });
+});
+
 byId("font-size").addEventListener("change", (event) => {
+  const previousSize = data.settings.fontSize;
   data.settings.fontSize = event.target.value;
-  saveData();
+  if (!saveData()) data.settings.fontSize = previousSize;
   applySettings();
 });
+
 byId("high-contrast").addEventListener("change", (event) => {
+  const previousValue = data.settings.highContrast;
   data.settings.highContrast = event.target.checked;
-  saveData();
+  if (!saveData()) data.settings.highContrast = previousValue;
   applySettings();
 });
 
 byId("clear-data").addEventListener("click", () => {
-  if (!window.confirm("Clear all saved profiles, reminders, and settings on this device? This cannot be undone.")) return;
-  localStorage.removeItem(STORAGE_KEY);
+  if (!window.confirm("Clear all saved profiles, medical records, to-dos, and settings on this device? This cannot be undone.")) return;
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch (error) {
+    console.error("Could not clear saved health data:", error);
+    showNotice("Your saved data could not be cleared. Check this browser’s storage settings and try again.");
+    return;
+  }
   data = structuredClone(sampleData);
-  byId("settings-dialog").close();
+  currentSearchQuery = "";
+  byId("record-search-query").value = "";
+  resetChat();
   setActiveProfile();
+  showPage("home");
 });
 
-byId("profile-open").addEventListener("click", () => byId("profile-view-dialog").showModal());
-byId("profile-edit").addEventListener("click", () => {
-  byId("edit-name").value = activeProfile.name;
-  byId("edit-age").value = activeProfile.age;
-  byId("edit-weight").value = activeProfile.weight || "";
-  byId("edit-height").value = activeProfile.height || "";
-  byId("edit-blood").value = activeProfile.bloodGroup;
-  byId("edit-contact").value = activeProfile.emergencyContact;
-  byId("edit-phone").value = activeProfile.emergencyPhone || "";
-  byId("profile-error").hidden = true;
-  byId("profile-dialog").showModal();
-  byId("edit-name").focus();
+byId("settings-edit-profile").addEventListener("click", () => openProfileEditor("profile"));
+byId("settings-edit-emergency").addEventListener("click", () => openProfileEditor("emergency"));
+byId("record-open-home").addEventListener("click", () => openRecordDialog());
+byId("record-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const title = byId("record-title").value.trim();
+  if (!title) {
+    byId("record-error").textContent = "Enter a record name before saving.";
+    byId("record-error").hidden = false;
+    byId("record-title").focus();
+    return;
+  }
+
+  const updatedValues = {
+    date: byId("record-date").value || todayISO(),
+    title,
+    detail: byId("record-detail").value.trim()
+  };
+  const originalValues = editingRecord ? { ...editingRecord } : null;
+  if (editingRecord) Object.assign(editingRecord, updatedValues);
+  else activeProfile.records.push(updatedValues);
+  if (!saveData()) {
+    if (editingRecord) Object.assign(editingRecord, originalValues);
+    else activeProfile.records.pop();
+    renderRecords();
+    byId("record-error").textContent = `This record could not be ${editingRecord ? "updated" : "saved"} on this device. Please check available storage and try again.`;
+    byId("record-error").hidden = false;
+    return;
+  }
+  editingRecord = null;
+  renderRecords();
+  byId("record-dialog").close();
+});
+
+byId("condition-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  const name = byId("condition-input").value.trim();
+  if (!name) return;
+  const condition = { id: `condition-${Date.now()}-${Math.random().toString(16).slice(2)}`, name };
+  activeProfile.conditions.push(condition);
+  if (!saveData()) {
+    activeProfile.conditions.pop();
+    renderConditions();
+    return;
+  }
+  byId("condition-input").value = "";
+  renderConditions();
 });
 
 byId("profile-form").addEventListener("submit", (event) => {
@@ -292,8 +579,11 @@ byId("profile-form").addEventListener("submit", (event) => {
   if (!name) {
     byId("profile-error").textContent = "Please enter a name.";
     byId("profile-error").hidden = false;
+    byId("edit-name").focus();
     return;
   }
+
+  const previousProfile = { ...activeProfile };
   activeProfile.name = name;
   activeProfile.age = byId("edit-age").value;
   activeProfile.weight = byId("edit-weight").value;
@@ -301,77 +591,78 @@ byId("profile-form").addEventListener("submit", (event) => {
   activeProfile.bloodGroup = byId("edit-blood").value.trim();
   activeProfile.emergencyContact = byId("edit-contact").value.trim();
   activeProfile.emergencyPhone = byId("edit-phone").value.trim() || "112";
-  saveData();
+  if (!saveData()) {
+    Object.assign(activeProfile, previousProfile);
+    return;
+  }
   byId("profile-dialog").close();
   render();
 });
 
-byId("record-open").addEventListener("click", () => {
-  byId("record-title").value = "";
-  byId("record-date").value = todayISO();
-  byId("record-detail").value = "";
-  byId("record-error").hidden = true;
-  byId("record-dialog").showModal();
-  byId("record-title").focus();
+byId("record-search-form").addEventListener("submit", (event) => {
+  event.preventDefault();
+  currentSearchQuery = byId("record-search-query").value.trim();
+  renderSearchResults(currentSearchQuery);
+});
+byId("record-search-query").addEventListener("input", (event) => {
+  currentSearchQuery = event.target.value.trim();
+  renderSearchResults(currentSearchQuery);
 });
 
-byId("record-form").addEventListener("submit", (event) => {
+byId("chat-form").addEventListener("submit", (event) => {
   event.preventDefault();
-  const title = byId("record-title").value.trim();
-  if (!title) {
-    byId("record-error").textContent = "Enter a record name before adding it.";
-    byId("record-error").hidden = false;
-    byId("record-title").focus();
+  const query = byId("chat-query").value.trim();
+  if (!query) {
+    byId("chat-query").focus();
     return;
   }
-  const record = {
-    date: byId("record-date").value || todayISO(),
-    title,
-    detail: byId("record-detail").value.trim()
-  };
-  activeProfile.records.push(record);
-  if (!saveData()) {
-    activeProfile.records.pop();
-    byId("record-error").textContent = "This record could not be saved on this device. Please check available storage and try again.";
-    byId("record-error").hidden = false;
-    return;
+  addChatMessage("user", query);
+  byId("chat-query").value = "";
+  byId("chat-query").focus();
+  if (window.HealthAssistant) {
+    window.HealthAssistant.respond(query).catch((error) => {
+      console.error("Could not respond to chatbot message:", error);
+      addChatMessage("assistant", "Sorry, I couldn't complete that. Please try again.");
+    });
+  } else {
+    addChatMessage("assistant", getAssistantResponse(query));
   }
-  renderProfileRecords();
-  renderPrintRecords();
-  byId("record-dialog").close();
 });
 
-byId("search-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  searchRecords(byId("search-query").value);
+document.querySelectorAll("[data-prompt]").forEach((button) => {
+  button.addEventListener("click", () => {
+    byId("chat-query").value = button.dataset.prompt;
+    byId("chat-form").requestSubmit();
+  });
 });
 
 byId("print-button").addEventListener("click", () => window.print());
-byId("add-todo").addEventListener("click", () => {
-  byId("todo-title").value = "";
-  byId("todo-date").value = todayISO();
-  byId("todo-time").value = "09:00";
-  byId("todo-error").hidden = true;
-  byId("todo-dialog").showModal();
-  byId("todo-title").focus();
-});
-
+byId("add-todo").addEventListener("click", openTodoDialog);
 byId("todo-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const title = byId("todo-title").value.trim();
   if (!title) {
     byId("todo-error").textContent = "Please say what you need to remember.";
     byId("todo-error").hidden = false;
+    byId("todo-title").focus();
     return;
   }
-  activeProfile.todos.push({
+
+  const todo = {
     id: `todo-${Date.now()}-${Math.random().toString(16).slice(2)}`,
     title,
     date: byId("todo-date").value,
     time: byId("todo-time").value,
+    priority: byId("todo-priority").value,
     done: false
-  });
-  saveData();
+  };
+  activeProfile.todos.push(todo);
+  if (!saveData()) {
+    activeProfile.todos.pop();
+    byId("todo-error").textContent = "This to-do could not be saved on this device. Please check available storage and try again.";
+    byId("todo-error").hidden = false;
+    return;
+  }
   byId("todo-dialog").close();
   renderTodos();
 });
@@ -384,6 +675,7 @@ byId("sos-cancel").addEventListener("click", () => {
   byId("sos-confirmation").hidden = true;
   byId("sos-button").focus();
 });
+
 document.querySelectorAll("[data-close]").forEach((button) => {
   button.addEventListener("click", () => byId(button.dataset.close).close());
 });
