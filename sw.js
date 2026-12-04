@@ -1,4 +1,4 @@
-const CACHE_NAME = "cocompass-static-v2-facilities-suitability-20261204";
+const CACHE_NAME = "cocompass-static-v3-main-ui-suitability-20261204";
 const PRECACHE = ["/", "/index.html", "/styles.css", "/app.js", "/assistant.js", "/data/facilities.min.json", "/data/dev/facilities.dev.json", "/src/features/facility-picker/FacilityPicker.js", "/src/features/facility-picker/config.js", "/src/features/facility-picker/conditions.js", "/src/features/facility-picker/i18n.js", "/src/features/facility-picker/loadFacilities.js", "/src/features/facility-picker/ranking.js", "/src/features/facility-picker/services.js", "/src/features/facility-picker/types.js"];
 
 self.addEventListener("install", (event) => {
