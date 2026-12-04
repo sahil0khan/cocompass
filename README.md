@@ -4,15 +4,16 @@ A calm, accessible medical-record and reminder page. It uses plain HTML, CSS, an
 
 ## Open the app
 
-Open `index.html` in a recent browser, or serve this folder locally. The app works offline after the files are on your device. Profiles, conditions, records, reminders, and display settings are saved in that browser's local storage.
+Open `index.html` in a recent browser, or serve this folder locally. The app works offline after the files are on your device. Profiles, conditions, record details, reminders, and display settings are saved in that browser's local storage. Record attachments are kept in the browser's IndexedDB storage.
 
 ## Using the app
 
-- Use the bottom navigation to switch between **Home**, **Search**, **Chatbot**, and **Settings**.
-- Add, edit, and delete medical records on **Home**. Add and delete previous conditions there as well.
+- Use the bottom navigation or the side menu to switch between **Home**, **Search**, **Chatbot**, and **Settings**. The side menu also links directly to **Previous conditions**.
+- Add, edit, and delete medical records on **Home**. Attach multiple JPG/JPEG images or PDF files to a record, then view, download, or remove them later. Add or delete previous conditions on **Chatbot**.
 - Search saved records by name, details, or date using **Search**.
 - Use **Chatbot** for simple conversation (greetings, check-ins, thanks, and follow-ups), to find saved records and conditions, or to request nearby clinics, hospitals, and pharmacies. It is a rule-based on-device companion, not a connected AI service; chat history is kept only in the open page and is not saved. It does not diagnose or replace professional medical advice.
 - Nearby searches always ask first. If you continue, the browser requests your location; with a Google Places API key configured in `assistant.js`, the approximate location and place category are sent to Google Places. Without a key, location is included only in a Google Maps link and is sent only if you open that link. Your saved records and chat text are not sent. Any key added to client-side code is visible to users; restrict it to your app's referrer and the required Places API, and never use a server key here.
+- Record files stay in this browser on this device and are not uploaded to a server. Browser storage is not encrypted by this app; protect the device and browser profile if the files contain sensitive information.
 - Add reminders and appointments to the to-do list on **Home**, choose a priority, mark tasks done, or delete them.
 - Use **Print** on Home to print or save your profile and medical records from the browser's print dialog.
 - Open **Settings** to view account details, edit personal or emergency details, change text size, switch to high contrast, or clear saved data.
@@ -20,6 +21,6 @@ Open `index.html` in a recent browser, or serve this folder locally. The app wor
 
 ## Reset data
 
-Open **Settings** and choose **Clear all saved data**, then confirm. The app restores its sample profile the next time it loads. You can also clear this page's site data in your browser settings.
+Open **Settings** and choose **Clear all saved data**, then confirm. This also removes the attached files from this browser. The app restores its sample profile the next time it loads. You can also clear this page's site data in your browser settings.
 
 The app does not send records to a server. Nearby search is an optional Google Maps/Places integration as described above. For safety, do not rely on this page as a substitute for emergency services or professional medical advice.

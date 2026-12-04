@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f5f6f1">
+  <meta name="theme-color" content="#f4ebdd">
   <title>My Health Book</title>
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
@@ -11,26 +11,23 @@
 </head>
 <body>
   <main class="app-shell">
-    <header class="top-bar">
-      <a class="brand" href="#" aria-label="My Health Book home" data-home-link>
-        <span class="brand-mark" aria-hidden="true">+</span>
-        <span><strong>My Health Book</strong><small>Your health, gently organized</small></span>
-      </a>
-    </header>
+    <div class="app-toolbar">
+      <button class="menu-toggle" id="side-menu-toggle" type="button" aria-controls="side-menu" aria-expanded="false">
+        <span aria-hidden="true">☰</span> Menu
+      </button>
+    </div>
 
     <section class="page-view" id="home-view" aria-labelledby="home-heading">
       <section class="card profile-card" aria-labelledby="home-heading">
         <div class="section-heading">
           <div>
             <p class="eyebrow">YOUR SPACE</p>
-            <h1 id="home-heading">A little about you</h1>
+            <h1 id="home-heading"></h1>
           </div>
-          <span class="private-badge"><span aria-hidden="true">●</span> Just for you</span>
         </div>
         <div class="profile-content">
           <div class="avatar" id="profile-avatar" aria-hidden="true">AM</div>
           <div class="profile-details">
-            <h2 id="profile-name"></h2>
             <div class="profile-facts">
               <p><strong>Age</strong><span id="profile-age"></span></p>
               <p><strong>Weight</strong><span id="profile-weight"></span></p>
@@ -52,19 +49,6 @@
             <button class="button button-primary" id="record-open-home" type="button">＋ Add record</button>
           </div>
         </div>
-
-        <section class="conditions-section" aria-labelledby="conditions-heading">
-          <div>
-            <h3 id="conditions-heading">Previous conditions</h3>
-            <p class="section-hint">Keep a note of conditions you want to remember.</p>
-          </div>
-          <ul class="condition-list" id="condition-list"></ul>
-          <form class="inline-add" id="condition-form">
-            <label class="visually-hidden" for="condition-input">Add a previous condition</label>
-            <input id="condition-input" maxlength="100" required placeholder="Add a previous condition">
-            <button class="button button-secondary" type="submit">Add</button>
-          </form>
-        </section>
 
         <div class="record-feed" id="main-record-list" aria-live="polite"></div>
       </section>
@@ -149,6 +133,20 @@
           </aside>
         </div>
       </section>
+
+      <section class="card conditions-section" id="conditions-panel" aria-labelledby="conditions-heading">
+        <div>
+          <p class="eyebrow">YOUR HEALTH</p>
+          <h2 id="conditions-heading">Previous conditions</h2>
+          <p class="section-hint">Keep a note of conditions you want to remember.</p>
+        </div>
+        <ul class="condition-list" id="condition-list"></ul>
+        <form class="inline-add" id="condition-form">
+          <label class="visually-hidden" for="condition-input">Add a previous condition</label>
+          <input id="condition-input" maxlength="100" required placeholder="Add a previous condition">
+          <button class="button button-secondary" type="submit">Add</button>
+        </form>
+      </section>
     </section>
 
     <section class="page-view" id="settings-view" aria-labelledby="settings-heading" hidden>
@@ -188,7 +186,7 @@
 
       <section class="card settings-card privacy-card">
         <p class="eyebrow">YOUR PRIVACY</p>
-        <p class="privacy-note">Your profile, records, and reminders are stored only in this browser on this device.</p>
+        <p class="privacy-note">Your profile, records, reminders, and uploaded files are stored only in this browser on this device.</p>
         <button class="button button-danger clear-button" id="clear-data" type="button">Clear all saved data</button>
       </section>
     </section>
@@ -196,6 +194,20 @@
     <div id="reminder-message" class="notice" role="status" hidden></div>
     <footer class="app-footer">Your health notes stay in this browser on this device.</footer>
   </main>
+
+  <dialog class="side-menu" id="side-menu" aria-labelledby="side-menu-heading">
+    <div class="side-menu-header">
+      <h2 id="side-menu-heading">Menu</h2>
+      <button class="icon-close" id="side-menu-close" type="button" aria-label="Close menu">×</button>
+    </div>
+    <nav class="side-menu-links" aria-label="Site sections">
+      <button class="side-menu-link" type="button" data-page="home">Home</button>
+      <button class="side-menu-link" type="button" data-page="search">Search records</button>
+      <button class="side-menu-link" type="button" data-page="chatbot">Chatbot</button>
+      <button class="side-menu-link" type="button" data-page="chatbot" data-scroll-target="conditions-panel">Previous conditions</button>
+      <button class="side-menu-link" type="button" data-page="settings">Settings</button>
+    </nav>
+  </dialog>
 
   <nav class="bottom-nav" aria-label="Main navigation">
     <div class="bottom-nav-inner">
@@ -215,6 +227,16 @@
       <label class="field"><span>Record name</span><input id="record-title" required maxlength="100" placeholder="For example, Blood pressure check"></label>
       <label class="field"><span>Date</span><input id="record-date" type="date" required></label>
       <label class="field"><span>Details <small>(optional)</small></span><textarea id="record-detail" rows="3" maxlength="500" placeholder="Add a short note"></textarea></label>
+      <div id="existing-attachments-section" class="existing-attachments" hidden>
+        <p class="attachment-section-title">Attached files</p>
+        <ul id="existing-attachments" class="existing-attachment-list"></ul>
+      </div>
+      <label class="field">
+        <span>Attach files <small>(JPG/JPEG or PDF)</small></span>
+        <input id="record-files" type="file" accept=".jpg,.jpeg,.pdf,image/jpeg,application/pdf" multiple>
+        <small>Stored in this browser on this device; files are not uploaded.</small>
+      </label>
+      <p id="record-file-summary" class="file-summary" aria-live="polite"></p>
       <p class="form-error" id="record-error" role="alert" hidden></p>
       <div class="button-row"><button class="button button-primary" id="record-submit" type="submit">Save record</button></div>
     </form>
