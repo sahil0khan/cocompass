@@ -485,6 +485,62 @@
     list.forEach((record) => bot.append(createRecordEntry(record, false)));
   }
 
+  function documentsFlow(text) {
+    const asksWhatToBring = /\b(?:what|which|should i|do i need|need to know|checklist)\b.*\b(?:bring|carry|take|pack)\b/i.test(text);
+    const mentionsDocuments = /\b(?:documents?|paperwork|papers?|forms?|id|identity card|insurance card|medical records?)\b/i.test(text);
+    const mentionsVisit = /\b(?:appointment|visit|doctor|clinic|hospital|specialist|check-?up|blood test|blood work|blood check|lab test|blood pressure|hypertension|serious problem|urgent|emergency|severe|sudden|rapidly worsening|getting worse|major problem)\b/i.test(text);
+    const saysDocumentsToBring = /\b(?:documents?|paperwork|papers?|forms?)\b.*\b(?:to bring|to carry|to take)\b/i.test(text);
+    if (!(asksWhatToBring && (mentionsDocuments || mentionsVisit) || saysDocumentsToBring || mentionsDocuments && mentionsVisit)) return false;
+
+    const bloodTest = /\b(?:blood\s+(?:test|work|check(?:[\s-]?up)?)|lab(?:oratory)?\s+test)\b/i.test(text);
+    const bloodPressureVisit = /\b(?:blood pressure|hypertension)\b/i.test(text);
+    const seriousConcern = /\b(?:serious|urgent|emergency|severe|sudden|rapidly worsening|getting worse|major problem)\b/i.test(text);
+    let response;
+    if (seriousConcern) {
+      response = "If this is severe, sudden, or getting worse, seek urgent medical care now; don't delay to collect paperwork. If it won't delay care, bring photo ID, insurance details if available, your medication and allergy list, and any relevant recent records or referrals. Tell the care team when the problem began and what has changed.";
+    } else if (bloodPressureVisit) {
+      response = "For a blood pressure check-up, consider bringing:\n" +
+        "• A log of recent home readings, with dates and times, if you have one.\n" +
+        "• Your current medicines and supplements with doses.\n" +
+        "• Relevant recent test results or records, plus photo ID and insurance details if applicable.\n" +
+        "• Your home blood pressure monitor only if your care team asks you to bring it.\n\n" +
+        "Follow your clinician's instructions and don't change medicines based only on home readings.";
+    } else if (bloodTest) {
+      response = "For a blood test or blood check-up, consider bringing:\n" +
+        "• The lab order or test requisition, if you were given one.\n" +
+        "• Photo ID and your insurance or benefits card, if applicable.\n" +
+        "• Previous related test results and any referral.\n" +
+        "• A current list of medicines and supplements, plus known allergies.\n\n" +
+        "Follow the lab's instructions about preparation or fasting. Don't stop medicines or fast unless your clinician or the lab tells you to.";
+    } else {
+      response = "For a routine medical visit, consider bringing:\n" +
+        "• Photo ID and your health insurance or benefits card, if applicable.\n" +
+        "• Appointment confirmation and any referral or authorization the clinic requested.\n" +
+        "• Relevant recent test results, imaging reports, discharge summaries, and medical records.\n" +
+        "• A current list of medicines and supplements, including doses, plus known allergies.\n" +
+        "• Notes about your symptoms and questions for the care team.\n\n" +
+        "Requirements vary, so check with the clinic. For a lab test or procedure, follow the facility's specific instructions.";
+    }
+
+    const bot = addBot(response);
+    if (seriousConcern) {
+      bot.append(el("p", "", "Would you like to call your saved emergency contact now? Choose below to review the number and confirm. No call will start unless you confirm."));
+      const actions = el("div", "button-row");
+      actions.append(btn("Review emergency call options", () => byId("sos-button").click(), "button-danger"));
+      bot.append(actions);
+    }
+    const recent = [...activeProfile.records]
+      .sort((first, second) => (second.date || "").localeCompare(first.date || ""))
+      .slice(0, 3);
+    if (recent.length) {
+      bot.append(el("p", "", `Your saved records that may be relevant: ${recent.map((record) => `${record.title} (${formatDate(record.date)})`).join("; ")}. Bring relevant copies if available${seriousConcern ? " and only if doing so won't delay care" : ""}.`));
+    }
+    if (!seriousConcern && !bloodPressureVisit && !bloodTest) {
+      bot.append(el("p", "small-note", "If this is an emergency, seek care now; don't delay to collect paperwork."));
+    }
+    return true;
+  }
+
   function greet() {
     addBot("Hello! I'm your health assistant. What brings you here today?");
   }
@@ -559,7 +615,6 @@
     }
 
     if (addTodoFromChat(text)) return;
-    if (assessment) return symptomFlow(assessment);
 
     if (/^(hi+|hello+|hey+|hola|namaste|howdy|good (morning|afternoon|evening|day))\b/.test(normalized)) return greet();
     if (/^(thanks|thank you|thx|ok|okay|bye|goodbye|see you)\b/.test(normalized)) {
@@ -568,6 +623,8 @@
     if (/^(help|what can you do|who are you)\b/.test(normalized)) {
       return addBot("I help with serious medical needs only. Try: \"I have chest discomfort\", \"hospitals near me\", \"my last visit\", \"blood pressure\", \"add reminder\" or \"open settings\".");
     }
+    if (documentsFlow(normalized)) return;
+    if (assessment) return symptomFlow(assessment);
     if (navigate(normalized)) return;
     if (/pharmac|chemist|medical store/.test(normalized)) return requestNearby("pharmacy", "pharmacies");
     if (/hospital|emergency room|\ber\b/.test(normalized)) return requestNearby("hospital", "hospitals");
