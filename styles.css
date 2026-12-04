@@ -41,8 +41,25 @@ button { color: inherit; }
   padding: 1.3rem 0 7rem;
 }
 .page-view[hidden] { display: none; }
-.app-toolbar { display: flex; justify-content: flex-end; margin-bottom: .65rem; }
+.role-selecting .app-toolbar, .role-selecting .page-view, .role-selecting .bottom-nav { display: none; }
+.role-selecting #side-menu { visibility: hidden; }
+.app-toolbar { display: flex; justify-content: space-between; margin-bottom: .65rem; }
+.role-switch { min-height: 42px; }
 .menu-toggle { display: inline-flex; min-height: 44px; align-items: center; gap: .45rem; padding: .4rem .7rem; border: 1px solid var(--border); border-radius: .7rem; background: var(--surface); color: var(--primary); cursor: pointer; font-weight: 750; }
+.role-doctor .menu-toggle, .role-doctor #side-menu { display: none; }
+.role-doctor .nav-button.patient-nav, .role-doctor .side-menu-link.patient-nav,
+.role-patient .nav-button.doctor-nav, .role-patient .side-menu-link.doctor-nav { display: none; }
+.role-doctor .bottom-nav-inner { grid-template-columns: minmax(0, 1fr); max-width: 180px; }
+.role-patient .bottom-nav-inner { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.role-picker { width: min(100%, 720px); margin: clamp(2rem, 12vh, 7rem) auto 1rem; padding: clamp(1.3rem, 5vw, 2.4rem); }
+.role-picker > h1 { margin-bottom: .55rem; }
+.role-picker-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; margin-top: 1.5rem; }
+.role-option { display: grid; min-height: 185px; align-content: start; justify-items: start; gap: .5rem; padding: 1.1rem; border: 1px solid var(--border); border-radius: 1rem; background: var(--surface-soft); color: var(--text); cursor: pointer; text-align: left; }
+.role-option:hover { border-color: var(--primary); background: var(--soft); }
+.role-option strong { color: var(--primary-dark); font-size: 1.1rem; }
+.role-option > span:last-child { color: var(--muted); font-size: .88rem; }
+.role-option-icon { display: grid; width: 42px; height: 42px; place-items: center; border-radius: 50%; background: var(--surface); color: var(--primary); font-size: 1.3rem; font-weight: 800; }
+.role-picker-note { margin: 1rem 0 0; color: var(--muted); font-size: .78rem; }
 
 .section-heading, .button-row {
   display: flex;
@@ -267,7 +284,7 @@ dialog .section-heading { align-items: center; margin-bottom: 1rem; }
   box-shadow: 0 -8px 26px rgb(74 34 48 / 14%);
   backdrop-filter: blur(14px);
 }
-.bottom-nav-inner { display: grid; width: min(100%, 620px); grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .35rem; margin: 0 auto; }
+.bottom-nav-inner { display: grid; width: min(100%, 620px); grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .25rem; margin: 0 auto; }
 .nav-button { display: grid; min-height: 58px; align-content: center; justify-items: center; gap: .08rem; border: 0; border-radius: .8rem; background: transparent; color: var(--muted); cursor: pointer; font: inherit; font-size: .72rem; font-weight: 720; }
 .nav-button[aria-current="page"] { background: var(--soft); color: var(--primary-dark); }
 .nav-icon { font-size: 1.25rem; line-height: 1.2; }
@@ -296,6 +313,17 @@ dialog.side-menu::backdrop { background: rgb(51 37 42 / 48%); backdrop-filter: b
 .side-menu-links { display: grid; gap: .45rem; margin-top: 1.15rem; }
 .side-menu-link { display: flex; min-height: 48px; align-items: center; padding: .55rem .75rem; border: 1px solid var(--border); border-radius: .7rem; background: var(--surface-soft); color: var(--text); cursor: pointer; font: inherit; font-weight: 700; text-align: left; }
 .side-menu-link:hover { border-color: var(--primary); background: var(--soft); color: var(--primary); }
+
+.doctor-layout { display: grid; grid-template-columns: minmax(230px, .75fr) minmax(0, 1.25fr); gap: 1rem; }
+.doctor-patient-panel, .doctor-record-panel { min-width: 0; }
+.doctor-patient-panel { padding-right: 1rem; border-right: 1px solid var(--border); }
+.doctor-patient-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; margin: .75rem 0; }
+.doctor-patient-summary p { margin: 0; padding: .55rem; border-radius: .65rem; background: var(--surface-soft); color: var(--muted); font-size: .82rem; }
+.doctor-patient-summary strong { display: block; color: var(--text); }
+.doctor-new-patient { margin-top: .85rem; border-top: 1px solid var(--border); padding-top: .75rem; }
+.doctor-new-patient summary { cursor: pointer; color: var(--primary); font-weight: 800; }
+.doctor-new-patient form { margin-top: .85rem; }
+.doctor-record-history .record-entry { background: var(--surface-soft); }
 
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 :root[data-font-size="large"] { font-size: 19px; }
@@ -326,7 +354,11 @@ dialog.side-menu::backdrop { background: rgb(51 37 42 / 48%); backdrop-filter: b
 
 @media (max-width: 720px) {
   .app-shell { width: min(100% - 1.25rem, 620px); padding-top: .8rem; }
+  .role-picker-options { grid-template-columns: 1fr; }
+  .role-option { min-height: 140px; }
   .companion-layout { grid-template-columns: 1fr; }
+  .doctor-layout { grid-template-columns: 1fr; }
+  .doctor-patient-panel { padding-right: 0; padding-bottom: 1rem; border-right: 0; border-bottom: 1px solid var(--border); }
   .emergency-card { display: grid; grid-template-columns: 1fr; }
   .profile-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
