@@ -45,6 +45,7 @@
             <p class="eyebrow">YOUR SPACE</p>
             <h2 id="home-heading"></h2>
           </div>
+          <button class="button button-secondary profile-photo-trigger" id="home-edit-photo" type="button">Add photo</button>
         </div>
         <div class="profile-content">
           <div class="avatar" id="profile-avatar" aria-hidden="true">AM</div>
@@ -130,6 +131,19 @@
           <details class="doctor-new-patient">
             <summary>Create a new patient</summary>
             <form id="doctor-new-patient-form">
+              <div class="profile-photo-editor">
+                <div class="avatar profile-photo-preview" id="doctor-patient-photo-preview" aria-hidden="true">NP</div>
+                <div class="profile-photo-controls">
+                  <label class="field">
+                    <span>Patient photo <small>(optional)</small></span>
+                    <input id="doctor-patient-photo-input" type="file" accept="image/png,image/jpeg,image/webp">
+                  </label>
+                  <div class="profile-photo-actions">
+                    <button class="button button-secondary button-compact" id="doctor-patient-photo-remove" type="button" hidden>Remove photo</button>
+                  </div>
+                  <p class="file-summary" id="doctor-patient-photo-summary" aria-live="polite"></p>
+                </div>
+              </div>
               <label class="field"><span>Full name</span><input id="doctor-patient-name" required maxlength="80"></label>
               <div class="form-grid">
                 <label class="field"><span>Age</span><input id="doctor-patient-age" type="number" min="0" max="130"></label>
@@ -353,6 +367,19 @@
       </div>
       <fieldset class="form-section">
         <legend>Personal profile</legend>
+        <div class="profile-photo-editor">
+          <div class="avatar profile-photo-preview" id="profile-photo-preview" aria-hidden="true">AM</div>
+          <div class="profile-photo-controls">
+            <label class="field">
+              <span>Patient photo <small>(JPG, PNG, or WebP)</small></span>
+              <input id="profile-photo-input" type="file" accept="image/png,image/jpeg,image/webp">
+            </label>
+            <div class="profile-photo-actions">
+              <button class="button button-secondary button-compact" id="profile-photo-remove" type="button" hidden>Remove photo</button>
+            </div>
+            <p class="file-summary" id="profile-photo-summary" aria-live="polite"></p>
+          </div>
+        </div>
         <label class="field"><span>Full name</span><input id="edit-name" required maxlength="80"></label>
         <div class="form-grid">
           <label class="field"><span>Age</span><input id="edit-age" type="number" min="0" max="130"></label>

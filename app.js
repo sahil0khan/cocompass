@@ -33,6 +33,7 @@ const sampleData = {
       bloodGroup: "O+",
       emergencyContact: "Jamie Morgan",
       emergencyPhone: "112",
+      profilePicture: "",
       conditions: [],
       records: [
         { date: "2026-11-18", title: "Blood pressure check", detail: "Blood pressure was 124/82 at the clinic." },
@@ -54,6 +55,7 @@ const root = document.documentElement;
 function normalizeData(parsed) {
   parsed.settings = { ...sampleData.settings, ...(parsed.settings || {}) };
   parsed.profiles.forEach((profile) => {
+    if (typeof profile.profilePicture !== "string") profile.profilePicture = "";
     if (!Array.isArray(profile.conditions)) profile.conditions = [];
     if (!Array.isArray(profile.records)) profile.records = [];
     profile.records.forEach((record) => {
@@ -90,6 +92,8 @@ let attachmentDatabasePromise = null;
 let attachmentRemovals = new Set();
 let recordSaveInProgress = false;
 let doctorProfileId = null;
+let pendingProfilePicture = null;
+let pendingDoctorPatientPhoto = "";
 
 function showNotice(message) {
   const notice = byId("reminder-message");
@@ -249,6 +253,93 @@ function initials(name) {
   return name.trim().split(/\s+/).slice(0, 2).map((part) => part[0] || "").join("").toUpperCase();
 }
 
+const MAX_PROFILE_PHOTO_BYTES = 5 * 1024 * 1024;
+
+function isValidPhotoDataUrl(value) {
+  return typeof value === "string" && /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(value);
+}
+
+function renderAvatar(element, name, photoDataUrl, fallbackInitials = "?") {
+  if (!element) return;
+  element.replaceChildren();
+  element.style.backgroundImage = "";
+  if (isValidPhotoDataUrl(photoDataUrl)) {
+    const img = document.createElement("img");
+    img.className = "avatar-image";
+    img.src = photoDataUrl;
+    img.alt = "";
+    element.append(img);
+    element.classList.add("has-photo");
+  } else {
+    element.classList.remove("has-photo");
+    element.textContent = initials(name || "") || fallbackInitials;
+  }
+}
+
+function processProfilePhotoFile(file, onSuccess, onError) {
+  if (!file) return;
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type) || file.size <= 0 || file.size > MAX_PROFILE_PHOTO_BYTES) {
+    onError("Choose a JPG, PNG, or WebP image under 5 MB.");
+    return;
+  }
+  const reader = new FileReader();
+  reader.onerror = () => onError("Could not read that image file. Try another photo.");
+  reader.onload = () => {
+    const image = new Image();
+    image.onerror = () => onError("That file could not be loaded as an image.");
+    image.onload = () => {
+      const canvas = document.createElement("canvas");
+      const scale = Math.min(1, 400 / Math.max(image.width, image.height));
+      canvas.width = Math.max(1, Math.round(image.width * scale));
+      canvas.height = Math.max(1, Math.round(image.height * scale));
+      const context = canvas.getContext("2d");
+      if (!context) {
+        onError("Your browser could not process this image.");
+        return;
+      }
+      context.fillStyle = "#ffffff";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      onSuccess(canvas.toDataURL("image/jpeg", 0.82));
+    };
+    image.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+function bindPhotoPicker({ inputId, previewId, removeId, summaryId, getName, fallbackInitials, onSelect, onRemove, selectedMessage, removedMessage }) {
+  const input = byId(inputId);
+  const preview = byId(previewId);
+  const removeButton = byId(removeId);
+  const summary = byId(summaryId);
+
+  input.addEventListener("change", () => {
+    const file = input.files[0];
+    if (!file) return;
+    processProfilePhotoFile(
+      file,
+      (dataUrl) => {
+        onSelect(dataUrl);
+        renderAvatar(preview, getName(), dataUrl, fallbackInitials);
+        removeButton.hidden = false;
+        summary.textContent = selectedMessage;
+      },
+      (message) => {
+        summary.textContent = message;
+        input.value = "";
+      }
+    );
+  });
+
+  removeButton.addEventListener("click", () => {
+    onRemove();
+    input.value = "";
+    renderAvatar(preview, getName(), "", fallbackInitials);
+    removeButton.hidden = true;
+    summary.textContent = removedMessage;
+  });
+}
+
 function formatDate(dateString) {
   if (!dateString) return "Date not set";
   const date = new Date(`${dateString}T12:00:00`);
@@ -285,8 +376,11 @@ function renderProfile() {
   byId("settings-phone").textContent = phone;
   byId("sos-contact").textContent = activeProfile.emergencyContact || "Emergency services";
   byId("emergency-call").href = `tel:${phone.replace(/[^\d+]/g, "") || "112"}`;
-  byId("profile-avatar").textContent = initials(activeProfile.name);
-  byId("settings-avatar").textContent = initials(activeProfile.name);
+  const hasPhoto = isValidPhotoDataUrl(activeProfile.profilePicture);
+  ["profile-avatar", "settings-avatar"].forEach((id) => {
+    renderAvatar(byId(id), activeProfile.name, activeProfile.profilePicture);
+  });
+  byId("home-edit-photo").textContent = hasPhoto ? "Change photo" : "Add photo";
   renderConditions();
   renderRecords();
 }
@@ -730,6 +824,7 @@ function openProfileEditor(section) {
   byId("profile-dialog-title").textContent = document.body.dataset.role === "doctor"
     ? "Edit patient profile"
     : "Edit your details";
+  pendingProfilePicture = null;
   byId("edit-name").value = activeProfile.name;
   byId("edit-age").value = activeProfile.age || "";
   byId("edit-weight").value = activeProfile.weight || "";
@@ -737,10 +832,40 @@ function openProfileEditor(section) {
   byId("edit-blood").value = activeProfile.bloodGroup || "";
   byId("edit-contact").value = activeProfile.emergencyContact || "";
   byId("edit-phone").value = activeProfile.emergencyPhone || "";
+  byId("profile-photo-input").value = "";
+  const hasPhoto = isValidPhotoDataUrl(activeProfile.profilePicture);
+  byId("profile-photo-remove").hidden = !hasPhoto;
+  byId("profile-photo-summary").textContent = hasPhoto ? "A profile photo is saved. Choose another image to replace it." : "";
+  renderAvatar(byId("profile-photo-preview"), activeProfile.name, activeProfile.profilePicture);
   byId("profile-error").hidden = true;
   byId("profile-dialog").showModal();
-  byId(section === "emergency" ? "edit-contact" : "edit-name").focus();
+  const focusTarget = section === "emergency" ? "edit-contact" : section === "photo" ? "profile-photo-input" : "edit-name";
+  byId(focusTarget).focus();
 }
+
+bindPhotoPicker({
+  inputId: "profile-photo-input",
+  previewId: "profile-photo-preview",
+  removeId: "profile-photo-remove",
+  summaryId: "profile-photo-summary",
+  getName: () => byId("edit-name").value.trim() || activeProfile.name,
+  fallbackInitials: "?",
+  onSelect: (dataUrl) => {
+    pendingProfilePicture = dataUrl;
+  },
+  onRemove: () => {
+    pendingProfilePicture = "";
+  },
+  selectedMessage: "Photo selected. Save changes to keep it.",
+  removedMessage: "Photo will be removed when you save changes."
+});
+
+byId("edit-name").addEventListener("input", () => {
+  const previewPhoto = pendingProfilePicture !== null ? pendingProfilePicture : activeProfile.profilePicture;
+  if (!isValidPhotoDataUrl(previewPhoto)) {
+    renderAvatar(byId("profile-photo-preview"), byId("edit-name").value.trim() || activeProfile.name, "");
+  }
+});
 
 function getDoctorProfile() {
   if (!doctorProfileId) doctorProfileId = data.activeProfileId;
@@ -766,6 +891,22 @@ function renderDoctorPatientDetails() {
   const profile = getDoctorProfile();
   const summary = byId("doctor-patient-summary");
   summary.replaceChildren();
+  const identity = document.createElement("div");
+  identity.className = "doctor-patient-identity";
+  const avatar = document.createElement("div");
+  avatar.className = "avatar doctor-patient-avatar";
+  avatar.setAttribute("aria-hidden", "true");
+  renderAvatar(avatar, profile.name, profile.profilePicture);
+  const headingWrap = document.createElement("div");
+  const label = document.createElement("span");
+  label.className = "eyebrow";
+  label.textContent = "ACTIVE PATIENT";
+  const title = document.createElement("strong");
+  title.className = "doctor-patient-title";
+  title.textContent = profile.name;
+  headingWrap.append(label, title);
+  identity.append(avatar, headingWrap);
+  summary.append(identity);
   [
     ["Patient", profile.name],
     ["Age", profile.age ? `${profile.age} years` : "Not added"],
@@ -873,6 +1014,7 @@ byId("clear-data").addEventListener("click", async () => {
   }
 });
 
+byId("home-edit-photo").addEventListener("click", () => openProfileEditor("photo"));
 byId("settings-edit-profile").addEventListener("click", () => openProfileEditor("profile"));
 byId("settings-edit-emergency").addEventListener("click", () => openProfileEditor("emergency"));
 byId("record-open-home").addEventListener("click", () => openRecordDialog());
@@ -995,10 +1137,16 @@ byId("profile-form").addEventListener("submit", (event) => {
   activeProfile.bloodGroup = byId("edit-blood").value.trim();
   activeProfile.emergencyContact = byId("edit-contact").value.trim();
   activeProfile.emergencyPhone = byId("edit-phone").value.trim() || "112";
+  if (pendingProfilePicture !== null) {
+    activeProfile.profilePicture = pendingProfilePicture;
+  }
   if (!saveData()) {
     Object.assign(activeProfile, previousProfile);
+    byId("profile-error").textContent = "Your profile could not be saved. Try a smaller photo or check available storage.";
+    byId("profile-error").hidden = false;
     return;
   }
+  pendingProfilePicture = null;
   byId("profile-dialog").close();
   render();
   if (document.body.dataset.role === "doctor") renderDoctorWorkspace();
@@ -1138,6 +1286,37 @@ byId("doctor-record-files").addEventListener("change", () => {
     : "";
 });
 
+function resetDoctorNewPatientPhoto() {
+  pendingDoctorPatientPhoto = "";
+  byId("doctor-patient-photo-input").value = "";
+  byId("doctor-patient-photo-remove").hidden = true;
+  byId("doctor-patient-photo-summary").textContent = "";
+  renderAvatar(byId("doctor-patient-photo-preview"), byId("doctor-patient-name").value.trim(), "", "NP");
+}
+
+bindPhotoPicker({
+  inputId: "doctor-patient-photo-input",
+  previewId: "doctor-patient-photo-preview",
+  removeId: "doctor-patient-photo-remove",
+  summaryId: "doctor-patient-photo-summary",
+  getName: () => byId("doctor-patient-name").value.trim(),
+  fallbackInitials: "NP",
+  onSelect: (dataUrl) => {
+    pendingDoctorPatientPhoto = dataUrl;
+  },
+  onRemove: () => {
+    pendingDoctorPatientPhoto = "";
+  },
+  selectedMessage: "Photo ready. Create patient to save it.",
+  removedMessage: ""
+});
+
+byId("doctor-patient-name").addEventListener("input", () => {
+  if (!pendingDoctorPatientPhoto) {
+    renderAvatar(byId("doctor-patient-photo-preview"), byId("doctor-patient-name").value.trim(), "", "NP");
+  }
+});
+
 byId("doctor-new-patient-form").addEventListener("submit", (event) => {
   event.preventDefault();
   const name = byId("doctor-patient-name").value.trim();
@@ -1157,6 +1336,7 @@ byId("doctor-new-patient-form").addEventListener("submit", (event) => {
     bloodGroup: byId("doctor-patient-blood").value.trim(),
     emergencyContact: "",
     emergencyPhone: "112",
+    profilePicture: pendingDoctorPatientPhoto,
     conditions: [],
     records: [],
     todos: []
@@ -1173,6 +1353,7 @@ byId("doctor-new-patient-form").addEventListener("submit", (event) => {
 
   doctorProfileId = patient.id;
   byId("doctor-new-patient-form").reset();
+  resetDoctorNewPatientPhoto();
   byId("doctor-patient-error").hidden = true;
   setActiveProfile();
   renderDoctorWorkspace();
