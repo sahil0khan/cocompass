@@ -220,7 +220,11 @@
     return card;
   }
 
+  const HEART_CONDITION = /heart (issue|problem|condition|disease)|cardiac (issue|problem|condition|disease)|irregular heartbeat|palpitations/i;
+  const HEART_PAIN = /heart (pain|ache|hurts?|pressure|tightness)|pain.*(?:near|around|in).*(heart|cardiac)|(heart|cardiac).*pain|chest (pain|ache|pressure|tightness)|cardiac pain|heart attack|cardiac arrest/i;
   const SYMPTOMS = [
+    { re: HEART_PAIN, label: "Heart or chest pain", w: 9, chest: true },
+    { re: HEART_CONDITION, label: "Heart problem or palpitations", w: 7, chest: true },
     { re: CHEST, label: "Chest pain or pressure", w: 6, chest: true },
     { re: /can'?t breathe|short(ness)? of breath|difficulty breathing|trouble breathing|breathless/i, label: "Trouble breathing", w: 6 },
     { re: /faint|passed out|unconscious|blacked out/i, label: "Fainting or unconsciousness", w: 6 },
@@ -301,9 +305,16 @@
       factors.push("Relevant history in your records");
     }
 
-    if (EMERGENCY.test(text)) score = Math.max(score, 8);
-    const autoSos = chest && heartHistory;
-    if (autoSos) score = 10;
+    let autoSos = false;
+    if (HEART_PAIN.test(text)) {
+      score = 10;
+      autoSos = heartHistory;
+    } else if (HEART_CONDITION.test(text)) {
+      score = 7;
+    } else if (EMERGENCY.test(text)) {
+      score = Math.max(score, 8);
+    }
+
     score = Math.max(1, Math.min(10, score));
     return { score, level: levelFor(score), factors, chest, autoSos };
   }
@@ -435,7 +446,7 @@
     const high = assessment.score >= 7;
     let intro;
     if (assessment.score >= 9) {
-      intro = "I'm sorry you're feeling this. Based on what you told me, this could be very serious. Please call emergency services now instead of waiting for an appointment.";
+      intro = "I'm sorry you're going through this. Based on what you told me, this could be very serious. Please call emergency services now instead of waiting for an appointment.";
     } else if (high) {
       intro = "I'm sorry you're feeling this. This could be serious. If it is strong, spreads, or comes with breathlessness, sweating or fainting, call emergency services now.";
     } else if (assessment.level === "Moderate") {
@@ -456,7 +467,7 @@
       }
       bot.append(el("p", "", "Your medical details, to show the medical team:"));
       bot.append(medicalCard());
-      bot.append(el("p", "small-note", visitDocumentsNote()));
+      bot.append(el("p", "small-note", visitDocumentsNote(assessment.factors.join(" "))));
       requestNearby(
         assessment.chest ? "hospital with cardiology and emergency care" : "hospital emergency care",
         assessment.chest ? "hospitals with heart and emergency care" : "hospitals with emergency care"
@@ -545,6 +556,18 @@
     }
 
     const bot = addBot(response);
+
+    const personalized = getRelevantVisitDocuments(text);
+    if (personalized.relevant.length || personalized.recommendations.length) {
+      bot.append(el("p", "", "Based on this patient's saved health records:"));
+      if (personalized.relevant.length) {
+        bot.append(el("p", "", personalized.relevant.map(({ record }) => `• ${record.title}${record.date ? ` (${formatDate(record.date)})` : ""}`).join("\n")));
+      }
+      if (personalized.recommendations.length) {
+        bot.append(el("p", "", personalized.recommendations.map((item) => `• ${item}`).join("\n")));
+      }
+    }
+
     if (seriousConcern) {
       bot.append(el("p", "", "Would you like to call your saved emergency contact now? Choose below to review the number and confirm. No call will start unless you confirm."));
       const actions = el("div", "button-row");
@@ -728,7 +751,7 @@
     row.append(linkBtn("Tele-MANAS: 1800-89-14416", `tel:${TELE_MANAS_TOLL_FREE}`, "button-primary"));
     bot.append(row);
 
-    bot.append(el("p", "small-note", visitDocumentsNote()));
+    bot.append(el("p", "small-note", visitDocumentsNote(text)));
     bot.append(el("p", "", "If possible, move away from anything you could use to hurt yourself, contact someone you trust, and stay with another person until help arrives."));
     bot.append(el("p", "", "Are you in immediate danger? If so, call emergency services now. If you are outside an emergency situation, a trained crisis counselor can listen and help you stay safe."));
 
@@ -749,11 +772,61 @@
     row.append(linkBtn(`Emergency services (${emergencyPhone()})`, `tel:${emergencyPhone()}`, "button-danger"));
     bot.append(row);
     bot.append(el("p", "", "Tele-MANAS provides free, 24×7 mental-health support in India. This is guidance, not a diagnosis."));
-    bot.append(el("p", "small-note", visitDocumentsNote()));
+    bot.append(el("p", "small-note", visitDocumentsNote(text)));
     return true;
   }
 
-  function visitDocumentsNote() {
-    return "What to take: photo ID, insurance card and bills, current medicines or prescriptions, old/recent medical bills, relevant scan/X-ray/CT/MRI/ultrasound images and reports, lab reports, discharge summaries, and notes about symptoms.";
+  function visitDocumentsNote(text = "") {
+    const personalized = getRelevantVisitDocuments(text);
+    const base = "What to take: photo ID, insurance card and bills, current medicines or prescriptions, old/recent medical bills, relevant scan/X-ray/CT/MRI/ultrasound images and reports, lab reports, discharge summaries, and notes about symptoms.";
+
+    if (!personalized.recommendations.length) return base;
+    return `${base}\n\nFor this patient, prioritize:\n${personalized.recommendations.map((item) => `• ${item}`).join("\n")}`;
+  }
+
+  function getRelevantVisitDocuments(text = "") {
+    const normalized = String(text).toLowerCase();
+    const records = Array.isArray(activeProfile.records) ? activeProfile.records : [];
+    const conditions = Array.isArray(activeProfile.conditions) ? activeProfile.conditions : [];
+    const recommendations = [];
+
+    const terms = normalized.split(/[^a-z0-9]+/).filter((term) => term.length > 2);
+    const scoredRecords = records.map((record) => {
+      const haystack = `${record.title || ""} ${record.detail || ""} ${(record.attachments || []).map((file) => file.name || "").join(" ")}`.toLowerCase();
+      const score = terms.reduce((total, term) => total + (haystack.includes(term) ? 1 : 0), 0);
+      return { record, haystack, score };
+    }).sort((a, b) => b.score - a.score);
+
+    const relevant = (scoredRecords[0]?.score > 0 ? scoredRecords.filter((item) => item.score > 0) : scoredRecords).slice(0, 5);
+
+    const allText = [...records.map((record) => `${record.title || ""} ${record.detail || ""}`),
+      ...records.flatMap((record) => (record.attachments || []).map((file) => file.name || "")),
+      ...conditions.map((condition) => condition.name || "")].join(" ").toLowerCase();
+
+    if (/medicine|medication|vitamin|prescription|pharmacy/i.test(allText)) {
+      recommendations.push("Bring current medicines and supplements, including doses, plus the original prescription packets or prescription copies.");
+    }
+    if (/blood pressure|hypertension/i.test(allText)) {
+      recommendations.push("Bring recent blood-pressure readings or a home-reading log, the blood-pressure report, and the monitor only if the doctor asks you to bring it.");
+    }
+    if (/scan|x-?ray|ct|mri|ultrasound|imaging|radiology/i.test(allText)) {
+      recommendations.push("Bring relevant scan/imaging CDs or USB copies, the written X-ray/CT/MRI/ultrasound reports, and clear copies of those records.");
+    }
+    if (/blood test|lab|test result|report|pathology/i.test(allText)) {
+      recommendations.push("Bring recent lab and test reports, especially the reports linked to the reason for this visit.");
+    }
+    if (/bill|invoice|receipt|insurance|reimbursement|pharmacy/i.test(allText)) {
+      recommendations.push("Bring relevant old and recent medical bills, insurance papers, reimbursement documents, and pharmacy receipts.");
+    }
+    if (/discharge|operation|surgery|clinic letter|hospital/i.test(allText)) {
+      recommendations.push("Bring discharge summaries, operation notes, hospital letters, and the most recent visit summary.");
+    }
+
+    const conditionNames = conditions.map((condition) => condition.name).filter(Boolean);
+    if (conditionNames.length) {
+      recommendations.push(`Bring the records that relate to: ${conditionNames.slice(0, 5).join(", ")}.`);
+    }
+
+    return { relevant, recommendations };
   }
 })();
