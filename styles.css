@@ -40,6 +40,7 @@ button { color: inherit; }
   margin: 0 auto;
   padding: 1.3rem 0 7rem;
 }
+.site-brand { margin: .1rem 0 .65rem; color: var(--primary); font-size: clamp(1.35rem, 4vw, 1.7rem); font-weight: 850; letter-spacing: -.035em; }
 .page-view[hidden] { display: none; }
 .role-selecting .app-toolbar, .role-selecting .page-view, .role-selecting .bottom-nav { display: none; }
 .role-selecting #side-menu { visibility: hidden; }

@@ -727,6 +727,9 @@ function openTodoDialog() {
 }
 
 function openProfileEditor(section) {
+  byId("profile-dialog-title").textContent = document.body.dataset.role === "doctor"
+    ? "Edit patient profile"
+    : "Edit your details";
   byId("edit-name").value = activeProfile.name;
   byId("edit-age").value = activeProfile.age || "";
   byId("edit-weight").value = activeProfile.weight || "";
@@ -756,7 +759,7 @@ function renderDoctorWorkspace() {
   });
   select.value = previousId;
   renderDoctorPatientDetails();
-  byId("doctor-record-date").value = todayISO();
+  if (!byId("doctor-record-date").value) byId("doctor-record-date").value = todayISO();
 }
 
 function renderDoctorPatientDetails() {
@@ -998,6 +1001,7 @@ byId("profile-form").addEventListener("submit", (event) => {
   }
   byId("profile-dialog").close();
   render();
+  if (document.body.dataset.role === "doctor") renderDoctorWorkspace();
 });
 
 byId("record-search-form").addEventListener("submit", (event) => {
@@ -1104,9 +1108,28 @@ document.querySelectorAll("[data-close]").forEach((button) => {
 });
 
 byId("doctor-patient-select").addEventListener("change", (event) => {
-  doctorProfileId = event.target.value;
+  const selectedProfile = data.profiles.find((profile) => profile.id === event.target.value);
+  if (!selectedProfile) {
+    renderDoctorWorkspace();
+    return;
+  }
+
+  const previousActiveProfileId = data.activeProfileId;
+  const previousDoctorProfileId = doctorProfileId;
+  doctorProfileId = selectedProfile.id;
+  data.activeProfileId = selectedProfile.id;
+  if (!saveData()) {
+    data.activeProfileId = previousActiveProfileId;
+    setActiveProfile();
+    doctorProfileId = previousDoctorProfileId;
+    renderDoctorWorkspace();
+    return;
+  }
+  setActiveProfile();
   renderDoctorPatientDetails();
 });
+
+byId("doctor-edit-profile").addEventListener("click", () => openProfileEditor("profile"));
 
 byId("doctor-record-files").addEventListener("change", () => {
   const files = Array.from(byId("doctor-record-files").files);

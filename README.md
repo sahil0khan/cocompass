@@ -1,4 +1,4 @@
-# My Health Book
+# Care Compass
 
 A calm, accessible medical-record and reminder page. It uses plain HTML, CSS, and JavaScript; there are no packages or build steps.
 
@@ -16,7 +16,7 @@ Open `index.html` in a recent browser, or serve this folder locally. The app wor
 - Ask the Chatbot to add, remind, schedule, or put a task on your to-do list. It saves the item directly to your list, understands common dates and times (such as “tomorrow at 3 pm”), and asks what to add when the task is missing.
 - Ask the Chatbot what documents to bring to a medical visit for a checklist tailored to routine appointments, blood tests, blood pressure checks, or serious concerns; it can also point out recent records saved in your health book. Requirements vary, so confirm with the clinic.
 - For serious concerns, the Chatbot advises not delaying care to gather documents and offers a confirmation step before calling the saved emergency contact.
-- Use **Doctor** to create patients and add clinical records to the local patient database. Select an existing patient or create a new one, then save consultation, diagnosis, lab, prescription, follow-up, or procedure details with optional JPG/JPEG, PNG, or PDF attachments.
+- Use **Doctor** to create patients, edit the selected patient's profile, and add clinical records to the local patient database. Select a saved patient from the dropdown; that patient is also shown in the Patient workspace. Save consultation, diagnosis, lab, prescription, follow-up, or procedure details with optional JPG/JPEG, PNG, or PDF attachments.
 - Nearby searches always ask first. If you continue, the browser requests your location; with a Google Places API key configured in `assistant.js`, the approximate location and place category are sent to Google Places. Without a key, location is included only in a Google Maps link and is sent only if you open that link. Your saved records and chat text are not sent. Any key added to client-side code is visible to users; restrict it to your app's referrer and the required Places API, and never use a server key here.
 - Record files stay in this browser on this device and are not uploaded to a server. Browser storage is not encrypted by this app; protect the device and browser profile if the files contain sensitive information.
 - Add reminders and appointments to the to-do list on **Home**, choose a priority, mark tasks done, or delete them.
