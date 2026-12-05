@@ -456,6 +456,7 @@
       }
       bot.append(el("p", "", "Your medical details, to show the medical team:"));
       bot.append(medicalCard());
+      bot.append(el("p", "small-note", visitDocumentsNote()));
       requestNearby(
         assessment.chest ? "hospital with cardiology and emergency care" : "hospital emergency care",
         assessment.chest ? "hospitals with heart and emergency care" : "hospitals with emergency care"
@@ -504,10 +505,11 @@
   }
 
   function documentsFlow(text) {
-    const asksWhatToBring = /\b(?:what|which|should i|do i need|need to know|checklist)\b.*\b(?:bring|carry|take|pack)\b/i.test(text);
-    const mentionsDocuments = /\b(?:documents?|paperwork|papers?|forms?|id|identity card|insurance card|medical records?)\b/i.test(text);
+    const asksWhatToBring = /\b(?:what|which|should i|do i need|need to know|checklist|documents?|papers?|bills?|records?|scans?|reports?)\b.*\b(?:bring|carry|take|pack|need|show|collect)\b/i.test(text)
+      || /\b(?:bring|carry|take|pack)\b.*\b(?:documents?|papers?|bills?|insurance|records?|scans?|reports?|prescriptions?|discharge|imaging)\b/i.test(text);
+    const mentionsDocuments = /\b(?:documents?|paperwork|papers?|id|identity card|insurance (?:bill|card|papers?|documents?|details?)|bills?|medical bills?|old bills?|scans?|scan reports?|x-?ray|X-?ray|mri|ct scan|ultrasound|imaging|reports?|prescriptions?|discharge (?:summary|papers?)|medical records?)\b/i.test(text);
     const mentionsVisit = /\b(?:appointment|visit|doctor|clinic|hospital|specialist|check-?up|blood test|blood work|blood check|lab test|blood pressure|hypertension|serious problem|urgent|emergency|severe|sudden|rapidly worsening|getting worse|major problem)\b/i.test(text);
-    const saysDocumentsToBring = /\b(?:documents?|paperwork|papers?|forms?)\b.*\b(?:to bring|to carry|to take)\b/i.test(text);
+    const saysDocumentsToBring = /\b(?:documents?|paperwork|papers?|bills?|insurance|scans?|reports?|records?)\b.*\b(?:to bring|to carry|to take|bring|carry|take)\b/i.test(text);
     if (!(asksWhatToBring && (mentionsDocuments || mentionsVisit) || saysDocumentsToBring || mentionsDocuments && mentionsVisit)) return false;
 
     const bloodTest = /\b(?:blood\s+(?:test|work|check(?:[\s-]?up)?)|lab(?:oratory)?\s+test)\b/i.test(text);
@@ -532,12 +534,14 @@
         "Follow the lab's instructions about preparation or fasting. Don't stop medicines or fast unless your clinician or the lab tells you to.";
     } else {
       response = "For a routine medical visit, consider bringing:\n" +
-        "• Photo ID and your health insurance or benefits card, if applicable.\n" +
-        "• Appointment confirmation and any referral or authorization the clinic requested.\n" +
-        "• Relevant recent test results, imaging reports, discharge summaries, and medical records.\n" +
-        "• A current list of medicines and supplements, including doses, plus known allergies.\n" +
-        "• Notes about your symptoms and questions for the care team.\n\n" +
-        "Requirements vary, so check with the clinic. For a lab test or procedure, follow the facility's specific instructions.";
+        "• Photo ID, appointment confirmation, and any referral or authorization.\n" +
+        "• Health insurance card, policy details, and relevant insurance or reimbursement bills.\n" +
+        "• Old and recent medical bills, receipts, hospital invoices, and pharmacy bills.\n" +
+        "• Old and recent scans or imaging: X-rays, CT, MRI, ultrasound, and the written reports. Bring CDs or USB copies if requested.\n" +
+        "• Lab reports, test results, discharge summaries, operation notes, and relevant clinic letters.\n" +
+        "• A current medicine and supplement list with doses, or the medicine packets/prescriptions.\n" +
+        "• Known allergies and notes about symptoms, start date, changes, and questions for the care team.\n\n" +
+        "Bring originals or clear copies as the clinic asks. Don't change medicines or bring old medicines unless a clinician or pharmacist advises it.";
     }
 
     const bot = addBot(response);
@@ -724,6 +728,7 @@
     row.append(linkBtn("Tele-MANAS: 1800-89-14416", `tel:${TELE_MANAS_TOLL_FREE}`, "button-primary"));
     bot.append(row);
 
+    bot.append(el("p", "small-note", visitDocumentsNote()));
     bot.append(el("p", "", "If possible, move away from anything you could use to hurt yourself, contact someone you trust, and stay with another person until help arrives."));
     bot.append(el("p", "", "Are you in immediate danger? If so, call emergency services now. If you are outside an emergency situation, a trained crisis counselor can listen and help you stay safe."));
 
@@ -744,6 +749,11 @@
     row.append(linkBtn(`Emergency services (${emergencyPhone()})`, `tel:${emergencyPhone()}`, "button-danger"));
     bot.append(row);
     bot.append(el("p", "", "Tele-MANAS provides free, 24×7 mental-health support in India. This is guidance, not a diagnosis."));
+    bot.append(el("p", "small-note", visitDocumentsNote()));
     return true;
+  }
+
+  function visitDocumentsNote() {
+    return "What to take: photo ID, insurance card and bills, current medicines or prescriptions, old/recent medical bills, relevant scan/X-ray/CT/MRI/ultrasound images and reports, lab reports, discharge summaries, and notes about symptoms.";
   }
 })();

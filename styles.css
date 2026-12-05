@@ -201,9 +201,24 @@ p { margin-bottom: .5rem; }
   background: var(--surface-soft);
 }
 .emergency-card h2 { margin-bottom: .55rem; font-size: 1rem; }
-.emergency-details { gap: .35rem; margin-bottom: .65rem; }
-.emergency-details div { padding-bottom: .28rem; }
-.sos-button { min-height: 44px; padding: .45rem .65rem; }
+.emergency-details {
+  display: grid;
+  gap: .38rem;
+  margin: 0 0 .7rem;
+}
+.emergency-details div {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  align-items: baseline;
+  gap: .4rem;
+  padding: .32rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.emergency-details dt { font-size: .76rem; }
+.emergency-details dd { min-width: 0; font-size: .82rem; text-align: right; }
+.sos-details { margin-top: .65rem; padding: .65rem; }
+.sos-details .button-row { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; }
+.sos-details .button { width: 100%; min-height: 42px; padding: .42rem .55rem; }
 
 .todo-card .section-heading { align-items: center; }
 .todo-card .section-heading h2 { margin-bottom: .2rem; }
