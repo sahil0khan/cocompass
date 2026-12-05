@@ -4,6 +4,12 @@ const STORAGE_KEY = "medical-record-keeper-v1";
 const ATTACHMENT_DB_NAME = "my-health-book-attachments";
 const ATTACHMENT_STORE_NAME = "record-files";
 
+try {
+  localStorage.removeItem("medical-record-keeper-pin-v1");
+} catch (error) {
+  console.error("Could not remove the obsolete PIN verifier:", error);
+}
+
 function todayISO() {
   const date = new Date();
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
@@ -77,7 +83,7 @@ function loadData() {
   }
 }
 
-let data = loadData();
+let data = null;
 let activeProfile = null;
 let editingRecord = null;
 let currentSearchQuery = "";
@@ -90,6 +96,16 @@ function showNotice(message) {
   const notice = byId("reminder-message");
   notice.textContent = message;
   notice.hidden = !message;
+}
+
+function enterApp(role) {
+  if (!data) data = loadData();
+  document.body.classList.remove("role-selecting", "role-patient", "role-doctor");
+  document.body.classList.add(`role-${role}`);
+  document.body.dataset.role = role;
+  byId("role-picker").hidden = true;
+  setActiveProfile();
+  showPage(role === "doctor" ? "doctor" : "home");
 }
 
 function saveData() {
@@ -166,7 +182,7 @@ function storeAttachmentFiles(files) {
   if (!files.length) return Promise.resolve([]);
   const attachments = files.map((file) => {
     const extension = file.name.toLowerCase().split(".").pop();
-    const type = file.type || (extension === "pdf" ? "application/pdf" : "image/jpeg");
+    const type = file.type || (extension === "pdf" ? "application/pdf" : extension === "png" ? "image/png" : "image/jpeg");
     return {
       id: makeAttachmentId(),
       name: file.name,
@@ -522,7 +538,6 @@ function renderTodos() {
       renderTodos();
       showNotice(todo.done ? `Done: ${todo.title}` : `Added back to your list: ${todo.title}`);
     });
-
     const copy = document.createElement("div");
     copy.className = "todo-copy";
     const title = document.createElement("strong");
@@ -565,10 +580,11 @@ function render() {
 
 function isSupportedRecordFile(file) {
   const name = file.name.toLowerCase();
-  const type = file.type.toLowerCase();
+  const type = (file.type || "").toLowerCase();
   const isJpeg = /\.(jpg|jpeg)$/.test(name) && (!type || type === "image/jpeg");
+  const isPng = /\.png$/.test(name) && (!type || type === "image/png");
   const isPdf = /\.pdf$/.test(name) && (!type || type === "application/pdf");
-  return file.size > 0 && (isJpeg || isPdf);
+  return file.size > 0 && (isJpeg || isPng || isPdf);
 }
 
 function showRecordAttachmentError(error) {
@@ -606,11 +622,7 @@ function showRolePicker() {
 
 function selectRole(role) {
   if (role !== "patient" && role !== "doctor") return;
-  document.body.classList.remove("role-selecting", "role-patient", "role-doctor");
-  document.body.classList.add(`role-${role}`);
-  document.body.dataset.role = role;
-  byId("role-picker").hidden = true;
-  showPage(role === "doctor" ? "doctor" : "home");
+  enterApp(role);
 }
 
 function normalizeSearchText(value) {
@@ -672,8 +684,9 @@ function addChatMessage(role, text) {
   const body = document.createElement("p");
   body.textContent = text;
   message.append(label, body);
-  byId("chat-log").append(message);
-  message.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  const chatLog = byId("chat-log");
+  chatLog.append(message);
+  chatLog.scrollTo({ top: chatLog.scrollHeight, behavior: "smooth" });
 }
 
 function resetChat() {
@@ -880,7 +893,7 @@ byId("record-form").addEventListener("submit", async (event) => {
 
   const files = Array.from(byId("record-files").files);
   if (files.some((file) => !isSupportedRecordFile(file))) {
-    byId("record-error").textContent = "Choose non-empty JPG/JPEG images or PDF files only.";
+    byId("record-error").textContent = "Choose non-empty JPG/JPEG, PNG, or PDF files only.";
     byId("record-error").hidden = false;
     byId("record-files").focus();
     return;
@@ -1158,7 +1171,7 @@ byId("doctor-record-form").addEventListener("submit", async (event) => {
 
   const files = Array.from(byId("doctor-record-files").files);
   if (files.some((file) => !isSupportedRecordFile(file))) {
-    byId("doctor-record-error").textContent = "Choose non-empty JPG/JPEG images or PDF files only.";
+    byId("doctor-record-error").textContent = "Choose non-empty JPG/JPEG, PNG, or PDF files only.";
     byId("doctor-record-error").hidden = false;
     byId("doctor-record-files").focus();
     return;
@@ -1213,5 +1226,3 @@ byId("doctor-record-form").addEventListener("submit", async (event) => {
     submit.textContent = "Save to patient database";
   }
 });
-
-setActiveProfile();

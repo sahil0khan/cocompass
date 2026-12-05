@@ -442,6 +442,7 @@
       bot.append(row);
       if (assessment.autoSos) {
         bot.append(el("p", "", "Chest symptoms plus heart history in your records: I've opened the SOS confirmation for you."));
+        showPage("emergency");
         byId("sos-button").click();
       }
       bot.append(el("p", "", "Your medical details, to show the medical team:"));
@@ -526,7 +527,10 @@
     if (seriousConcern) {
       bot.append(el("p", "", "Would you like to call your saved emergency contact now? Choose below to review the number and confirm. No call will start unless you confirm."));
       const actions = el("div", "button-row");
-      actions.append(btn("Review emergency call options", () => byId("sos-button").click(), "button-danger"));
+      actions.append(btn("Review emergency call options", () => {
+        showPage("emergency");
+        byId("sos-button").click();
+      }, "button-danger"));
       bot.append(actions);
     }
     const recent = [...activeProfile.records]
@@ -591,7 +595,7 @@
       return true;
     }
     if (/\bsos\b|emergency contact/.test(text)) {
-      showPage("chatbot");
+      showPage("emergency");
       byId("sos-button").click();
       addBot("Here are your emergency contact options.");
       return true;
