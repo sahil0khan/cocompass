@@ -212,13 +212,8 @@ body:has(#chatbot-view:not([hidden])) .app-footer { display: none; }
 .chat-form:focus-within { outline: 3px solid var(--chat-focus); outline-offset: 3px; }
 .chat-form #chat-query { width: 100%; min-width: 0; min-height: 48px; flex: 1; padding: 0 .25rem; border: 0; border-radius: 999px; outline: 0; background: transparent; color: var(--chat-text); }
 .chat-form #chat-query::placeholder { color: var(--chat-muted); opacity: 1; }
-.think-toggle, .chat-send { display: inline-flex; min-width: 48px; min-height: 48px; flex: 0 0 auto; align-items: center; justify-content: center; border: 1px solid var(--chat-border); border-radius: 999px; background: transparent; color: var(--chat-text); cursor: pointer; }
-.think-toggle:hover { background: var(--chat-chip-bg); }
-.think-toggle { position: relative; gap: .35rem; padding: 0 .75rem; font-size: .88rem; font-weight: 650; }
-.think-toggle input { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
-.think-toggle:has(input:checked) { border-color: var(--chat-accent); background: var(--chat-chip-bg); }
-.think-toggle:has(input:focus-visible), .chat-send:focus-visible { outline: 3px solid var(--chat-focus); outline-offset: 2px; }
-.think-toggle > span:first-of-type { font-size: 1.2rem; line-height: 1; }
+.chat-send { display: inline-flex; min-width: 48px; min-height: 48px; flex: 0 0 auto; align-items: center; justify-content: center; border: 1px solid var(--chat-border); border-radius: 999px; background: transparent; color: var(--chat-text); cursor: pointer; }
+.chat-send:focus-visible { outline: 3px solid var(--chat-focus); outline-offset: 2px; }
 .chat-send { width: 48px; border-color: var(--primary); background: var(--primary); color: var(--primary-text); font-size: 1.4rem; font-weight: 700; line-height: 1; }
 .chat-send:hover { background: var(--primary-dark); }
 .chat-form:has(#chat-query:placeholder-shown) #chat-send { cursor: not-allowed; opacity: .48; pointer-events: none; }
@@ -430,8 +425,6 @@ dialog.side-menu::backdrop { background: rgb(51 37 42 / 48%); backdrop-filter: b
   .record-search-form input, .record-search-form .button { flex: 1 1 100%; }
   .chat-form { gap: .3rem; padding-right: .4rem; padding-left: .55rem; }
   .chat-panel { padding-right: .25rem; padding-left: .25rem; }
-  .think-toggle { width: 48px; padding: 0; }
-  .think-label { display: none; }
   .chat-message { max-width: 96%; }
   .todo-card .section-heading { align-items: flex-start; }
   .add-button { min-height: 42px; padding: .45rem .6rem; font-size: .84rem; }

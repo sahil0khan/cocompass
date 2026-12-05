@@ -119,8 +119,9 @@
             </div>
           </div>
           <label class="field">
-            <span>Patient</span>
-            <select id="doctor-patient-select"></select>
+            <span>Saved patients</span>
+            <select id="doctor-patient-select" aria-label="Select a saved patient"></select>
+            <small>New patients are saved with this list. Scroll the menu to switch between patients.</small>
           </label>
           <div class="doctor-patient-summary" id="doctor-patient-summary"></div>
 
@@ -191,11 +192,6 @@
               <form class="chat-form" id="chat-form">
                 <label class="visually-hidden" for="chat-query">Ask your health companion</label>
                 <input id="chat-query" type="search" placeholder="Ask your health companion" autocomplete="off" maxlength="200" required>
-                <label class="think-toggle">
-                  <input id="chat-think" type="checkbox" aria-label="Think mode">
-                  <span aria-hidden="true">✧</span>
-                  <span class="think-label">Think</span>
-                </label>
                 <button class="chat-send" id="chat-send" type="submit" aria-label="Send message">
                   <span aria-hidden="true">↑</span>
                 </button>
