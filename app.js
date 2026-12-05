@@ -3,7 +3,6 @@
 const STORAGE_KEY = "medical-record-keeper-v1";
 const ATTACHMENT_DB_NAME = "my-health-book-attachments";
 const ATTACHMENT_STORE_NAME = "record-files";
-
 try {
   localStorage.removeItem("medical-record-keeper-pin-v1");
 } catch (error) {
